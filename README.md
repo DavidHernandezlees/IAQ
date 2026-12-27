@@ -29,6 +29,13 @@ The first run compiles the engine and game, copies the assets, and starts the Re
 
 The smoke test writes `proj.win32\Release.win32\IAQ-smoke.log`. Rebuild after changing game code or runtime resources. If Windows reports a missing Visual C++ runtime DLL, install the Visual C++ 2015 **x86** redistributable.
 
+If the Release build stops with `LNK1101: incorrect MSPDB140.DLL version`, open a new Command Prompt in the checkout and run the following commands. This skips linker debug symbols for this session. Close the prompt afterward to restore the default settings. For a build with debug symbols, repair the Visual C++ 2015 toolset.
+
+```bat
+set "_LINK_=/DEBUG:NONE"
+run-windows.cmd --build-only && test-windows.cmd
+```
+
 ## Edit a scene in Cocos Studio 3.10
 
 1. In **Cocos → Import Project**, select the **IAQ310** folder containing [IAQ310.ccs](IAQ310.ccs) and [IAQ310.cfg](IAQ310.cfg). You can also double-click `IAQ310.ccs` directly.

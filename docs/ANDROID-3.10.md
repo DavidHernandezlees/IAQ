@@ -1,0 +1,60 @@
+# Android Studio 4.2.2 build
+
+Open the **IAQ310 root** in Android Studio. The settings file there includes both the game and the Cocos Java library. Use a short path such as `C:\IAQ310` to avoid Windows path-length failures when CMake creates native objects. Keep the included engine and Gradle wrapper together with the project.
+
+## Tools
+
+| Setting | Value |
+| --- | --- |
+| Gradle distribution | 7.2 via the included wrapper |
+| Android Gradle plugin | 4.2.2 |
+| Build JDK | JDK 8 (1.8), 64-bit |
+| Compile SDK / target SDK / minimum SDK | 30 / 27 / 23 |
+| Android SDK Build Tools | 30.0.3 |
+| NDK | r19, side-by-side package 19.0.5232133 |
+| CMake | 3.10.2, SDK package 3.10.2.4988404 |
+| Native library | libiaqgame.so with static libc++ |
+| CPU support | armeabi-v7a and x86 |
+
+Set `JAVA_HOME` to the JDK 8 folder and `ANDROID_HOME` to the Android SDK. In Android Studio, select the same JDK as the Gradle JDK and keep the project wrapper selected. The IDE can run on its bundled JVM. On SDK Manager's SDK Tools tab, select **Show Package Details** to choose exact versions. If local.properties exists, check that its sdk.dir matches ANDROID_HOME. An old ndk.dir pointing to a different NDK will interfere with the selected side-by-side package.
+
+## Windows commands
+
+Run these from the project root in Command Prompt.
+
+| Command | Purpose |
+| --- | --- |
+| `setup-android.cmd` | Checks local files without installing anything. |
+| `setup-android.cmd --install` | Uses an installed Android SDK command-line tools package to request the listed Android SDK components. Requires connectivity and may prompt for Android licenses. |
+| `build-android.cmd` | Builds a debug APK and its matching OBB for both ABIs. |
+| `build-android.cmd -PgameAbi=armeabi-v7a` | Builds only the ARMv7 client. Use `x86` for a 32-bit Intel emulator. |
+| `build-android.cmd -PembedGameAssets` | Includes the game files directly in the APK. Useful for running from Android Studio without installing an OBB. |
+| `build-android.cmd --offline` | Builds from cached dependencies after a successful connected build. |
+| `run-android.cmd` | Selects a supported ABI, builds, verifies the APK and OBB together, installs them on the connected device, and launches the game. |
+
+The installer requires sdkmanager to be present. If that tool requires a newer Java version, set `IAQ_SDKMANAGER_JAVA_HOME` for the installer only. Gradle keeps using JDK 8. The first wrapper run downloads Gradle 7.2 and the first sync retrieves the Android plugin and dependencies. For an offline machine, transfer the installed SDK, JDK, and the populated Gradle user home, including **wrapper/dists** and **caches**, after a successful build. Open the root project and select offline mode.
+
+## Installation and verification
+
+The normal debug build produces two files under `proj.android\app\build\outputs`.
+
+- `apk\debug\app-debug.apk`
+- `obb\debug\main.27.com.iceadventurequest.frosttrail.obb`
+
+Android Studio's Run button normally installs the APK alone. Use the installation script for a split build, or add `embedGameAssets=true` to your local Gradle properties for an embedded build. Remove the property entirely to switch back. If switching modes leaves an old output, run `gradlew.bat :app:clean` and rebuild.
+
+The APK records the expansion's name, size, and SHA-256. At launch, the game verifies the OBB in the application's Android/obb folder. Cocos 3.10 reads ordinary files, so the first launch expands the verified archive under the application's private no-backup directory. Reserve about 125 MB of extra space plus filesystem overhead. A changed archive needs space for both the old and new copies until the new one is ready. The game preserves saves separately. Embedded builds use APK assets directly.
+
+Verify the full archive contents with Python 3 after building.
+
+```cmd
+python tests\check_resource_apk.py proj.android\app\build\outputs\apk\debug\app-debug.apk
+```
+
+The project keeps the original package ID and version code 27. A device with a newer release or a different signing key may reject installation. Use a separate test device or a preview ID such as `build-android.cmd -PresourcePreview -PembedGameAssets` and install that APK manually to keep existing saves intact. The installation script targets the standard package.
+
+Cocos 3.10's supplied native libraries support 32-bit ARM and x86. A 64-bit device needs a compatible 32-bit runtime. The optional AdMob 24 source remains separate because it requires a newer compile SDK. The SDK 30 configuration uses the existing no-ads implementation. The Play Billing dependency and its public-key setting remain available.
+
+## Validation
+
+The Gradle ZIP and checksum tasks ran independently on a host with Gradle 8.9. The Java expansion reader compiled against the Java 8 API, unpacked all 4,487 source resources byte-for-byte, reused a verified expansion and rejected a changed checksum, an unsafe archive path and an unsupported compression method. This exercise did not use the Android plugin. Gradle 7.2, the full Android SDK, JDK 8, CMake and NDK were unavailable on the validation host. The Android application still needs a complete build and device test.
