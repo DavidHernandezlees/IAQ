@@ -1,0 +1,3 @@
+rootProject.name = 'IceAdventureQuest'
+include ':app', ':cocos-android'
+project(':app').projectDir = file('proj.android/app')

@@ -1,0 +1,37 @@
+ICE ADVENTURE QUEST    /    COCOS2D-X 3.10
+
+Clone the repository into a short writable path ending in IAQ310.
+Leave the engine, Resources and cocosstudio folders together.
+
+1. Play on Windows
+   Run run-windows.cmd to build and launch. Use play-windows.cmd to replay.
+   If a runtime DLL is missing, install the
+   Microsoft Visual C++ 2015 x86 redistributable. An OpenGL-capable display
+   driver is required. To check startup without playing, run test-windows.cmd.
+
+2. Edit C++ with Visual Studio 2015
+   Open proj.win32\IAQ310.sln. Set IAQ as the startup project. Choose Release
+   and Win32, then press F5. Or run run-windows.cmd to build and launch.
+   The first build compiles the included engine and takes several minutes.
+
+3. Edit scenes in Cocos Studio 3.10
+   Open IAQ310.ccs and select dialog/GameScene.csd. Keep the widget names.
+   Save, publish binary CSB to studio-publish and run this from the project root
+   with Python 3.9 or newer.
+
+   python tools\studio\import_scene.py dialog/GameScene.csb --apply
+
+   Rebuild the game. See tools\studio\README.md for backups, the alternative
+   publisher and two optional puzzle scenes with missing original artwork.
+
+4. Build for Android
+   Open this root folder in Android Studio 4.2.2. Set JAVA_HOME to JDK 8 and
+   ANDROID_HOME to the SDK. Run setup-android.cmd to check prerequisites,
+   then build-android.cmd. The standalone APK option is
+   build-android.cmd -PembedGameAssets
+
+   See docs\ANDROID-3.10.md for the complete setup, ABI and OBB instructions.
+   A full Android build still needs verification. No APK or SDK is bundled.
+
+The project is based on IceAdventureQuest commit 411f20da5. It retains the portrait
+campaign and the rotating Pet Home. See README.md for details.

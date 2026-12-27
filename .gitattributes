@@ -1,0 +1,13 @@
+# Preserve binary level definitions and engine archives across Windows checkouts.
+Resources/** -text
+cocosstudio/** -text
+engine/** -text
+*.jar binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.csb binary
+*.dll binary
+*.lib binary
+*.a binary
+gradlew text eol=lf

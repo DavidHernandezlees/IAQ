@@ -1,0 +1,117 @@
+apply plugin: 'com.android.application'
+
+// Cocos2d-x 3.10 ships 32-bit Android libraries.
+def supportedAbis = ['armeabi-v7a', 'x86']
+def requestedAbi = findProperty('gameAbi')
+if (requestedAbi && !supportedAbis.contains(requestedAbi)) {
+    throw new GradleException("This build supports armeabi-v7a or x86. Unsupported gameAbi: ${requestedAbi}")
+}
+
+def storeKey = findProperty('playBillingPublicKey') ?: ''
+def embedded = project.hasProperty('embedGameAssets')
+if ((findProperty('withAdMob') ?: 'false').toString().toBoolean()) {
+    throw new GradleException('The optional AdMob 24 integration needs a newer compile SDK. Omit withAdMob for SDK 30.')
+}
+
+android {
+    compileSdkVersion 30
+    buildToolsVersion '30.0.3'
+    ndkVersion '19.0.5232133'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    defaultConfig {
+        applicationId 'com.iceadventurequest.frosttrail'
+        minSdkVersion 23
+        targetSdkVersion 27
+        versionCode 27
+        versionName '1.11.0'
+        buildConfigField 'boolean', 'USE_OBB', (!embedded).toString()
+        manifestPlaceholders = [gameLabel: 'Ice Adventure Quest']
+        buildConfigField 'String', 'BILLING_KEY', groovy.json.JsonOutput.toJson(storeKey)
+        buildConfigField 'String', 'VIDEO_UNIT', '""'
+        ndk { abiFilters.addAll(requestedAbi ? [requestedAbi] : supportedAbis) }
+        externalNativeBuild {
+            cmake { arguments '-DANDROID_STL=c++_static' }
+        }
+    }
+    buildTypes {
+        debug {
+            if (project.hasProperty('starsPreview')) {
+                applicationIdSuffix '.chalet.stars'
+                manifestPlaceholders.gameLabel = 'Ice Adventure Quest - Stars & Boosters'
+            } else if (project.hasProperty('bonusPreview')) {
+                applicationIdSuffix '.chalet.bonus'
+                manifestPlaceholders.gameLabel = 'Ice Adventure Quest - Rocket Preview'
+            }
+            else if (project.hasProperty('housePreview')) applicationIdSuffix '.chalet'
+            else if (project.hasProperty('resourcePreview')) applicationIdSuffix '.resources'
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path rootProject.file('CMakeLists.txt')
+            version '3.10.2'
+        }
+    }
+    sourceSets.main.java.srcDir 'src/standard/java'
+    if (embedded) {
+        sourceSets.main.assets.srcDir rootProject.file('Resources')
+    } else {
+        buildTypes.all { type ->
+            sourceSets.getByName(type.name).assets.srcDir file("$buildDir/generated/obb/${type.name}")
+        }
+    }
+}
+
+// Keep only the identity of the matching expansion in the signed APK. The
+// generated assets dependency also builds the OBB for Android Studio builds.
+abstract class WriteObbInfo extends DefaultTask {
+    @InputFile @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract RegularFileProperty getArchive()
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+
+    @TaskAction void writeInfo() {
+        File obb = archive.get().asFile
+        def hash = java.security.MessageDigest.getInstance('SHA-256')
+        obb.withInputStream { input ->
+            byte[] buffer = new byte[262144]
+            int count
+            while ((count = input.read(buffer)) != -1) hash.update(buffer, 0, count)
+        }
+        outputDir.file('game-obb.properties').get().asFile.setText(
+            "name=${obb.name}\nsize=${obb.length()}\nsha256=${hash.digest().encodeHex()}\n", 'UTF-8')
+    }
+}
+
+// Variant API for Android Gradle Plugin 4.2.2.
+android.applicationVariants.all { variant ->
+    def cap = variant.name.capitalize()
+    def variantName = variant.name
+    tasks.matching { it.name == "package${cap}" }.configureEach {
+        inputs.property('gameAssetDelivery', embedded ? 'embedded' : 'obb')
+    }
+    if (embedded) return
+
+    def filename = "main.${variant.versionCode}.${variant.applicationId}.obb".toString()
+    def obb = tasks.register("package${cap}Obb", Zip) {
+        from(rootProject.file('Resources'))
+        destinationDirectory.set(project.layout.buildDirectory.dir("outputs/obb/${variantName}"))
+        archiveFileName.set(filename)
+        entryCompression = ZipEntryCompression.STORED
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+    }
+    def info = tasks.register("write${cap}ObbInfo", WriteObbInfo) {
+        archive.set(obb.flatMap { it.archiveFile })
+        outputDir.set(project.layout.buildDirectory.dir("generated/obb/${variantName}"))
+    }
+    variant.mergeAssetsProvider.configure { dependsOn(info) }
+}
+
+dependencies {
+    implementation project(':cocos-android')
+    implementation 'com.android.billingclient:billing:8.0.0'
+}

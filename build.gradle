@@ -1,0 +1,17 @@
+// Gradle itself is 7.2. Android Studio 4.2.2 uses the separate 4.2.2 Android plugin.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:4.2.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}

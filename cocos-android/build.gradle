@@ -1,0 +1,29 @@
+apply plugin: 'com.android.library'
+
+def androidEngine = rootProject.file('engine/cocos/platform/android')
+
+android {
+    compileSdkVersion 30
+    buildToolsVersion '30.0.3'
+    useLibrary 'org.apache.http.legacy'
+    defaultConfig {
+        minSdkVersion 23
+        targetSdkVersion 27
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = [new File(androidEngine, 'java/src')]
+        aidl.srcDirs = [new File(androidEngine, 'java/src')]
+    }
+}
+dependencies {
+    implementation fileTree(dir: new File(androidEngine, 'java/libs'), include: ['*.jar'])
+}

@@ -1,0 +1,1555 @@
+<Solution>
+  <PropertyGroup Name="IAQ310" Version="3.10.0.0" Type="CocosStudio" />
+  <SolutionFolder>
+    <Group ctype="ResourceGroup">
+      <RootFolder Name=".">
+        <Folder Name="characterNode">
+          <Project Name="boxNode.csd" Type="Node" />
+        </Folder>
+        <Folder Name="Default">
+          <Image Name="Button_Disable.png" />
+          <Image Name="Button_Normal.png" />
+          <Image Name="Button_Press.png" />
+          <PlistParticleFile Name="defaultParticle.plist" />
+          <Image Name="ImageFile.png" />
+          <Image Name="Sprite.png" />
+        </Folder>
+        <Folder Name="dialog">
+          <Project Name="BonusItem.csd" Type="Node" />
+          <Project Name="BoosterBuyDlg.csd" Type="Layer" />
+          <Project Name="BoosterExplainDlg.csd" Type="Layer" />
+          <Project Name="BoosterNode.csd" Type="Node" />
+          <Project Name="BuyHeartDlg.csd" Type="Layer" />
+          <Project Name="BuyOnetimeDlg.csd" Type="Layer" />
+          <Project Name="cat1.csd" Type="Node" />
+          <Project Name="cat2.csd" Type="Node" />
+          <Project Name="ChallengeBonus.csd" Type="Node" />
+          <Project Name="ChallengeBuyDlg.csd" Type="Layer" />
+          <Project Name="ChallengeFlower.csd" Type="Node" />
+          <Project Name="ChallengeFlowerDlg.csd" Type="Layer" />
+          <Project Name="ChallengeLevelButton.csd" Type="Node" />
+          <Project Name="ChallengeNotiDlg.csd" Type="Layer" />
+          <Project Name="ChallengeScene.csd" Type="Layer" />
+          <Project Name="CoinShop.csd" Type="Layer" />
+          <Project Name="DailyBonusDlg.csd" Type="Layer" />
+          <Project Name="DailyBonusItem.csd" Type="Node" />
+          <Project Name="DailyBtn.csd" Type="Node" />
+          <Project Name="ExitGameDlg.csd" Type="Layer" />
+          <Project Name="FirstScene_0.csd" Type="Layer" />
+          <Project Name="GameLoseDlg.csd" Type="Layer" />
+          <Project Name="GameScene.csd" Type="Layer" />
+          <Project Name="GameStartingScene.csd" Type="Layer" />
+          <Project Name="GameWinDlg.csd" Type="Layer" />
+          <Project Name="HeroPromptDlg.csd" Type="Layer" />
+          <Project Name="HeroScene.csd" Type="Layer" />
+          <Project Name="HeroSelectScene.csd" Type="Scene" />
+          <Project Name="ItemButtonStart.csd" Type="Node" />
+          <Project Name="Level8BonusDlg.csd" Type="Layer" />
+          <Project Name="Level8GateNode.csd" Type="Node" />
+          <Project Name="Level8OpenDlg.csd" Type="Layer" />
+          <Project Name="LevelBonusDlg.csd" Type="Layer" />
+          <Project Name="LevelButton.csd" Type="Node" />
+          <Project Name="LevelSelect.csd" Type="Scene" />
+          <Project Name="LevelSelectScene.csd" Type="Scene" />
+          <Project Name="LevelTaskDlg.csd" Type="Layer" />
+          <Project Name="loading.csd" Type="Node" />
+          <Project Name="loading11.csd" Type="Node" />
+          <Project Name="LuckyBallonPack.csd" Type="Layer" />
+          <Project Name="MapDlgNew.csd" Type="Layer" />
+          <Project Name="MapNavNode.csd" Type="Node" />
+          <Project Name="OpenLevelDlg.csd" Type="Layer" />
+          <Project Name="OpenLevelDlg2.csd" Type="Layer" />
+          <Project Name="OutOfMoveDlg.csd" Type="Layer" />
+          <Project Name="PauseDlg.csd" Type="Layer" />
+          <Project Name="qie.csd" Type="Layer" />
+          <Project Name="RateDlg.csd" Type="Layer" />
+          <Project Name="SettingDlg.csd" Type="Layer" />
+          <Project Name="SplashScene.csd" Type="Layer" />
+          <Project Name="StarBonusDlg.csd" Type="Layer" />
+          <Project Name="streak.csd" Type="Node" />
+          <Project Name="StreakEndDlg.csd" Type="Layer" />
+          <Project Name="TargetNode.csd" Type="Node" />
+          <Project Name="tutorial_line.csd" Type="Node" />
+          <Project Name="tutorial_line_v.csd" Type="Node" />
+          <Project Name="TutorialDlg.csd" Type="Layer" />
+          <Project Name="TutorialHand.csd" Type="Node" />
+          <Project Name="WatchAdsRepair.csd" Type="Layer" />
+          <Project Name="WatchVideoDlg.csd" Type="Layer" />
+          <Project Name="WinStreakDlg.csd" Type="Layer" />
+        </Folder>
+        <Folder Name="effect">
+          <Folder Name="particle">
+            <PlistParticleFile Name="a_bomb_bg.plist" />
+            <PlistParticleFile Name="a_linerar_bg.plist" />
+            <PlistParticleFile Name="a_rainbow.plist" />
+            <PlistParticleFile Name="bigrainbow_1.plist" />
+            <PlistParticleFile Name="bigrainbow_1_purple.plist" />
+            <PlistParticleFile Name="bigrainbow_1_yellow.plist" />
+            <PlistParticleFile Name="bigrainbow_2.plist" />
+            <PlistParticleFile Name="bomb_init_left_corner.plist" />
+            <PlistParticleFile Name="BombFuseSpread.plist" />
+            <PlistParticleFile Name="BombFuseSpreadout.plist" />
+            <PlistParticleFile Name="bookshelf_explosing.plist" />
+            <PlistParticleFile Name="bookshelf_explosing_atlas.plist" />
+            <PlistParticleFile Name="booster_bg1.plist" />
+            <PlistParticleFile Name="booster_bg2.plist" />
+            <PlistParticleFile Name="chameleon_show_orange.plist" />
+            <PlistParticleFile Name="chameleon_show_yellow.plist" />
+            <PlistParticleFile Name="daily_active.plist" />
+            <PlistParticleFile Name="dian.plist" />
+            <PlistParticleFile Name="exp_blue.plist" />
+            <PlistParticleFile Name="exp_green.plist" />
+            <PlistParticleFile Name="exp_orange.plist" />
+            <PlistParticleFile Name="exp_purple.plist" />
+            <PlistParticleFile Name="exp_red.plist" />
+            <PlistParticleFile Name="exp_yellow.plist" />
+            <PlistParticleFile Name="explosion1.plist" />
+            <PlistParticleFile Name="huo.plist" />
+            <PlistParticleFile Name="implosionRotate.plist" />
+            <PlistParticleFile Name="paperbox_piece4.plist" />
+            <PlistParticleFile Name="particle_die_bomb_rotor_tail.plist" />
+            <PlistParticleFile Name="particle_hline_explose_background.plist" />
+            <PlistParticleFile Name="particle_init_bomb_bg.plist" />
+            <PlistParticleFile Name="particle_init_rotor_tail.plist" />
+            <PlistParticleFile Name="particle_init_rotor_tail_1.plist" />
+            <PlistParticleFile Name="particle_vline_explose_background.plist" />
+            <PlistParticleFile Name="particle_x_bomb_background.plist" />
+            <PlistParticleFile Name="particle_x_button.plist" />
+            <PlistParticleFile Name="particle_x_button_1.plist" />
+            <PlistParticleFile Name="particle_x_button_2.plist" />
+            <PlistParticleFile Name="particle_x_mouse.plist" />
+            <PlistParticleFile Name="piao2.plist" />
+            <PlistParticleFile Name="plane_smoke.plist" />
+            <PlistParticleFile Name="plane_sparkle.plist" />
+            <PlistParticleFile Name="plane_tail.plist" />
+            <PlistParticleFile Name="rainbow_1.plist" />
+            <PlistParticleFile Name="rainbow_2.plist" />
+            <PlistParticleFile Name="shazi.plist" />
+            <PlistParticleFile Name="SpawnStartItem.plist" />
+            <PlistParticleFile Name="star1.plist" />
+            <PlistParticleFile Name="xuehua.plist" />
+          </Folder>
+          <Project Name="ani_mark_top.csd" Type="Node" />
+          <Project Name="block_escape-big.csd" Type="Node" />
+          <Project Name="board_effect.csd" Type="Node" />
+          <Project Name="bomb_0.csd" Type="Node" />
+          <Project Name="bomb_1.csd" Type="Node" />
+          <Project Name="bomb_2.csd" Type="Node" />
+          <Project Name="bomb_3.csd" Type="Node" />
+          <Project Name="bomb_4.csd" Type="Node" />
+          <Project Name="bomb_5.csd" Type="Node" />
+          <Project Name="bomb_new.csd" Type="Node" />
+          <Project Name="bonus_emit_coin.csd" Type="Node" />
+          <Project Name="bookshelf.csd" Type="Node" />
+          <Project Name="button.csd" Type="Node" />
+          <Project Name="button_line.csd" Type="Node" />
+          <Project Name="chain.csd" Type="Node" />
+          <Project Name="chain_link_h.csd" Type="Node" />
+          <Project Name="chain_link_v.csd" Type="Node" />
+          <Project Name="check.csd" Type="Node" />
+          <Project Name="convert_special.csd" Type="Node" />
+          <Project Name="crown.csd" Type="Node" />
+          <Project Name="crystal.csd" Type="Node" />
+          <Project Name="drop_out.csd" Type="Node" />
+          <Project Name="drop1.csd" Type="Node" />
+          <Project Name="drop2.csd" Type="Node" />
+          <Project Name="efx_flying_coin.csd" Type="Node" />
+          <Project Name="efx_score_star_small.csd" Type="Node" />
+          <Project Name="efx_win_celebration.csd" Type="Layer" />
+          <Project Name="explode_bigbomb.csd" Type="Node" />
+          <Project Name="explode_bigbomb_new.csd" Type="Node" />
+          <Project Name="explode_bigplane.csd" Type="Node" />
+          <Project Name="explode_bigrainbow.csd" Type="Node" />
+          <Project Name="explode_bigrainbow_zoo.csd" Type="Node" />
+          <Project Name="explode_bigseed_zoo.csd" Type="Node" />
+          <Project Name="explode_bomb.csd" Type="Node" />
+          <Project Name="explode_bomb_frame.csd" Type="Node" />
+          <Project Name="explode_bomb_hori.csd" Type="Node" />
+          <Project Name="explode_bomb_hori_new.csd" Type="Node" />
+          <Project Name="explode_bomb_new.csd" Type="Node" />
+          <Project Name="explode_bomb_vert.csd" Type="Node" />
+          <Project Name="explode_bomb_vert_new.csd" Type="Node" />
+          <Project Name="explode_bookshelf.csd" Type="Node" />
+          <Project Name="explode_button_1.csd" Type="Node" />
+          <Project Name="explode_button_2.csd" Type="Node" />
+          <Project Name="explode_by_plane.csd" Type="Node" />
+          <Project Name="explode_hori.csd" Type="Node" />
+          <Project Name="explode_hori_background.csd" Type="Node" />
+          <Project Name="explode_hori_new.csd" Type="Node" />
+          <Project Name="explode_hori_new_0.csd" Type="Node" />
+          <Project Name="explode_hori_new_1.csd" Type="Node" />
+          <Project Name="explode_hori_new_2.csd" Type="Node" />
+          <Project Name="explode_hori_new_3.csd" Type="Node" />
+          <Project Name="explode_hori_new_4.csd" Type="Node" />
+          <Project Name="explode_hori_new_5.csd" Type="Node" />
+          <Project Name="explode_hori_new_frame.csd" Type="Node" />
+          <Project Name="explode_mouse.csd" Type="Node" />
+          <Project Name="explode_plane_0.csd" Type="Node" />
+          <Project Name="explode_plane_1.csd" Type="Node" />
+          <Project Name="explode_plane_2.csd" Type="Node" />
+          <Project Name="explode_plane_3.csd" Type="Node" />
+          <Project Name="explode_plane_4.csd" Type="Node" />
+          <Project Name="explode_plane_5.csd" Type="Node" />
+          <Project Name="explode_rainbow.csd" Type="Node" />
+          <Project Name="explode_rainbow_0.csd" Type="Node" />
+          <Project Name="explode_rainbow_1.csd" Type="Node" />
+          <Project Name="explode_rainbow_2.csd" Type="Node" />
+          <Project Name="explode_rainbow_3.csd" Type="Node" />
+          <Project Name="explode_rainbow_4.csd" Type="Node" />
+          <Project Name="explode_rainbow_5.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_0.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_1.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_2.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_3.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_4.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_5.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_6.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_tail.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_tail_zoo.csd" Type="Node" />
+          <Project Name="explode_rainbow_light_zoo.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_0.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_1.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_2.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_3.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_4.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_5.csd" Type="Node" />
+          <Project Name="explode_rainbow_warming_zoo.csd" Type="Node" />
+          <Project Name="explode_rainbow_zoo.csd" Type="Node" />
+          <Project Name="explode_simple.csd" Type="Node" />
+          <Project Name="explode_simple_0.csd" Type="Node" />
+          <Project Name="explode_simple_1.csd" Type="Node" />
+          <Project Name="explode_simple_2.csd" Type="Node" />
+          <Project Name="explode_simple_3.csd" Type="Node" />
+          <Project Name="explode_simple_4.csd" Type="Node" />
+          <Project Name="explode_simple_5.csd" Type="Node" />
+          <Project Name="explode_umbrella.csd" Type="Node" />
+          <Project Name="explode_vert.csd" Type="Node" />
+          <Project Name="explode_vert_new.csd" Type="Node" />
+          <Project Name="explode_vert_new_0.csd" Type="Node" />
+          <Project Name="explode_vert_new_1.csd" Type="Node" />
+          <Project Name="explode_vert_new_2.csd" Type="Node" />
+          <Project Name="explode_vert_new_3.csd" Type="Node" />
+          <Project Name="explode_vert_new_4.csd" Type="Node" />
+          <Project Name="explode_vert_new_5.csd" Type="Node" />
+          <Project Name="fan.csd" Type="Node" />
+          <Project Name="fireplace.csd" Type="Node" />
+          <Project Name="fish.csd" Type="Node" />
+          <Project Name="fishbox_big.csd" Type="Node" />
+          <Project Name="fishbox_mid.csd" Type="Node" />
+          <Project Name="five_left.csd" Type="Layer" />
+          <Project Name="gamewindlg_star.csd" Type="Node" />
+          <Project Name="gramophone.csd" Type="Node" />
+          <Project Name="ground1.csd" Type="Node" />
+          <Project Name="ground2.csd" Type="Node" />
+          <Project Name="ground3.csd" Type="Node" />
+          <Project Name="ground4.csd" Type="Node" />
+          <Project Name="harp.csd" Type="Node" />
+          <Project Name="hori_0.csd" Type="Node" />
+          <Project Name="hori_1.csd" Type="Node" />
+          <Project Name="hori_2.csd" Type="Node" />
+          <Project Name="hori_3.csd" Type="Node" />
+          <Project Name="hori_4.csd" Type="Node" />
+          <Project Name="hori_5.csd" Type="Node" />
+          <Project Name="keybag.csd" Type="Node" />
+          <Project Name="lamp.csd" Type="Node" />
+          <Project Name="mouse.csd" Type="Node" />
+          <Project Name="mousebox.csd" Type="Node" />
+          <Project Name="normal_0.csd" Type="Node" />
+          <Project Name="normal_1.csd" Type="Node" />
+          <Project Name="normal_2.csd" Type="Node" />
+          <Project Name="normal_3.csd" Type="Node" />
+          <Project Name="normal_4.csd" Type="Node" />
+          <Project Name="normal_5.csd" Type="Node" />
+          <Project Name="note.csd" Type="Node" />
+          <Project Name="padlock.csd" Type="Node" />
+          <Project Name="pencilbox.csd" Type="Node" />
+          <Project Name="plane.csd" Type="Node" />
+          <Project Name="plane_flying.csd" Type="Node" />
+          <Project Name="puzzle2x2_0.csd" Type="Node" />
+          <Project Name="puzzle2x2_1.csd" Type="Node" />
+          <Project Name="puzzle2x2_2.csd" Type="Node" />
+          <Project Name="puzzle2x3_0.csd" Type="Node" />
+          <Project Name="puzzle2x3_1.csd" Type="Node" />
+          <Project Name="puzzle2x3_2.csd" Type="Node" />
+          <Project Name="puzzle3x2_0.csd" Type="Node" />
+          <Project Name="puzzle3x2_1.csd" Type="Node" />
+          <Project Name="puzzle3x2_2.csd" Type="Node" />
+          <Project Name="puzzle3x3_0.csd" Type="Node" />
+          <Project Name="puzzle3x3_1.csd" Type="Node" />
+          <Project Name="puzzle3x3_2.csd" Type="Node" />
+          <Project Name="rainbow.csd" Type="Node" />
+          <Project Name="seed_0.csd" Type="Node" />
+          <Project Name="seed_1.csd" Type="Node" />
+          <Project Name="seed_2.csd" Type="Node" />
+          <Project Name="seed_3.csd" Type="Node" />
+          <Project Name="seed_4.csd" Type="Node" />
+          <Project Name="seed_5.csd" Type="Node" />
+          <Project Name="simple_candy.csd" Type="Node" />
+          <Project Name="spawn_start_item.csd" Type="Node" />
+          <Project Name="telephone.csd" Type="Node" />
+          <Project Name="telephone.csd.csd" Type="Node" />
+          <Project Name="timeBomb_0.csd" Type="Node" />
+          <Project Name="timeBomb_1.csd" Type="Node" />
+          <Project Name="timeBomb_2.csd" Type="Node" />
+          <Project Name="timeBomb_3.csd" Type="Node" />
+          <Project Name="timeBomb_4.csd" Type="Node" />
+          <Project Name="timeBomb_5.csd" Type="Node" />
+          <Project Name="timeBomb_bang.csd" Type="Node" />
+          <Project Name="umbrella.csd" Type="Node" />
+          <Project Name="unlock_level.csd" Type="Node" />
+          <Project Name="use_booster.csd" Type="Node" />
+          <Project Name="vault.csd" Type="Node" />
+          <Project Name="vert_0.csd" Type="Node" />
+          <Project Name="vert_1.csd" Type="Node" />
+          <Project Name="vert_2.csd" Type="Node" />
+          <Project Name="vert_3.csd" Type="Node" />
+          <Project Name="vert_4.csd" Type="Node" />
+          <Project Name="vert_5.csd" Type="Node" />
+          <Project Name="watch.csd" Type="Node" />
+        </Folder>
+        <Folder Name="Font">
+          <TTF Name="ERASBD.TTF" />
+          <Fnt Name="fnt_commen.fnt" />
+          <Image Name="fnt_commen.png" />
+          <Fnt Name="fnt_common.fnt" />
+          <Image Name="fnt_common.png" />
+          <Fnt Name="fnt_map_level.fnt" />
+          <Image Name="fnt_map_level.png" />
+          <TTF Name="FREDOKAONE-REGULAR.TTF" />
+          <TTF Name="san.ttf" />
+        </Folder>
+        <Folder Name="images">
+          <Folder Name="background">
+            <Image Name="Background.jpg" />
+            <Image Name="bg_1.jpg" />
+            <Image Name="cloud1.png" />
+            <Image Name="heromap_background_0.jpg" />
+            <Image Name="heromap_background_1.jpg" />
+            <Image Name="heromap_background_2.jpg" />
+            <Image Name="heromap_background_3.jpg" />
+            <Image Name="heromap_background_4.jpg" />
+            <Image Name="loading.jpg" />
+            <Image Name="map_background_0.jpg" />
+            <Image Name="map_background_1.jpg" />
+            <Image Name="map_background_2.jpg" />
+            <Image Name="map_background_3.jpg" />
+            <Image Name="map_background_4.jpg" />
+          </Folder>
+          <Folder Name="bomb">
+            <Image Name="01.png" />
+            <Image Name="02.png" />
+            <Image Name="03.png" />
+            <Image Name="04.png" />
+            <Image Name="05.png" />
+            <Image Name="06.png" />
+            <Image Name="07.png" />
+            <Image Name="08.png" />
+            <Image Name="09.png" />
+            <Image Name="10.png" />
+            <Image Name="11.png" />
+            <Image Name="12.png" />
+            <Image Name="13.png" />
+            <Image Name="14.png" />
+            <Image Name="15.png" />
+            <Image Name="16.png" />
+            <Image Name="17.png" />
+            <Image Name="18.png" />
+            <Image Name="19.png" />
+            <Image Name="20.png" />
+            <Image Name="21.png" />
+            <Image Name="22.png" />
+            <Image Name="23.png" />
+            <Image Name="24.png" />
+            <Image Name="25.png" />
+          </Folder>
+          <PlistImageFolder Image="img_character_streak.png" PListFile="img_character_streak.plist" Name=".img_character_streak_PList.Dir">
+            <PlistImageFile Name="images_new_ptc_circle003.png" Key="images/new/ptc_circle003.png" />
+          </PlistImageFolder>
+          <PlistImageFolder Image="img_new.png" PListFile="img_new.plist" Name=".img_new_PList.Dir">
+            <PlistImageFile Name="images_new_bomb_explode_light.png" Key="images/new/bomb_explode_light.png" />
+            <PlistImageFile Name="images_new_bomb_explode_piece.png" Key="images/new/bomb_explode_piece.png" />
+            <PlistImageFile Name="images_new_bomb_explode_white.png" Key="images/new/bomb_explode_white.png" />
+            <PlistImageFile Name="images_new_bonus_level.png" Key="images/new/bonus_level.png" />
+            <PlistImageFile Name="images_new_buy_booster_light.png" Key="images/new/buy_booster_light.png" />
+            <PlistImageFile Name="images_new_cha_rab.png" Key="images/new/cha_rab.png" />
+            <PlistImageFile Name="images_new_colorwipe_yellow.png" Key="images/new/colorwipe_yellow.png" />
+            <PlistImageFile Name="images_new_common_shouzhi.png" Key="images/new/common_shouzhi.png" />
+            <PlistImageFile Name="images_new_common_shouzhi1.png" Key="images/new/common_shouzhi1.png" />
+            <PlistImageFile Name="images_new_daily_bg.png" Key="images/new/daily_bg.png" />
+            <PlistImageFile Name="images_new_daily_light.png" Key="images/new/daily_light.png" />
+            <PlistImageFile Name="images_new_daily_panel1.png" Key="images/new/daily_panel1.png" />
+            <PlistImageFile Name="images_new_daily_Text.png" Key="images/new/daily_Text.png" />
+            <PlistImageFile Name="images_new_daily_title.png" Key="images/new/daily_title.png" />
+            <PlistImageFile Name="images_new_daily_top_1.png" Key="images/new/daily_top_1.png" />
+            <PlistImageFile Name="images_new_daily_top_2.png" Key="images/new/daily_top_2.png" />
+            <PlistImageFile Name="images_new_daily_top_3.png" Key="images/new/daily_top_3.png" />
+            <PlistImageFile Name="images_new_daily_top_4.png" Key="images/new/daily_top_4.png" />
+            <PlistImageFile Name="images_new_effect_fangshe.png" Key="images/new/effect_fangshe.png" />
+            <PlistImageFile Name="images_new_effect_light.png" Key="images/new/effect_light.png" />
+            <PlistImageFile Name="images_new_effect_light2.png" Key="images/new/effect_light2.png" />
+            <PlistImageFile Name="images_new_flower.png" Key="images/new/flower.png" />
+            <PlistImageFile Name="images_new_flower_.png" Key="images/new/flower_.png" />
+            <PlistImageFile Name="images_new_flower_panel.png" Key="images/new/flower_panel.png" />
+            <PlistImageFile Name="images_new_heart.png" Key="images/new/heart.png" />
+            <PlistImageFile Name="images_new_img_empty.png" Key="images/new/img_empty.png" />
+            <PlistImageFile Name="images_new_img_label_bar.png" Key="images/new/img_label_bar.png" />
+            <PlistImageFile Name="images_new_infinite.png" Key="images/new/infinite.png" />
+            <PlistImageFile Name="images_new_item_check.png" Key="images/new/item_check.png" />
+            <PlistImageFile Name="images_new_item_check2.png" Key="images/new/item_check2.png" />
+            <PlistImageFile Name="images_new_item_num_bg2.png" Key="images/new/item_num_bg2.png" />
+            <PlistImageFile Name="images_new_item_num_plus2.png" Key="images/new/item_num_plus2.png" />
+            <PlistImageFile Name="images_new_key.png" Key="images/new/key.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_1.png" Key="images/new/Level8GateNode/1.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_2.png" Key="images/new/Level8GateNode/2.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_3.png" Key="images/new/Level8GateNode/3.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_4.png" Key="images/new/Level8GateNode/4.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_5.png" Key="images/new/Level8GateNode/5.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_6.png" Key="images/new/Level8GateNode/6.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_banzi.png" Key="images/new/Level8GateNode/banzi.png" />
+            <PlistImageFile Name="images_new_Level8GateNode_bg.jpg" Key="images/new/Level8GateNode/bg.jpg" />
+            <PlistImageFile Name="images_new_Level8GateNode_qier.png" Key="images/new/Level8GateNode/qier.png" />
+            <PlistImageFile Name="images_new_linear_explode_light.png" Key="images/new/linear_explode_light.png" />
+            <PlistImageFile Name="images_new_onetime.png" Key="images/new/onetime.png" />
+            <PlistImageFile Name="images_new_panel.png" Key="images/new/panel.png" />
+            <PlistImageFile Name="images_new_plane_explode_ring1.png" Key="images/new/plane_explode_ring1.png" />
+            <PlistImageFile Name="images_new_plane_explode_ring2.png" Key="images/new/plane_explode_ring2.png" />
+            <PlistImageFile Name="images_new_plane_explode_shape.png" Key="images/new/plane_explode_shape.png" />
+            <PlistImageFile Name="images_new_plane_explode_smoke.png" Key="images/new/plane_explode_smoke.png" />
+            <PlistImageFile Name="images_new_rainbow_explode_light2.png" Key="images/new/rainbow_explode_light2.png" />
+            <PlistImageFile Name="images_new_sanjiaohuan.png" Key="images/new/sanjiaohuan.png" />
+            <PlistImageFile Name="images_new_shop_bar.png" Key="images/new/shop_bar.png" />
+            <PlistImageFile Name="images_new_shop_panel_bg.png" Key="images/new/shop_panel_bg.png" />
+            <PlistImageFile Name="images_new_shop_panel_box.png" Key="images/new/shop_panel_box.png" />
+            <PlistImageFile Name="images_new_start_item_effect_1.png" Key="images/new/start_item_effect_1.png" />
+            <PlistImageFile Name="images_new_start_item_effect_2.png" Key="images/new/start_item_effect_2.png" />
+            <PlistImageFile Name="images_new_start_item_effect_3.png" Key="images/new/start_item_effect_3.png" />
+            <PlistImageFile Name="images_new_StartItem_1.png" Key="images/new/StartItem_1.png" />
+            <PlistImageFile Name="images_new_StartItem_2.png" Key="images/new/StartItem_2.png" />
+            <PlistImageFile Name="images_new_StartItem_3.png" Key="images/new/StartItem_3.png" />
+            <PlistImageFile Name="images_new_tutor_icon.png" Key="images/new/tutor_icon.png" />
+            <PlistImageFile Name="images_new_tutorial_line1.png" Key="images/new/tutorial_line1.png" />
+            <PlistImageFile Name="images_new_tutorial_line2_1.png" Key="images/new/tutorial_line2_1.png" />
+            <PlistImageFile Name="images_new_tutorial_line2_2.png" Key="images/new/tutorial_line2_2.png" />
+            <PlistImageFile Name="images_new_tutorial_line2_3.png" Key="images/new/tutorial_line2_3.png" />
+            <PlistImageFile Name="images_new_tutorial_line2_4.png" Key="images/new/tutorial_line2_4.png" />
+            <PlistImageFile Name="images_new_tv_1.png" Key="images/new/tv_1.png" />
+            <PlistImageFile Name="images_new_UI_BackBtn0.png" Key="images/new/UI_BackBtn0.png" />
+            <PlistImageFile Name="images_new_UI_BackBtn1.png" Key="images/new/UI_BackBtn1.png" />
+            <PlistImageFile Name="images_new_UI_BonusNotify.png" Key="images/new/UI_BonusNotify.png" />
+            <PlistImageFile Name="images_new_UI_CatsIcon.png" Key="images/new/UI_CatsIcon.png" />
+            <PlistImageFile Name="images_new_VideoAds.png" Key="images/new/VideoAds.png" />
+            <PlistImageFile Name="images_new_white_circle.png" Key="images/new/white_circle.png" />
+            <PlistImageFile Name="images_new_white_circle2.png" Key="images/new/white_circle2.png" />
+            <PlistImageFile Name="images_new_white_circle3.png" Key="images/new/white_circle3.png" />
+            <PlistImageFile Name="images_new_white_half_ring.png" Key="images/new/white_half_ring.png" />
+            <PlistImageFile Name="images_new_white_ring.png" Key="images/new/white_ring.png" />
+            <PlistImageFile Name="images_new_WinStreakIcon.png" Key="images/new/WinStreakIcon.png" />
+            <PlistImageFile Name="images_plist_UI_puzzle.png" Key="images/plist/UI/puzzle.png" />
+          </PlistImageFolder>
+          <Folder Name="new">
+            <Folder Name="box">
+              <Image Name="box1.png" />
+              <Image Name="box1_1.png" />
+              <Image Name="sbox.png" />
+              <Image Name="ylight.png" />
+              <Image Name="ylight1.png" />
+            </Folder>
+            <Image Name="background.jpg" />
+            <Image Name="daily_panel.png" />
+          </Folder>
+          <Folder Name="plist">
+            <PlistImageFolder Image="img_atlas2.png" PListFile="img_atlas2.plist" Name=".img_atlas2_PList.Dir">
+              <PlistImageFile Name="images_plist_img_atlas2_0.png" Key="images/plist/img_atlas2/0.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_1.png" Key="images/plist/img_atlas2/1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_2.png" Key="images/plist/img_atlas2/2.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_BG_pattern_stone_1.png" Key="images/plist/img_atlas2/BG_pattern_stone_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Character_5_3.png" Key="images/plist/img_atlas2/Character_5_3.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Character_Shine.png" Key="images/plist/img_atlas2/Character_Shine.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Effect-Make.png" Key="images/plist/img_atlas2/Effect-Make.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_game_1.png" Key="images/plist/img_atlas2/game_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_game_bg1.png" Key="images/plist/img_atlas2/game_bg1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_game_scorebar.png" Key="images/plist/img_atlas2/game_scorebar.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Hammer_Bottom.png" Key="images/plist/img_atlas2/Hammer_Bottom.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Icon_star_gold.png" Key="images/plist/img_atlas2/Icon_star_gold.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Icon_star_gold2.png" Key="images/plist/img_atlas2/Icon_star_gold2.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Icon_star_gray.png" Key="images/plist/img_atlas2/Icon_star_gray.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Icon_star_gray2.png" Key="images/plist/img_atlas2/Icon_star_gray2.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_1.png" Key="images/plist/img_atlas2/Item_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_1_1.png" Key="images/plist/img_atlas2/Item_1_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_2.png" Key="images/plist/img_atlas2/Item_2.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_2_1.png" Key="images/plist/img_atlas2/Item_2_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_3.png" Key="images/plist/img_atlas2/Item_3.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_3_1.png" Key="images/plist/img_atlas2/Item_3_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_4_1.png" Key="images/plist/img_atlas2/Item_4_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Item_line.png" Key="images/plist/img_atlas2/Item_line.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_Spookiz_Ui_70_1.png" Key="images/plist/img_atlas2/Spookiz_Ui_70_1.png" />
+              <PlistImageFile Name="images_plist_img_atlas2_ui_top_bar1.png" Key="images/plist/img_atlas2/ui_top_bar1.png" />
+            </PlistImageFolder>
+            <Folder Name="img_candy">
+              <Folder Name="qie">
+                <Image Name="huahuan_hua.png" />
+                <Image Name="huahuan_huahuan.png" />
+                <Image Name="huahuan_qunzi1.png" />
+                <Image Name="huahuan_qunzi2.png" />
+                <Image Name="huahuan_yezi1.png" />
+                <Image Name="huahuan_yezi10.png" />
+                <Image Name="huahuan_yezi11.png" />
+                <Image Name="huahuan_yezi12.png" />
+                <Image Name="huahuan_yezi2.png" />
+                <Image Name="huahuan_yezi3.png" />
+                <Image Name="huahuan_yezi4.png" />
+                <Image Name="huahuan_yezi5.png" />
+                <Image Name="huahuan_yezi6.png" />
+                <Image Name="huahuan_yezi7.png" />
+                <Image Name="huahuan_yezi8.png" />
+                <Image Name="huahuan_yezi9.png" />
+                <Image Name="huahuan_youchui.png" />
+                <Image Name="huahuan_zuochui.png" />
+                <Image Name="qie_banbi.png" />
+                <Image Name="qie_biyan.png" />
+                <Image Name="qie_duzi.png" />
+                <Image Name="qie_shenti.png" />
+                <Image Name="qie_toufa1.png" />
+                <Image Name="qie_toufa2.png" />
+                <Image Name="qie_yanbai.png" />
+                <Image Name="qie_yanmei.png" />
+                <Image Name="qie_yinying.png" />
+                <Image Name="qie_youjiao.png" />
+                <Image Name="qie_youshou.png" />
+                <Image Name="qie_youyan.png" />
+                <Image Name="qie_zui.png" />
+                <Image Name="qie_zuojiao.png" />
+                <Image Name="qie_zuoshou.png" />
+                <Image Name="qie_zuoyan.png" />
+              </Folder>
+            </Folder>
+            <PlistImageFolder Image="img_candy.png" PListFile="img_candy.plist" Name=".img_candy_PList.Dir">
+              <PlistImageFile Name="images_plist_img_candy_bear.png" Key="images/plist/img_candy/bear.png" />
+              <PlistImageFile Name="images_plist_img_candy_bear_1.png" Key="images/plist/img_candy/bear_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_bear_2.png" Key="images/plist/img_candy/bear_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_bear_3.png" Key="images/plist/img_candy/bear_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_bear_4.png" Key="images/plist/img_candy/bear_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_bear_5.png" Key="images/plist/img_candy/bear_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_0.png" Key="images/plist/img_candy/block_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_1.png" Key="images/plist/img_candy/block_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_2.png" Key="images/plist/img_candy/block_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_3.png" Key="images/plist/img_candy/block_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_4.png" Key="images/plist/img_candy/block_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_5.png" Key="images/plist/img_candy/block_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb.png" Key="images/plist/img_candy/block_bomb.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb_0.png" Key="images/plist/img_candy/block_bomb_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb_1.png" Key="images/plist/img_candy/block_bomb_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb_2.png" Key="images/plist/img_candy/block_bomb_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb_3.png" Key="images/plist/img_candy/block_bomb_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb_4.png" Key="images/plist/img_candy/block_bomb_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_bomb_5.png" Key="images/plist/img_candy/block_bomb_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big.png" Key="images/plist/img_candy/block_escape-big.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_bizi.png" Key="images/plist/img_candy/block_escape-big_bizi.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_du.png" Key="images/plist/img_candy/block_escape-big_du.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_erduo1.png" Key="images/plist/img_candy/block_escape-big_erduo1.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_erduo2.png" Key="images/plist/img_candy/block_escape-big_erduo2.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_jiao1.png" Key="images/plist/img_candy/block_escape-big_jiao1.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_jiao2.png" Key="images/plist/img_candy/block_escape-big_jiao2.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_shou1.png" Key="images/plist/img_candy/block_escape-big_shou1.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_shou2.png" Key="images/plist/img_candy/block_escape-big_shou2.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_tou.png" Key="images/plist/img_candy/block_escape-big_tou.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_escape-big_yan.png" Key="images/plist/img_candy/block_escape-big_yan.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_h_line_1.png" Key="images/plist/img_candy/block_h_line_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_block_h_line_2.png" Key="images/plist/img_candy/block_h_line_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_bomb_bubble.png" Key="images/plist/img_candy/bomb_bubble.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_0.png" Key="images/plist/img_candy/book_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_1.png" Key="images/plist/img_candy/book_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_2.png" Key="images/plist/img_candy/book_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_3.png" Key="images/plist/img_candy/book_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_4.png" Key="images/plist/img_candy/book_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_box.png" Key="images/plist/img_candy/book_box.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_box_01.png" Key="images/plist/img_candy/book_box_01.png" />
+              <PlistImageFile Name="images_plist_img_candy_book_one.png" Key="images/plist/img_candy/book_one.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1.png" Key="images/plist/img_candy/box_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1-color_0.png" Key="images/plist/img_candy/box_1-color_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1-color_1.png" Key="images/plist/img_candy/box_1-color_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1-color_2.png" Key="images/plist/img_candy/box_1-color_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1-color_3.png" Key="images/plist/img_candy/box_1-color_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1-color_4.png" Key="images/plist/img_candy/box_1-color_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_1-color_5.png" Key="images/plist/img_candy/box_1-color_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_2.png" Key="images/plist/img_candy/box_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_3.png" Key="images/plist/img_candy/box_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_box_4.png" Key="images/plist/img_candy/box_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_button.png" Key="images/plist/img_candy/button.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_1.png" Key="images/plist/img_candy/button/Button_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_2.png" Key="images/plist/img_candy/button/Button_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_lv.png" Key="images/plist/img_candy/button/Button_lv.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_x.png" Key="images/plist/img_candy/button/Button_x.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_x1.png" Key="images/plist/img_candy/button/Button_x1.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_x2.png" Key="images/plist/img_candy/button/Button_x2.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_x3.png" Key="images/plist/img_candy/button/Button_x3.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_y1.png" Key="images/plist/img_candy/button/Button_y1.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Button_y2.png" Key="images/plist/img_candy/button/Button_y2.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Line.png" Key="images/plist/img_candy/button/Line.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_Line1.png" Key="images/plist/img_candy/button/Line1.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_1.png" Key="images/plist/img_candy/button_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_2.png" Key="images/plist/img_candy/button_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_3.png" Key="images/plist/img_candy/button_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_button_4.png" Key="images/plist/img_candy/button_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_color_box.png" Key="images/plist/img_candy/color_box.png" />
+              <PlistImageFile Name="images_plist_img_candy_crown.png" Key="images/plist/img_candy/crown.png" />
+              <PlistImageFile Name="images_plist_img_candy_crown_back.png" Key="images/plist/img_candy/crown_back.png" />
+              <PlistImageFile Name="images_plist_img_candy_crown_door.png" Key="images/plist/img_candy/crown_door.png" />
+              <PlistImageFile Name="images_plist_img_candy_crown_front.png" Key="images/plist/img_candy/crown_front.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1.png" Key="images/plist/img_candy/drop_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_du.png" Key="images/plist/img_candy/drop_1_du.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_jiao1.png" Key="images/plist/img_candy/drop_1_jiao1.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_jiao2.png" Key="images/plist/img_candy/drop_1_jiao2.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_saihong.png" Key="images/plist/img_candy/drop_1_saihong.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_shou1.png" Key="images/plist/img_candy/drop_1_shou1.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_shou2.png" Key="images/plist/img_candy/drop_1_shou2.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_tou.png" Key="images/plist/img_candy/drop_1_tou.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yan.png" Key="images/plist/img_candy/drop_1_yan.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing.png" Key="images/plist/img_candy/drop_1_yanjing.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (1).png" Key="images/plist/img_candy/drop_1_yanjing_1 (1).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (10).png" Key="images/plist/img_candy/drop_1_yanjing_1 (10).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (11).png" Key="images/plist/img_candy/drop_1_yanjing_1 (11).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (12).png" Key="images/plist/img_candy/drop_1_yanjing_1 (12).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (13).png" Key="images/plist/img_candy/drop_1_yanjing_1 (13).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (14).png" Key="images/plist/img_candy/drop_1_yanjing_1 (14).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (15).png" Key="images/plist/img_candy/drop_1_yanjing_1 (15).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (16).png" Key="images/plist/img_candy/drop_1_yanjing_1 (16).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (17).png" Key="images/plist/img_candy/drop_1_yanjing_1 (17).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (18).png" Key="images/plist/img_candy/drop_1_yanjing_1 (18).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (19).png" Key="images/plist/img_candy/drop_1_yanjing_1 (19).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (2).png" Key="images/plist/img_candy/drop_1_yanjing_1 (2).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (20).png" Key="images/plist/img_candy/drop_1_yanjing_1 (20).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (21).png" Key="images/plist/img_candy/drop_1_yanjing_1 (21).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (22).png" Key="images/plist/img_candy/drop_1_yanjing_1 (22).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (23).png" Key="images/plist/img_candy/drop_1_yanjing_1 (23).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (24).png" Key="images/plist/img_candy/drop_1_yanjing_1 (24).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (25).png" Key="images/plist/img_candy/drop_1_yanjing_1 (25).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (26).png" Key="images/plist/img_candy/drop_1_yanjing_1 (26).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (27).png" Key="images/plist/img_candy/drop_1_yanjing_1 (27).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (28).png" Key="images/plist/img_candy/drop_1_yanjing_1 (28).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (29).png" Key="images/plist/img_candy/drop_1_yanjing_1 (29).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (3).png" Key="images/plist/img_candy/drop_1_yanjing_1 (3).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (30).png" Key="images/plist/img_candy/drop_1_yanjing_1 (30).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (31).png" Key="images/plist/img_candy/drop_1_yanjing_1 (31).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (32).png" Key="images/plist/img_candy/drop_1_yanjing_1 (32).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (33).png" Key="images/plist/img_candy/drop_1_yanjing_1 (33).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (34).png" Key="images/plist/img_candy/drop_1_yanjing_1 (34).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (35).png" Key="images/plist/img_candy/drop_1_yanjing_1 (35).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (4).png" Key="images/plist/img_candy/drop_1_yanjing_1 (4).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (5).png" Key="images/plist/img_candy/drop_1_yanjing_1 (5).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (6).png" Key="images/plist/img_candy/drop_1_yanjing_1 (6).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (7).png" Key="images/plist/img_candy/drop_1_yanjing_1 (7).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (8).png" Key="images/plist/img_candy/drop_1_yanjing_1 (8).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_yanjing_1 (9).png" Key="images/plist/img_candy/drop_1_yanjing_1 (9).png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_1_zui2.png" Key="images/plist/img_candy/drop_1_zui2.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_2.png" Key="images/plist/img_candy/drop_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_drop_2_mao.png" Key="images/plist/img_candy/drop_2_mao.png" />
+              <PlistImageFile Name="images_plist_img_candy_fire_bar.png" Key="images/plist/img_candy/fire_bar.png" />
+              <PlistImageFile Name="images_plist_img_candy_fire_door1.png" Key="images/plist/img_candy/fire_door1.png" />
+              <PlistImageFile Name="images_plist_img_candy_fire_door2.png" Key="images/plist/img_candy/fire_door2.png" />
+              <PlistImageFile Name="images_plist_img_candy_fire_flame.png" Key="images/plist/img_candy/fire_flame.png" />
+              <PlistImageFile Name="images_plist_img_candy_fireplace.png" Key="images/plist/img_candy/fireplace.png" />
+              <PlistImageFile Name="images_plist_img_candy_glod_bar.png" Key="images/plist/img_candy/glod_bar.png" />
+              <PlistImageFile Name="images_plist_img_candy_glod_bar1.png" Key="images/plist/img_candy/glod_bar1.png" />
+              <PlistImageFile Name="images_plist_img_candy_glod_bar2.png" Key="images/plist/img_candy/glod_bar2.png" />
+              <PlistImageFile Name="images_plist_img_candy_gold_box.png" Key="images/plist/img_candy/gold_box.png" />
+              <PlistImageFile Name="images_plist_img_candy_gold_box_bar.png" Key="images/plist/img_candy/gold_box_bar.png" />
+              <PlistImageFile Name="images_plist_img_candy_gold_box_door.png" Key="images/plist/img_candy/gold_box_door.png" />
+              <PlistImageFile Name="images_plist_img_candy_gold_box_lock.png" Key="images/plist/img_candy/gold_box_lock.png" />
+              <PlistImageFile Name="images_plist_img_candy_gold_box_rig.png" Key="images/plist/img_candy/gold_box_rig.png" />
+              <PlistImageFile Name="images_plist_img_candy_ground_1.png" Key="images/plist/img_candy/ground_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_ground_2.png" Key="images/plist/img_candy/ground_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_ground_3.png" Key="images/plist/img_candy/ground_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_ground_4.png" Key="images/plist/img_candy/ground_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_ice_1.png" Key="images/plist/img_candy/ice_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_ice_2.png" Key="images/plist/img_candy/ice_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_ice_3.png" Key="images/plist/img_candy/ice_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_ice_cookie_1.png" Key="images/plist/img_candy/ice_cookie_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_ice_cookie_2.png" Key="images/plist/img_candy/ice_cookie_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_ice_cookie_3.png" Key="images/plist/img_candy/ice_cookie_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_jelly_1.png" Key="images/plist/img_candy/jelly_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_jelly_2.png" Key="images/plist/img_candy/jelly_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_jelly_3.png" Key="images/plist/img_candy/jelly_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_key.png" Key="images/plist/img_candy/key.png" />
+              <PlistImageFile Name="images_plist_img_candy_key-gabang.png" Key="images/plist/img_candy/key-gabang.png" />
+              <PlistImageFile Name="images_plist_img_candy_key-gabang_opne.png" Key="images/plist/img_candy/key-gabang_opne.png" />
+              <PlistImageFile Name="images_plist_img_candy_lamp.png" Key="images/plist/img_candy/lamp.png" />
+              <PlistImageFile Name="images_plist_img_candy_lamp_off.png" Key="images/plist/img_candy/lamp_off.png" />
+              <PlistImageFile Name="images_plist_img_candy_lava.png" Key="images/plist/img_candy/lava.png" />
+              <PlistImageFile Name="images_plist_img_candy_letter0.png" Key="images/plist/img_candy/letter0.png" />
+              <PlistImageFile Name="images_plist_img_candy_letter1.png" Key="images/plist/img_candy/letter1.png" />
+              <PlistImageFile Name="images_plist_img_candy_letter2.png" Key="images/plist/img_candy/letter2.png" />
+              <PlistImageFile Name="images_plist_img_candy_mbox_3.png" Key="images/plist/img_candy/mbox_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_mbox_4.png" Key="images/plist/img_candy/mbox_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_mirror.png" Key="images/plist/img_candy/mirror.png" />
+              <PlistImageFile Name="images_plist_img_candy_move_arrow.png" Key="images/plist/img_candy/move_arrow.png" />
+              <PlistImageFile Name="images_plist_img_candy_nachimpan.png" Key="images/plist/img_candy/nachimpan.png" />
+              <PlistImageFile Name="images_plist_img_candy_Oven_1.png" Key="images/plist/img_candy/Oven_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_Oven_ball.png" Key="images/plist/img_candy/Oven_ball.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_Chain_c0.png" Key="images/plist/img_candy/padlock/Chain_c0.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_Chain_c1.png" Key="images/plist/img_candy/padlock/Chain_c1.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_1.png" Key="images/plist/img_candy/padlock/ColorLock_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_2.png" Key="images/plist/img_candy/padlock/ColorLock_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_3.png" Key="images/plist/img_candy/padlock/ColorLock_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_4.png" Key="images/plist/img_candy/padlock/ColorLock_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_5.png" Key="images/plist/img_candy/padlock/ColorLock_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_6.png" Key="images/plist/img_candy/padlock/ColorLock_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_padlock_ColorLock_suoshang.png" Key="images/plist/img_candy/padlock/ColorLock_suoshang.png" />
+              <PlistImageFile Name="images_plist_img_candy_plane1.png" Key="images/plist/img_candy/plane1.png" />
+              <PlistImageFile Name="images_plist_img_candy_plane2.png" Key="images/plist/img_candy/plane2.png" />
+              <PlistImageFile Name="images_plist_img_candy_plane3.png" Key="images/plist/img_candy/plane3.png" />
+              <PlistImageFile Name="images_plist_img_candy_plane4.png" Key="images/plist/img_candy/plane4.png" />
+              <PlistImageFile Name="images_plist_img_candy_plane5.png" Key="images/plist/img_candy/plane5.png" />
+              <PlistImageFile Name="images_plist_img_candy_plane6.png" Key="images/plist/img_candy/plane6.png" />
+              <PlistImageFile Name="images_plist_img_candy_plate_bg_0.png" Key="images/plist/img_candy/plate_bg_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-0.png" Key="images/plist/img_candy/pot-0.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-1.png" Key="images/plist/img_candy/pot-1.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-2.png" Key="images/plist/img_candy/pot-2.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-3.png" Key="images/plist/img_candy/pot-3.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-4.png" Key="images/plist/img_candy/pot-4.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-5.png" Key="images/plist/img_candy/pot-5.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-nomal.png" Key="images/plist/img_candy/pot-nomal.png" />
+              <PlistImageFile Name="images_plist_img_candy_pot-normal.png" Key="images/plist/img_candy/pot-normal.png" />
+              <PlistImageFile Name="images_plist_img_candy_prison_1.png" Key="images/plist/img_candy/prison_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_prison_2.png" Key="images/plist/img_candy/prison_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_0.png" Key="images/plist/img_candy/rainbow_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_1.png" Key="images/plist/img_candy/rainbow_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_2.png" Key="images/plist/img_candy/rainbow_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_3.png" Key="images/plist/img_candy/rainbow_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_4.png" Key="images/plist/img_candy/rainbow_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_5.png" Key="images/plist/img_candy/rainbow_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_7.png" Key="images/plist/img_candy/rainbow_7.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big.png" Key="images/plist/img_candy/rainbow_big.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big1.png" Key="images/plist/img_candy/rainbow_big1.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big2.png" Key="images/plist/img_candy/rainbow_big2.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big3.png" Key="images/plist/img_candy/rainbow_big3.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big4.png" Key="images/plist/img_candy/rainbow_big4.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big5.png" Key="images/plist/img_candy/rainbow_big5.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big6.png" Key="images/plist/img_candy/rainbow_big6.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_big7.png" Key="images/plist/img_candy/rainbow_big7.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow_bomb.png" Key="images/plist/img_candy/rainbow_bomb.png" />
+              <PlistImageFile Name="images_plist_img_candy_rainbow-2-01.png" Key="images/plist/img_candy/rainbow-2-01.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_H_00.png" Key="images/plist/img_candy/Rocket1_H_00.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_H_01.png" Key="images/plist/img_candy/Rocket1_H_01.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_H_02.png" Key="images/plist/img_candy/Rocket1_H_02.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_H_03.png" Key="images/plist/img_candy/Rocket1_H_03.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_H_04.png" Key="images/plist/img_candy/Rocket1_H_04.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_H_05.png" Key="images/plist/img_candy/Rocket1_H_05.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_V_00.png" Key="images/plist/img_candy/Rocket1_V_00.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_V_01.png" Key="images/plist/img_candy/Rocket1_V_01.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_V_02.png" Key="images/plist/img_candy/Rocket1_V_02.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_V_03.png" Key="images/plist/img_candy/Rocket1_V_03.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_V_04.png" Key="images/plist/img_candy/Rocket1_V_04.png" />
+              <PlistImageFile Name="images_plist_img_candy_Rocket1_V_05.png" Key="images/plist/img_candy/Rocket1_V_05.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_BL_2.png" Key="images/plist/img_candy/tile_movecorner_BL_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_BL_down.png" Key="images/plist/img_candy/tile_movecorner_BL_down.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_BL_up.png" Key="images/plist/img_candy/tile_movecorner_BL_up.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_BR_2.png" Key="images/plist/img_candy/tile_movecorner_BR_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_BR_down.png" Key="images/plist/img_candy/tile_movecorner_BR_down.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_BR_up.png" Key="images/plist/img_candy/tile_movecorner_BR_up.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_TL_2.png" Key="images/plist/img_candy/tile_movecorner_TL_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_TL_down.png" Key="images/plist/img_candy/tile_movecorner_TL_down.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_TL_up.png" Key="images/plist/img_candy/tile_movecorner_TL_up.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_TR_2.png" Key="images/plist/img_candy/tile_movecorner_TR_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_TR_down.png" Key="images/plist/img_candy/tile_movecorner_TR_down.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_movecorner_TR_up.png" Key="images/plist/img_candy/tile_movecorner_TR_up.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveDown.png" Key="images/plist/img_candy/tile_moveDown.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveDown_2.png" Key="images/plist/img_candy/tile_moveDown_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveLeft.png" Key="images/plist/img_candy/tile_moveLeft.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveLeft_2.png" Key="images/plist/img_candy/tile_moveLeft_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveRight.png" Key="images/plist/img_candy/tile_moveRight.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveRight_2.png" Key="images/plist/img_candy/tile_moveRight_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveUp.png" Key="images/plist/img_candy/tile_moveUp.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_moveUp_2.png" Key="images/plist/img_candy/tile_moveUp_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_roll.png" Key="images/plist/img_candy/tile_roll.png" />
+              <PlistImageFile Name="images_plist_img_candy_tile_roll_2.png" Key="images/plist/img_candy/tile_roll_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_0.png" Key="images/plist/img_candy/time_bomb_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_1.png" Key="images/plist/img_candy/time_bomb_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_2.png" Key="images/plist/img_candy/time_bomb_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_3.png" Key="images/plist/img_candy/time_bomb_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_4.png" Key="images/plist/img_candy/time_bomb_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_5.png" Key="images/plist/img_candy/time_bomb_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_time_bomb_nomal.png" Key="images/plist/img_candy/time_bomb_nomal.png" />
+              <PlistImageFile Name="images_plist_img_candy_transparent_candy_sprite.png" Key="images/plist/img_candy/transparent_candy_sprite.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_0.png" Key="images/plist/img_candy/umbrella_0.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_1.png" Key="images/plist/img_candy/umbrella_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_2.png" Key="images/plist/img_candy/umbrella_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_3.png" Key="images/plist/img_candy/umbrella_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_4.png" Key="images/plist/img_candy/umbrella_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_bg.png" Key="images/plist/img_candy/umbrella_bg.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_empty.png" Key="images/plist/img_candy/umbrella_empty.png" />
+              <PlistImageFile Name="images_plist_img_candy_umbrella_more.png" Key="images/plist/img_candy/umbrella_more.png" />
+            </PlistImageFolder>
+            <Folder Name="img_dialog">
+              <Image Name="board_6a.png" />
+              <Image Name="board_6b.png" />
+              <Image Name="board_6c.png" />
+              <Image Name="board_6d.png" />
+              <Image Name="board_8.png" />
+              <Image Name="board_9.png" />
+              <Image Name="movead2.png" />
+              <Image Name="star_bgaa.png" />
+            </Folder>
+            <PlistImageFolder Image="img_dialog.png" PListFile="img_dialog.plist" Name=".img_dialog_PList.Dir">
+              <PlistImageFile Name="images_plist_img_dialog_board_1.png" Key="images/plist/img_dialog/board_1.png" />
+              <PlistImageFile Name="images_plist_img_dialog_board_2.png" Key="images/plist/img_dialog/board_2.png" />
+              <PlistImageFile Name="images_plist_img_dialog_board_3.png" Key="images/plist/img_dialog/board_3.png" />
+              <PlistImageFile Name="images_plist_img_dialog_board_5.png" Key="images/plist/img_dialog/board_5.png" />
+              <PlistImageFile Name="images_plist_img_dialog_board_6.png" Key="images/plist/img_dialog/board_6.png" />
+              <PlistImageFile Name="images_plist_img_dialog_board_7.png" Key="images/plist/img_dialog/board_7.png" />
+              <PlistImageFile Name="images_plist_img_dialog_board_7_1.png" Key="images/plist/img_dialog/board_7_1.png" />
+              <PlistImageFile Name="images_plist_img_dialog_dlg_bar.png" Key="images/plist/img_dialog/dlg_bar.png" />
+              <PlistImageFile Name="images_plist_img_dialog_movead.png" Key="images/plist/img_dialog/movead.png" />
+              <PlistImageFile Name="images_plist_img_dialog_outmove_image.png" Key="images/plist/img_dialog/outmove_image.png" />
+              <PlistImageFile Name="images_plist_img_dialog_panel_daily_node_bg.png" Key="images/plist/img_dialog/panel_daily_node_bg.png" />
+              <PlistImageFile Name="images_plist_img_dialog_Popup_frame_top.png" Key="images/plist/img_dialog/Popup_frame_top.png" />
+              <PlistImageFile Name="images_plist_img_dialog_Popup_frame3.png" Key="images/plist/img_dialog/Popup_frame3.png" />
+              <PlistImageFile Name="images_plist_img_dialog_star_bg.png" Key="images/plist/img_dialog/star_bg.png" />
+              <PlistImageFile Name="images_plist_img_dialog_UI_W_lose.png" Key="images/plist/img_dialog/UI_W_lose.png" />
+              <PlistImageFile Name="images_plist_img_dialog_watch_image.png" Key="images/plist/img_dialog/watch_image.png" />
+              <PlistImageFile Name="images_plist_img_dialog_win_star1.png" Key="images/plist/img_dialog/win_star1.png" />
+              <PlistImageFile Name="images_plist_img_dialog_win_star2.png" Key="images/plist/img_dialog/win_star2.png" />
+              <PlistImageFile Name="images_plist_img_dialog_win_star3.png" Key="images/plist/img_dialog/win_star3.png" />
+            </PlistImageFolder>
+            <PlistImageFolder Image="img_effect.png" PListFile="img_effect.plist" Name=".img_effect_PList.Dir">
+              <PlistImageFile Name="images_plist_effect_bigbang01.png" Key="images/plist/effect_bigbang01.png" />
+              <PlistImageFile Name="images_plist_effect_bigbang03.png" Key="images/plist/effect_bigbang03.png" />
+              <PlistImageFile Name="images_plist_firework1.png" Key="images/plist/firework1.png" />
+              <PlistImageFile Name="images_plist_firework2.png" Key="images/plist/firework2.png" />
+              <PlistImageFile Name="images_plist_firework3.png" Key="images/plist/firework3.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_1.png" Key="images/plist/img_effect/0_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_10.png" Key="images/plist/img_effect/0_10.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_11.png" Key="images/plist/img_effect/0_11.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_12.png" Key="images/plist/img_effect/0_12.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_2.png" Key="images/plist/img_effect/0_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_3.png" Key="images/plist/img_effect/0_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_4.png" Key="images/plist/img_effect/0_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_5.png" Key="images/plist/img_effect/0_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_6.png" Key="images/plist/img_effect/0_6.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_7.png" Key="images/plist/img_effect/0_7.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_8.png" Key="images/plist/img_effect/0_8.png" />
+              <PlistImageFile Name="images_plist_img_effect_0_9.png" Key="images/plist/img_effect/0_9.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_1.png" Key="images/plist/img_effect/1_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_10.png" Key="images/plist/img_effect/1_10.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_11.png" Key="images/plist/img_effect/1_11.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_12.png" Key="images/plist/img_effect/1_12.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_2.png" Key="images/plist/img_effect/1_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_3.png" Key="images/plist/img_effect/1_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_4.png" Key="images/plist/img_effect/1_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_5.png" Key="images/plist/img_effect/1_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_6.png" Key="images/plist/img_effect/1_6.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_7.png" Key="images/plist/img_effect/1_7.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_8.png" Key="images/plist/img_effect/1_8.png" />
+              <PlistImageFile Name="images_plist_img_effect_1_9.png" Key="images/plist/img_effect/1_9.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_1.png" Key="images/plist/img_effect/2_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_10.png" Key="images/plist/img_effect/2_10.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_11.png" Key="images/plist/img_effect/2_11.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_12.png" Key="images/plist/img_effect/2_12.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_2.png" Key="images/plist/img_effect/2_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_3.png" Key="images/plist/img_effect/2_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_4.png" Key="images/plist/img_effect/2_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_5.png" Key="images/plist/img_effect/2_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_6.png" Key="images/plist/img_effect/2_6.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_7.png" Key="images/plist/img_effect/2_7.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_8.png" Key="images/plist/img_effect/2_8.png" />
+              <PlistImageFile Name="images_plist_img_effect_2_9.png" Key="images/plist/img_effect/2_9.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_1.png" Key="images/plist/img_effect/3_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_10.png" Key="images/plist/img_effect/3_10.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_11.png" Key="images/plist/img_effect/3_11.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_12.png" Key="images/plist/img_effect/3_12.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_2.png" Key="images/plist/img_effect/3_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_3.png" Key="images/plist/img_effect/3_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_4.png" Key="images/plist/img_effect/3_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_5.png" Key="images/plist/img_effect/3_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_6.png" Key="images/plist/img_effect/3_6.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_7.png" Key="images/plist/img_effect/3_7.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_8.png" Key="images/plist/img_effect/3_8.png" />
+              <PlistImageFile Name="images_plist_img_effect_3_9.png" Key="images/plist/img_effect/3_9.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_1.png" Key="images/plist/img_effect/4_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_10.png" Key="images/plist/img_effect/4_10.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_11.png" Key="images/plist/img_effect/4_11.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_12.png" Key="images/plist/img_effect/4_12.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_2.png" Key="images/plist/img_effect/4_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_3.png" Key="images/plist/img_effect/4_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_4.png" Key="images/plist/img_effect/4_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_5.png" Key="images/plist/img_effect/4_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_6.png" Key="images/plist/img_effect/4_6.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_7.png" Key="images/plist/img_effect/4_7.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_8.png" Key="images/plist/img_effect/4_8.png" />
+              <PlistImageFile Name="images_plist_img_effect_4_9.png" Key="images/plist/img_effect/4_9.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_1.png" Key="images/plist/img_effect/5_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_10.png" Key="images/plist/img_effect/5_10.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_11.png" Key="images/plist/img_effect/5_11.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_12.png" Key="images/plist/img_effect/5_12.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_2.png" Key="images/plist/img_effect/5_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_3.png" Key="images/plist/img_effect/5_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_4.png" Key="images/plist/img_effect/5_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_5.png" Key="images/plist/img_effect/5_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_6.png" Key="images/plist/img_effect/5_6.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_7.png" Key="images/plist/img_effect/5_7.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_8.png" Key="images/plist/img_effect/5_8.png" />
+              <PlistImageFile Name="images_plist_img_effect_5_9.png" Key="images/plist/img_effect/5_9.png" />
+              <PlistImageFile Name="images_plist_img_effect_bomb_ring_1.png" Key="images/plist/img_effect/bomb_ring_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_bomb_ring_2.png" Key="images/plist/img_effect/bomb_ring_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_bonus_coin1.png" Key="images/plist/img_effect/bonus_coin1.png" />
+              <PlistImageFile Name="images_plist_img_effect_bonus_coin2.png" Key="images/plist/img_effect/bonus_coin2.png" />
+              <PlistImageFile Name="images_plist_img_effect_bonus_coin3.png" Key="images/plist/img_effect/bonus_coin3.png" />
+              <PlistImageFile Name="images_plist_img_effect_bonus_coin4.png" Key="images/plist/img_effect/bonus_coin4.png" />
+              <PlistImageFile Name="images_plist_img_effect_bonus_coin5.png" Key="images/plist/img_effect/bonus_coin5.png" />
+              <PlistImageFile Name="images_plist_img_effect_bonus_coin6.png" Key="images/plist/img_effect/bonus_coin6.png" />
+              <PlistImageFile Name="images_plist_img_effect_CFXM2_T_SingleSmoke.png" Key="images/plist/img_effect/CFXM2_T_SingleSmoke.png" />
+              <PlistImageFile Name="images_plist_img_effect_Character_Shine.png" Key="images/plist/img_effect/Character_Shine.png" />
+              <PlistImageFile Name="images_plist_img_effect_Circle.png" Key="images/plist/img_effect/Circle.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_bigbang02.png" Key="images/plist/img_effect/effect_bigbang02.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_eliminateline_gray.png" Key="images/plist/img_effect/effect_eliminateline_gray.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_eliminateline_gray_0.png" Key="images/plist/img_effect/effect_eliminateline_gray_0.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_eliminateline_gray_1.png" Key="images/plist/img_effect/effect_eliminateline_gray_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_eliminateline_gray_2.png" Key="images/plist/img_effect/effect_eliminateline_gray_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_glow.png" Key="images/plist/img_effect/effect_glow.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_glow_16.png" Key="images/plist/img_effect/effect_glow_16.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_light02.png" Key="images/plist/img_effect/effect_light02.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_line_burst.png" Key="images/plist/img_effect/effect_line_burst.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_line_head.png" Key="images/plist/img_effect/effect_line_head.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_reflector01.png" Key="images/plist/img_effect/effect_reflector01.png" />
+              <PlistImageFile Name="images_plist_img_effect_effect_reflector02.png" Key="images/plist/img_effect/effect_reflector02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Effect-Make.png" Key="images/plist/img_effect/Effect-Make.png" />
+              <PlistImageFile Name="images_plist_img_effect_efx_lightning2.png" Key="images/plist/img_effect/efx_lightning2.png" />
+              <PlistImageFile Name="images_plist_img_effect_efx_lightning3.png" Key="images/plist/img_effect/efx_lightning3.png" />
+              <PlistImageFile Name="images_plist_img_effect_efx_lightning4.png" Key="images/plist/img_effect/efx_lightning4.png" />
+              <PlistImageFile Name="images_plist_img_effect_efx_lightning5.png" Key="images/plist/img_effect/efx_lightning5.png" />
+              <PlistImageFile Name="images_plist_img_effect_efx_lightning7.png" Key="images/plist/img_effect/efx_lightning7.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_bomb_1.png" Key="images/plist/img_effect/explode_bomb_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_bomb_2.png" Key="images/plist/img_effect/explode_bomb_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_bomb_3.png" Key="images/plist/img_effect/explode_bomb_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_bomb_4.png" Key="images/plist/img_effect/explode_bomb_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_bomb_5.png" Key="images/plist/img_effect/explode_bomb_5.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_rainbow_1.png" Key="images/plist/img_effect/explode_rainbow_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_rainbow_2.png" Key="images/plist/img_effect/explode_rainbow_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_rainbow_3.png" Key="images/plist/img_effect/explode_rainbow_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_explode_rainbow_4.png" Key="images/plist/img_effect/explode_rainbow_4.png" />
+              <PlistImageFile Name="images_plist_img_effect_Explosion.png" Key="images/plist/img_effect/Explosion.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning_01.png" Key="images/plist/img_effect/Lightning_01.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning_02.png" Key="images/plist/img_effect/Lightning_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning_03.png" Key="images/plist/img_effect/Lightning_03.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning_04.png" Key="images/plist/img_effect/Lightning_04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning_05.png" Key="images/plist/img_effect/Lightning_05.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning_06.png" Key="images/plist/img_effect/Lightning_06.png" />
+              <PlistImageFile Name="images_plist_img_effect_lightning_gray01.png" Key="images/plist/img_effect/lightning_gray01.png" />
+              <PlistImageFile Name="images_plist_img_effect_lightning_gray02.png" Key="images/plist/img_effect/lightning_gray02.png" />
+              <PlistImageFile Name="images_plist_img_effect_lightning_gray03.png" Key="images/plist/img_effect/lightning_gray03.png" />
+              <PlistImageFile Name="images_plist_img_effect_lightning_gray04.png" Key="images/plist/img_effect/lightning_gray04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning0_01.png" Key="images/plist/img_effect/Lightning0_01.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning0_02.png" Key="images/plist/img_effect/Lightning0_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning0_03.png" Key="images/plist/img_effect/Lightning0_03.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning0_04.png" Key="images/plist/img_effect/Lightning0_04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning0_05.png" Key="images/plist/img_effect/Lightning0_05.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning0_06.png" Key="images/plist/img_effect/Lightning0_06.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning2_01.png" Key="images/plist/img_effect/Lightning2_01.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning2_02.png" Key="images/plist/img_effect/Lightning2_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning2_03.png" Key="images/plist/img_effect/Lightning2_03.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning2_04.png" Key="images/plist/img_effect/Lightning2_04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning2_05.png" Key="images/plist/img_effect/Lightning2_05.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning2_06.png" Key="images/plist/img_effect/Lightning2_06.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning3_01.png" Key="images/plist/img_effect/Lightning3_01.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning3_02.png" Key="images/plist/img_effect/Lightning3_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning3_03.png" Key="images/plist/img_effect/Lightning3_03.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning3_04.png" Key="images/plist/img_effect/Lightning3_04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning3_05.png" Key="images/plist/img_effect/Lightning3_05.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning3_06.png" Key="images/plist/img_effect/Lightning3_06.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning4_01.png" Key="images/plist/img_effect/Lightning4_01.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning4_02.png" Key="images/plist/img_effect/Lightning4_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning4_03.png" Key="images/plist/img_effect/Lightning4_03.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning4_04.png" Key="images/plist/img_effect/Lightning4_04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning4_05.png" Key="images/plist/img_effect/Lightning4_05.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning4_06.png" Key="images/plist/img_effect/Lightning4_06.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning5_01.png" Key="images/plist/img_effect/Lightning5_01.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning5_02.png" Key="images/plist/img_effect/Lightning5_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning5_03.png" Key="images/plist/img_effect/Lightning5_03.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning5_04.png" Key="images/plist/img_effect/Lightning5_04.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning5_05.png" Key="images/plist/img_effect/Lightning5_05.png" />
+              <PlistImageFile Name="images_plist_img_effect_Lightning5_06.png" Key="images/plist/img_effect/Lightning5_06.png" />
+              <PlistImageFile Name="images_plist_img_effect_mask_simple_blue.png" Key="images/plist/img_effect/mask_simple_blue.png" />
+              <PlistImageFile Name="images_plist_img_effect_mask_simple_cyan.png" Key="images/plist/img_effect/mask_simple_cyan.png" />
+              <PlistImageFile Name="images_plist_img_effect_mask_simple_green.png" Key="images/plist/img_effect/mask_simple_green.png" />
+              <PlistImageFile Name="images_plist_img_effect_mask_simple_purple.png" Key="images/plist/img_effect/mask_simple_purple.png" />
+              <PlistImageFile Name="images_plist_img_effect_mask_simple_red.png" Key="images/plist/img_effect/mask_simple_red.png" />
+              <PlistImageFile Name="images_plist_img_effect_mask_simple_yellow.png" Key="images/plist/img_effect/mask_simple_yellow.png" />
+              <PlistImageFile Name="images_plist_img_effect_particle_other_boost_change_02.png" Key="images/plist/img_effect/particle_other_boost_change_02.png" />
+              <PlistImageFile Name="images_plist_img_effect_particle_other_boost_use.png" Key="images/plist/img_effect/particle_other_boost_use.png" />
+              <PlistImageFile Name="images_plist_img_effect_particle_other_dot.png" Key="images/plist/img_effect/particle_other_dot.png" />
+              <PlistImageFile Name="images_plist_img_effect_rainbow_light_1.png" Key="images/plist/img_effect/rainbow_light_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_rainbow_particle_1.png" Key="images/plist/img_effect/rainbow_particle_1.png" />
+              <PlistImageFile Name="images_plist_img_effect_rainbow_particle_2.png" Key="images/plist/img_effect/rainbow_particle_2.png" />
+              <PlistImageFile Name="images_plist_img_effect_rainbow_particle_3.png" Key="images/plist/img_effect/rainbow_particle_3.png" />
+              <PlistImageFile Name="images_plist_img_effect_secondFinger.png" Key="images/plist/img_effect/secondFinger.png" />
+              <PlistImageFile Name="images_plist_img_effect_shock_gray01.png" Key="images/plist/img_effect/shock_gray01.png" />
+              <PlistImageFile Name="images_plist_img_effect_shock_gray02.png" Key="images/plist/img_effect/shock_gray02.png" />
+              <PlistImageFile Name="images_plist_img_effect_Spark.png" Key="images/plist/img_effect/Spark.png" />
+              <PlistImageFile Name="images_plist_img_effect_Spark_Bomb.png" Key="images/plist/img_effect/Spark_Bomb.png" />
+              <PlistImageFile Name="images_plist_img_effect_tex_pfx_bubble1.png" Key="images/plist/img_effect/tex_pfx_bubble1.png" />
+              <PlistImageFile Name="images_plist_img_effect_tex_pfx_bubble2.png" Key="images/plist/img_effect/tex_pfx_bubble2.png" />
+              <PlistImageFile Name="images_plist_img_effect_tex_pfx_bubble3.png" Key="images/plist/img_effect/tex_pfx_bubble3.png" />
+              <PlistImageFile Name="images_plist_img_effect_tex_pfx_bubble4.png" Key="images/plist/img_effect/tex_pfx_bubble4.png" />
+              <PlistImageFile Name="images_plist_img_effect_umbrella_full.png" Key="images/plist/img_effect/umbrella_full.png" />
+              <PlistImageFile Name="images_plist_img_effect_white_circle2.png" Key="images/plist/img_effect/white_circle2.png" />
+            </PlistImageFolder>
+            <PlistImageFolder Image="img_mapnav.png" PListFile="img_mapnav.plist" Name=".img_mapnav_PList.Dir">
+              <PlistImageFile Name="images_plist_mapnav_BC_landmark_symbol_1.png" Key="images/plist/mapnav/BC_landmark_symbol_1.png" />
+              <PlistImageFile Name="images_plist_mapnav_BC_landmark_symbol_2.png" Key="images/plist/mapnav/BC_landmark_symbol_2.png" />
+              <PlistImageFile Name="images_plist_mapnav_BC_landmark_symbol_3.png" Key="images/plist/mapnav/BC_landmark_symbol_3.png" />
+              <PlistImageFile Name="images_plist_mapnav_BC_landmark_symbol_4.png" Key="images/plist/mapnav/BC_landmark_symbol_4.png" />
+              <PlistImageFile Name="images_plist_mapnav_BC_landmark_symbol_5.png" Key="images/plist/mapnav/BC_landmark_symbol_5.png" />
+              <PlistImageFile Name="images_plist_mapnav_hk01.png" Key="images/plist/mapnav/hk01.png" />
+              <PlistImageFile Name="images_plist_mapnav_hk02.png" Key="images/plist/mapnav/hk02.png" />
+              <PlistImageFile Name="images_plist_mapnav_lableb.png" Key="images/plist/mapnav/lableb.png" />
+              <PlistImageFile Name="images_plist_mapnav_landmark_locked.png" Key="images/plist/mapnav/landmark_locked.png" />
+              <PlistImageFile Name="images_plist_mapnav_map_level.png" Key="images/plist/mapnav/map_level.png" />
+              <PlistImageFile Name="images_plist_mapnav_map_line.png" Key="images/plist/mapnav/map_line.png" />
+              <PlistImageFile Name="images_plist_mapnav_map_road_0a.png" Key="images/plist/mapnav/map_road_0a.png" />
+              <PlistImageFile Name="images_plist_mapnav_map_road_0b.png" Key="images/plist/mapnav/map_road_0b.png" />
+              <PlistImageFile Name="images_plist_mapnav_map_road_1a.png" Key="images/plist/mapnav/map_road_1a.png" />
+              <PlistImageFile Name="images_plist_mapnav_map_road_1b.png" Key="images/plist/mapnav/map_road_1b.png" />
+              <PlistImageFile Name="images_plist_mapnav_slide_scene_slice.png" Key="images/plist/mapnav/slide_scene_slice.png" />
+              <PlistImageFile Name="images_plist_mapnav_top_star_1.png" Key="images/plist/mapnav/top_star_1.png" />
+            </PlistImageFolder>
+            <PlistImageFolder Image="img_puzzle.png" PListFile="img_puzzle.plist" Name=".img_puzzle_PList.Dir">
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg1.png" Key="images/plist/img_candy/puzzle/bg1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg2.png" Key="images/plist/img_candy/puzzle/bg2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg3.png" Key="images/plist/img_candy/puzzle/bg3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg4.png" Key="images/plist/img_candy/puzzle/bg4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg5.png" Key="images/plist/img_candy/puzzle/bg5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg6.png" Key="images/plist/img_candy/puzzle/bg6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg7.png" Key="images/plist/img_candy/puzzle/bg7.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg8.png" Key="images/plist/img_candy/puzzle/bg8.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_bg9.png" Key="images/plist/img_candy/puzzle/bg9.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_0_1.png" Key="images/plist/img_candy/puzzle/p2x2_0_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_0_2.png" Key="images/plist/img_candy/puzzle/p2x2_0_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_0_3.png" Key="images/plist/img_candy/puzzle/p2x2_0_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_0_4.png" Key="images/plist/img_candy/puzzle/p2x2_0_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_1_1.png" Key="images/plist/img_candy/puzzle/p2x2_1_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_1_2.png" Key="images/plist/img_candy/puzzle/p2x2_1_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_1_3.png" Key="images/plist/img_candy/puzzle/p2x2_1_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_1_4.png" Key="images/plist/img_candy/puzzle/p2x2_1_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_2_1.png" Key="images/plist/img_candy/puzzle/p2x2_2_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_2_2.png" Key="images/plist/img_candy/puzzle/p2x2_2_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_2_3.png" Key="images/plist/img_candy/puzzle/p2x2_2_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x2_2_4.png" Key="images/plist/img_candy/puzzle/p2x2_2_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_0_1.png" Key="images/plist/img_candy/puzzle/p2x3_0_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_0_2.png" Key="images/plist/img_candy/puzzle/p2x3_0_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_0_3.png" Key="images/plist/img_candy/puzzle/p2x3_0_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_0_4.png" Key="images/plist/img_candy/puzzle/p2x3_0_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_0_5.png" Key="images/plist/img_candy/puzzle/p2x3_0_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_0_6.png" Key="images/plist/img_candy/puzzle/p2x3_0_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_1_1.png" Key="images/plist/img_candy/puzzle/p2x3_1_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_1_2.png" Key="images/plist/img_candy/puzzle/p2x3_1_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_1_3.png" Key="images/plist/img_candy/puzzle/p2x3_1_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_1_4.png" Key="images/plist/img_candy/puzzle/p2x3_1_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_1_5.png" Key="images/plist/img_candy/puzzle/p2x3_1_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_1_6.png" Key="images/plist/img_candy/puzzle/p2x3_1_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_2_1.png" Key="images/plist/img_candy/puzzle/p2x3_2_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_2_2.png" Key="images/plist/img_candy/puzzle/p2x3_2_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_2_3.png" Key="images/plist/img_candy/puzzle/p2x3_2_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_2_4.png" Key="images/plist/img_candy/puzzle/p2x3_2_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_2_5.png" Key="images/plist/img_candy/puzzle/p2x3_2_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p2x3_2_6.png" Key="images/plist/img_candy/puzzle/p2x3_2_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_0_1.png" Key="images/plist/img_candy/puzzle/p3x2_0_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_0_2.png" Key="images/plist/img_candy/puzzle/p3x2_0_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_0_3.png" Key="images/plist/img_candy/puzzle/p3x2_0_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_0_4.png" Key="images/plist/img_candy/puzzle/p3x2_0_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_0_5.png" Key="images/plist/img_candy/puzzle/p3x2_0_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_0_6.png" Key="images/plist/img_candy/puzzle/p3x2_0_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_1_1.png" Key="images/plist/img_candy/puzzle/p3x2_1_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_1_2.png" Key="images/plist/img_candy/puzzle/p3x2_1_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_1_3.png" Key="images/plist/img_candy/puzzle/p3x2_1_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_1_4.png" Key="images/plist/img_candy/puzzle/p3x2_1_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_1_5.png" Key="images/plist/img_candy/puzzle/p3x2_1_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_1_6.png" Key="images/plist/img_candy/puzzle/p3x2_1_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_2_1.png" Key="images/plist/img_candy/puzzle/p3x2_2_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_2_2.png" Key="images/plist/img_candy/puzzle/p3x2_2_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_2_3.png" Key="images/plist/img_candy/puzzle/p3x2_2_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_2_4.png" Key="images/plist/img_candy/puzzle/p3x2_2_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_2_5.png" Key="images/plist/img_candy/puzzle/p3x2_2_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x2_2_6.png" Key="images/plist/img_candy/puzzle/p3x2_2_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_1.png" Key="images/plist/img_candy/puzzle/p3x3_0_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_2.png" Key="images/plist/img_candy/puzzle/p3x3_0_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_3.png" Key="images/plist/img_candy/puzzle/p3x3_0_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_4.png" Key="images/plist/img_candy/puzzle/p3x3_0_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_5.png" Key="images/plist/img_candy/puzzle/p3x3_0_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_6.png" Key="images/plist/img_candy/puzzle/p3x3_0_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_7.png" Key="images/plist/img_candy/puzzle/p3x3_0_7.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_8.png" Key="images/plist/img_candy/puzzle/p3x3_0_8.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_0_9.png" Key="images/plist/img_candy/puzzle/p3x3_0_9.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_1.png" Key="images/plist/img_candy/puzzle/p3x3_1_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_2.png" Key="images/plist/img_candy/puzzle/p3x3_1_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_3.png" Key="images/plist/img_candy/puzzle/p3x3_1_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_4.png" Key="images/plist/img_candy/puzzle/p3x3_1_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_5.png" Key="images/plist/img_candy/puzzle/p3x3_1_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_6.png" Key="images/plist/img_candy/puzzle/p3x3_1_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_7.png" Key="images/plist/img_candy/puzzle/p3x3_1_7.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_8.png" Key="images/plist/img_candy/puzzle/p3x3_1_8.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_1_9.png" Key="images/plist/img_candy/puzzle/p3x3_1_9.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_1.png" Key="images/plist/img_candy/puzzle/p3x3_2_1.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_2.png" Key="images/plist/img_candy/puzzle/p3x3_2_2.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_3.png" Key="images/plist/img_candy/puzzle/p3x3_2_3.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_4.png" Key="images/plist/img_candy/puzzle/p3x3_2_4.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_5.png" Key="images/plist/img_candy/puzzle/p3x3_2_5.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_6.png" Key="images/plist/img_candy/puzzle/p3x3_2_6.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_7.png" Key="images/plist/img_candy/puzzle/p3x3_2_7.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_8.png" Key="images/plist/img_candy/puzzle/p3x3_2_8.png" />
+              <PlistImageFile Name="images_plist_img_candy_puzzle_p3x3_2_9.png" Key="images/plist/img_candy/puzzle/p3x3_2_9.png" />
+            </PlistImageFolder>
+            <PlistImageFolder Image="img_tex_map.png" PListFile="img_tex_map.plist" Name=".img_tex_map_PList.Dir">
+              <PlistImageFile Name="images_plist_tex_map_map_exit.png" Key="images/plist/tex_map/map_exit.png" />
+              <PlistImageFile Name="images_plist_tex_map_tile_warp_1.png" Key="images/plist/tex_map/tile_warp_1.png" />
+              <PlistImageFile Name="images_plist_tex_map_tile_warp_2.png" Key="images/plist/tex_map/tile_warp_2.png" />
+            </PlistImageFolder>
+            <PlistImageFolder Image="img_UI.png" PListFile="img_UI.plist" Name=".img_UI_PList.Dir">
+              <PlistImageFile Name="images_plist_UI_anniu01.png" Key="images/plist/UI/anniu01.png" />
+              <PlistImageFile Name="images_plist_UI_btn_3.png" Key="images/plist/UI/btn_3.png" />
+              <PlistImageFile Name="images_plist_UI_btn_6.png" Key="images/plist/UI/btn_6.png" />
+              <PlistImageFile Name="images_plist_UI_btn_6_gray.png" Key="images/plist/UI/btn_6_gray.png" />
+              <PlistImageFile Name="images_plist_UI_btn_8.png" Key="images/plist/UI/btn_8.png" />
+              <PlistImageFile Name="images_plist_UI_btn_8_gray.png" Key="images/plist/UI/btn_8_gray.png" />
+              <PlistImageFile Name="images_plist_UI_btn_buy_item.png" Key="images/plist/UI/btn_buy_item.png" />
+              <PlistImageFile Name="images_plist_UI_btn_buy_item1.png" Key="images/plist/UI/btn_buy_item1.png" />
+              <PlistImageFile Name="images_plist_UI_btn_green.png" Key="images/plist/UI/btn_green.png" />
+              <PlistImageFile Name="images_plist_UI_btn_green1.png" Key="images/plist/UI/btn_green1.png" />
+              <PlistImageFile Name="images_plist_UI_button_tv.png" Key="images/plist/UI/button_tv.png" />
+              <PlistImageFile Name="images_plist_UI_daily1.png" Key="images/plist/UI/daily1.png" />
+              <PlistImageFile Name="images_plist_UI_daily1Lock.png" Key="images/plist/UI/daily1Lock.png" />
+              <PlistImageFile Name="images_plist_UI_dlg_btn_close.png" Key="images/plist/UI/dlg_btn_close.png" />
+              <PlistImageFile Name="images_plist_UI_dlg_item_bg.png" Key="images/plist/UI/dlg_item_bg.png" />
+              <PlistImageFile Name="images_plist_UI_dlg_shop_board.png" Key="images/plist/UI/dlg_shop_board.png" />
+              <PlistImageFile Name="images_plist_UI_game_scorebar_b.png" Key="images/plist/UI/game_scorebar_b.png" />
+              <PlistImageFile Name="images_plist_UI_icon_quit.png" Key="images/plist/UI/icon_quit.png" />
+              <PlistImageFile Name="images_plist_UI_icon_tick.png" Key="images/plist/UI/icon_tick.png" />
+              <PlistImageFile Name="images_plist_UI_lastre.png" Key="images/plist/UI/lastre.png" />
+              <PlistImageFile Name="images_plist_UI_lobby_btn_map.png" Key="images/plist/UI/lobby_btn_map.png" />
+              <PlistImageFile Name="images_plist_UI_lobby_btn_option.png" Key="images/plist/UI/lobby_btn_option.png" />
+              <PlistImageFile Name="images_plist_UI_lobby_img_coin.png" Key="images/plist/UI/lobby_img_coin.png" />
+              <PlistImageFile Name="images_plist_UI_map_stage_sign.png" Key="images/plist/UI/map_stage_sign.png" />
+              <PlistImageFile Name="images_plist_UI_play.png" Key="images/plist/UI/play.png" />
+              <PlistImageFile Name="images_plist_UI_rate_star.png" Key="images/plist/UI/rate_star.png" />
+              <PlistImageFile Name="images_plist_UI_rtext.png" Key="images/plist/UI/rtext.png" />
+              <PlistImageFile Name="images_plist_UI_rtext1.png" Key="images/plist/UI/rtext1.png" />
+              <PlistImageFile Name="images_plist_UI_score_prog_star_1.png" Key="images/plist/UI/score_prog_star_1.png" />
+              <PlistImageFile Name="images_plist_UI_shop_coin_pack1.png" Key="images/plist/UI/shop_coin_pack1.png" />
+              <PlistImageFile Name="images_plist_UI_shop_coin_pack2.png" Key="images/plist/UI/shop_coin_pack2.png" />
+              <PlistImageFile Name="images_plist_UI_shop_coin_pack3.png" Key="images/plist/UI/shop_coin_pack3.png" />
+              <PlistImageFile Name="images_plist_UI_shop_coin_pack4.png" Key="images/plist/UI/shop_coin_pack4.png" />
+              <PlistImageFile Name="images_plist_UI_shop_coin_pack5.png" Key="images/plist/UI/shop_coin_pack5.png" />
+              <PlistImageFile Name="images_plist_UI_shop_coin_pack6.png" Key="images/plist/UI/shop_coin_pack6.png" />
+              <PlistImageFile Name="images_plist_UI_star_bonus.png" Key="images/plist/UI/star_bonus.png" />
+              <PlistImageFile Name="images_plist_UI_title_loading_back.png" Key="images/plist/UI/title_loading_back.png" />
+              <PlistImageFile Name="images_plist_UI_title_loading_fore.png" Key="images/plist/UI/title_loading_fore.png" />
+              <PlistImageFile Name="images_plist_UI_title-logo.png" Key="images/plist/UI/title-logo.png" />
+              <PlistImageFile Name="images_plist_UI_tutorial_continue.png" Key="images/plist/UI/tutorial_continue.png" />
+              <PlistImageFile Name="images_plist_UI_tutorial_label_bg.png" Key="images/plist/UI/tutorial_label_bg.png" />
+              <PlistImageFile Name="images_plist_UI_tutorial_mask.png" Key="images/plist/UI/tutorial_mask.png" />
+              <PlistImageFile Name="images_plist_UI_UI_buttne-item-bg.png" Key="images/plist/UI/UI_buttne-item-bg.png" />
+              <PlistImageFile Name="images_plist_UI_Ui_Button_Setting.png" Key="images/plist/UI/Ui_Button_Setting.png" />
+              <PlistImageFile Name="images_plist_UI_UI_Coin_bar.png" Key="images/plist/UI/UI_Coin_bar.png" />
+              <PlistImageFile Name="images_plist_UI_UI_Coin_Plus.png" Key="images/plist/UI/UI_Coin_Plus.png" />
+              <PlistImageFile Name="images_plist_UI_Ui_Fail_Move.png" Key="images/plist/UI/Ui_Fail_Move.png" />
+              <PlistImageFile Name="images_plist_UI_Ui_icon_music off.png" Key="images/plist/UI/Ui_icon_music off.png" />
+              <PlistImageFile Name="images_plist_UI_Ui_icon_music on.png" Key="images/plist/UI/Ui_icon_music on.png" />
+              <PlistImageFile Name="images_plist_UI_Ui_icon_sfx_off.png" Key="images/plist/UI/Ui_icon_sfx_off.png" />
+              <PlistImageFile Name="images_plist_UI_Ui_icon_sfx_on.png" Key="images/plist/UI/Ui_icon_sfx_on.png" />
+              <PlistImageFile Name="images_plist_UI_UI_play_move-gauge box1.png" Key="images/plist/UI/UI_play_move-gauge box1.png" />
+              <PlistImageFile Name="images_plist_UI_UI_stage_block.png" Key="images/plist/UI/UI_stage_block.png" />
+              <PlistImageFile Name="images_plist_UI_UI_stage_block_in_hole.png" Key="images/plist/UI/UI_stage_block_in_hole.png" />
+              <PlistImageFile Name="images_plist_UI_UI_stage_block_in_hole_color.png" Key="images/plist/UI/UI_stage_block_in_hole_color.png" />
+              <PlistImageFile Name="images_plist_UI_UI_stage_Play_button.png" Key="images/plist/UI/UI_stage_Play_button.png" />
+              <PlistImageFile Name="images_plist_UI_UI_star_bar.png" Key="images/plist/UI/UI_star_bar.png" />
+              <PlistImageFile Name="images_plist_UI_UI_star_bar2.png" Key="images/plist/UI/UI_star_bar2.png" />
+            </PlistImageFolder>
+            <PlistImageFolder Image="map.png" PListFile="map.plist" Name=".map_PList.Dir">
+              <PlistImageFile Name="images_plist_map_balloon.png" Key="images/plist/map/balloon.png" />
+              <PlistImageFile Name="images_plist_map_level_icon_0.png" Key="images/plist/map/level_icon_0.png" />
+              <PlistImageFile Name="images_plist_map_level_icon_0_down.png" Key="images/plist/map/level_icon_0_down.png" />
+              <PlistImageFile Name="images_plist_map_level_icon_0_locked.png" Key="images/plist/map/level_icon_0_locked.png" />
+              <PlistImageFile Name="images_plist_map_level_indicator.png" Key="images/plist/map/level_indicator.png" />
+              <PlistImageFile Name="images_plist_map_star1.png" Key="images/plist/map/star1.png" />
+              <PlistImageFile Name="images_plist_map_star2.png" Key="images/plist/map/star2.png" />
+              <PlistImageFile Name="images_plist_map_star3.png" Key="images/plist/map/star3.png" />
+            </PlistImageFolder>
+            <Folder Name="UI">
+              <Image Name="rate_back.png" />
+              <Image Name="rate_button.png" />
+              <Image Name="rstar.png" />
+              <Image Name="UI_buttne-item-b.png" />
+              <Image Name="UI_Coin.png" />
+              <Image Name="UI_star_bar3.png" />
+            </Folder>
+          </Folder>
+        </Folder>
+        <Folder Name="pets">
+          <Folder Name="dress">
+            <Folder Name="clothes">
+              <Image Name="clothes10.png" />
+            </Folder>
+          </Folder>
+          <PlistImageFolder Image="img_items.png" PListFile="img_items.plist" Name=".img_items_PList.Dir">
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes1.png" Key="pets/dress/icon_clothes/clothes1.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes10.png" Key="pets/dress/icon_clothes/clothes10.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes11.png" Key="pets/dress/icon_clothes/clothes11.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes12.png" Key="pets/dress/icon_clothes/clothes12.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes13.png" Key="pets/dress/icon_clothes/clothes13.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes14.png" Key="pets/dress/icon_clothes/clothes14.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes15.png" Key="pets/dress/icon_clothes/clothes15.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes16.png" Key="pets/dress/icon_clothes/clothes16.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes17.png" Key="pets/dress/icon_clothes/clothes17.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes18.png" Key="pets/dress/icon_clothes/clothes18.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes19.png" Key="pets/dress/icon_clothes/clothes19.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes2.png" Key="pets/dress/icon_clothes/clothes2.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes20.png" Key="pets/dress/icon_clothes/clothes20.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes21.png" Key="pets/dress/icon_clothes/clothes21.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes22.png" Key="pets/dress/icon_clothes/clothes22.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes23.png" Key="pets/dress/icon_clothes/clothes23.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes24.png" Key="pets/dress/icon_clothes/clothes24.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes25.png" Key="pets/dress/icon_clothes/clothes25.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes26.png" Key="pets/dress/icon_clothes/clothes26.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes27.png" Key="pets/dress/icon_clothes/clothes27.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes28.png" Key="pets/dress/icon_clothes/clothes28.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes29.png" Key="pets/dress/icon_clothes/clothes29.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes3.png" Key="pets/dress/icon_clothes/clothes3.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes4.png" Key="pets/dress/icon_clothes/clothes4.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes5.png" Key="pets/dress/icon_clothes/clothes5.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes6.png" Key="pets/dress/icon_clothes/clothes6.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes7.png" Key="pets/dress/icon_clothes/clothes7.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes8.png" Key="pets/dress/icon_clothes/clothes8.png" />
+            <PlistImageFile Name="pets_dress_icon_clothes_clothes9.png" Key="pets/dress/icon_clothes/clothes9.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses1.png" Key="pets/dress/icon_glass/glasses1.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses10.png" Key="pets/dress/icon_glass/glasses10.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses11.png" Key="pets/dress/icon_glass/glasses11.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses12.png" Key="pets/dress/icon_glass/glasses12.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses13.png" Key="pets/dress/icon_glass/glasses13.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses2.png" Key="pets/dress/icon_glass/glasses2.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses3.png" Key="pets/dress/icon_glass/glasses3.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses4.png" Key="pets/dress/icon_glass/glasses4.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses5.png" Key="pets/dress/icon_glass/glasses5.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses6.png" Key="pets/dress/icon_glass/glasses6.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses7.png" Key="pets/dress/icon_glass/glasses7.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses8.png" Key="pets/dress/icon_glass/glasses8.png" />
+            <PlistImageFile Name="pets_dress_icon_glass_glasses9.png" Key="pets/dress/icon_glass/glasses9.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear1.png" Key="pets/dress/icon_headwear/headwear1.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear10.png" Key="pets/dress/icon_headwear/headwear10.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear11.png" Key="pets/dress/icon_headwear/headwear11.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear12.png" Key="pets/dress/icon_headwear/headwear12.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear13.png" Key="pets/dress/icon_headwear/headwear13.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear14.png" Key="pets/dress/icon_headwear/headwear14.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear15.png" Key="pets/dress/icon_headwear/headwear15.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear16.png" Key="pets/dress/icon_headwear/headwear16.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear17.png" Key="pets/dress/icon_headwear/headwear17.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear18.png" Key="pets/dress/icon_headwear/headwear18.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear19.png" Key="pets/dress/icon_headwear/headwear19.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear2.png" Key="pets/dress/icon_headwear/headwear2.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear20.png" Key="pets/dress/icon_headwear/headwear20.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear21.png" Key="pets/dress/icon_headwear/headwear21.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear22.png" Key="pets/dress/icon_headwear/headwear22.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear23.png" Key="pets/dress/icon_headwear/headwear23.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear24.png" Key="pets/dress/icon_headwear/headwear24.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear25.png" Key="pets/dress/icon_headwear/headwear25.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear26.png" Key="pets/dress/icon_headwear/headwear26.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear27.png" Key="pets/dress/icon_headwear/headwear27.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear28.png" Key="pets/dress/icon_headwear/headwear28.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear29.png" Key="pets/dress/icon_headwear/headwear29.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear3.png" Key="pets/dress/icon_headwear/headwear3.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear30.png" Key="pets/dress/icon_headwear/headwear30.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear31.png" Key="pets/dress/icon_headwear/headwear31.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear32.png" Key="pets/dress/icon_headwear/headwear32.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear4.png" Key="pets/dress/icon_headwear/headwear4.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear5.png" Key="pets/dress/icon_headwear/headwear5.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear6.png" Key="pets/dress/icon_headwear/headwear6.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear7.png" Key="pets/dress/icon_headwear/headwear7.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear8.png" Key="pets/dress/icon_headwear/headwear8.png" />
+            <PlistImageFile Name="pets_dress_icon_headwear_headwear9.png" Key="pets/dress/icon_headwear/headwear9.png" />
+            <PlistImageFile Name="pets_item_food_1.png" Key="pets/item/food/1.png" />
+            <PlistImageFile Name="pets_item_food_10.png" Key="pets/item/food/10.png" />
+            <PlistImageFile Name="pets_item_food_11.png" Key="pets/item/food/11.png" />
+            <PlistImageFile Name="pets_item_food_12.png" Key="pets/item/food/12.png" />
+            <PlistImageFile Name="pets_item_food_13.png" Key="pets/item/food/13.png" />
+            <PlistImageFile Name="pets_item_food_14.png" Key="pets/item/food/14.png" />
+            <PlistImageFile Name="pets_item_food_15.png" Key="pets/item/food/15.png" />
+            <PlistImageFile Name="pets_item_food_16.png" Key="pets/item/food/16.png" />
+            <PlistImageFile Name="pets_item_food_2.png" Key="pets/item/food/2.png" />
+            <PlistImageFile Name="pets_item_food_3.png" Key="pets/item/food/3.png" />
+            <PlistImageFile Name="pets_item_food_4.png" Key="pets/item/food/4.png" />
+            <PlistImageFile Name="pets_item_food_5.png" Key="pets/item/food/5.png" />
+            <PlistImageFile Name="pets_item_food_6.png" Key="pets/item/food/6.png" />
+            <PlistImageFile Name="pets_item_food_7.png" Key="pets/item/food/7.png" />
+            <PlistImageFile Name="pets_item_food_8.png" Key="pets/item/food/8.png" />
+            <PlistImageFile Name="pets_item_food_9.png" Key="pets/item/food/9.png" />
+            <PlistImageFile Name="pets_item_food_icon_1.png" Key="pets/item/food_icon/1.png" />
+            <PlistImageFile Name="pets_item_food_icon_10.png" Key="pets/item/food_icon/10.png" />
+            <PlistImageFile Name="pets_item_food_icon_11.png" Key="pets/item/food_icon/11.png" />
+            <PlistImageFile Name="pets_item_food_icon_12.png" Key="pets/item/food_icon/12.png" />
+            <PlistImageFile Name="pets_item_food_icon_13.png" Key="pets/item/food_icon/13.png" />
+            <PlistImageFile Name="pets_item_food_icon_14.png" Key="pets/item/food_icon/14.png" />
+            <PlistImageFile Name="pets_item_food_icon_15.png" Key="pets/item/food_icon/15.png" />
+            <PlistImageFile Name="pets_item_food_icon_16.png" Key="pets/item/food_icon/16.png" />
+            <PlistImageFile Name="pets_item_food_icon_2.png" Key="pets/item/food_icon/2.png" />
+            <PlistImageFile Name="pets_item_food_icon_3.png" Key="pets/item/food_icon/3.png" />
+            <PlistImageFile Name="pets_item_food_icon_4.png" Key="pets/item/food_icon/4.png" />
+            <PlistImageFile Name="pets_item_food_icon_5.png" Key="pets/item/food_icon/5.png" />
+            <PlistImageFile Name="pets_item_food_icon_6.png" Key="pets/item/food_icon/6.png" />
+            <PlistImageFile Name="pets_item_food_icon_7.png" Key="pets/item/food_icon/7.png" />
+            <PlistImageFile Name="pets_item_food_icon_8.png" Key="pets/item/food_icon/8.png" />
+            <PlistImageFile Name="pets_item_food_icon_9.png" Key="pets/item/food_icon/9.png" />
+            <PlistImageFile Name="pets_item_wash_1.png" Key="pets/item/wash/1.png" />
+            <PlistImageFile Name="pets_item_wash_2.png" Key="pets/item/wash/2.png" />
+            <PlistImageFile Name="pets_item_wash_3.png" Key="pets/item/wash/3.png" />
+            <PlistImageFile Name="pets_item_wash_4.png" Key="pets/item/wash/4.png" />
+            <PlistImageFile Name="pets_item_wash_5.png" Key="pets/item/wash/5.png" />
+          </PlistImageFolder>
+          <PlistImageFolder Image="img_puzzle.png" PListFile="img_puzzle.plist" Name=".img_puzzle_PList.Dir">
+            <PlistImageFile Name="pets_puzzle_back1.png" Key="pets/puzzle/back1.png" />
+            <PlistImageFile Name="pets_puzzle_button.png" Key="pets/puzzle/button.png" />
+            <PlistImageFile Name="pets_puzzle_floor.png" Key="pets/puzzle/floor.png" />
+            <PlistImageFile Name="pets_puzzle_iconpuzzle.png" Key="pets/puzzle/iconpuzzle.png" />
+            <PlistImageFile Name="pets_puzzle_next.png" Key="pets/puzzle/next.png" />
+            <PlistImageFile Name="pets_puzzle_puzzle_house.png" Key="pets/puzzle/puzzle_house.png" />
+            <PlistImageFile Name="pets_puzzle_puzzle1.png" Key="pets/puzzle/puzzle1.png" />
+            <PlistImageFile Name="pets_puzzle_puzzle2.png" Key="pets/puzzle/puzzle2.png" />
+            <PlistImageFile Name="pets_puzzle_puzzle3.png" Key="pets/puzzle/puzzle3.png" />
+            <PlistImageFile Name="pets_puzzle_puzzle4.png" Key="pets/puzzle/puzzle4.png" />
+            <PlistImageFile Name="pets_puzzle_puzzle5.png" Key="pets/puzzle/puzzle5.png" />
+            <PlistImageFile Name="pets_puzzle_UI_Coin_bar.png" Key="pets/puzzle/UI_Coin_bar.png" />
+          </PlistImageFolder>
+          <PlistImageFolder Image="img_ui.png" PListFile="img_ui.plist" Name=".img_ui_PList.Dir">
+            <PlistImageFile Name="pets_item_cup_body.png" Key="pets/item/cup/body.png" />
+            <PlistImageFile Name="pets_item_cup_color1.png" Key="pets/item/cup/color1.png" />
+            <PlistImageFile Name="pets_item_cup_color2.png" Key="pets/item/cup/color2.png" />
+            <PlistImageFile Name="pets_item_cup_cup.png" Key="pets/item/cup/cup.png" />
+            <PlistImageFile Name="pets_item_cup_top.png" Key="pets/item/cup/top.png" />
+            <PlistImageFile Name="pets_item_wash_bubble1.png" Key="pets/item/wash/bubble1.png" />
+            <PlistImageFile Name="pets_item_wash_bubble2.png" Key="pets/item/wash/bubble2.png" />
+            <PlistImageFile Name="pets_item_wash_bubble3.png" Key="pets/item/wash/bubble3.png" />
+            <PlistImageFile Name="pets_item_wash_bubble4.png" Key="pets/item/wash/bubble4.png" />
+            <PlistImageFile Name="pets_item_wash_bubble5.png" Key="pets/item/wash/bubble5.png" />
+            <PlistImageFile Name="pets_ui_add.png" Key="pets/ui/add.png" />
+            <PlistImageFile Name="pets_ui_batheLock.png" Key="pets/ui/batheLock.png" />
+            <PlistImageFile Name="pets_ui_batheOff.png" Key="pets/ui/batheOff.png" />
+            <PlistImageFile Name="pets_ui_batheOn.png" Key="pets/ui/batheOn.png" />
+            <PlistImageFile Name="pets_ui_bg1.png" Key="pets/ui/bg1.png" />
+            <PlistImageFile Name="pets_ui_bg2.png" Key="pets/ui/bg2.png" />
+            <PlistImageFile Name="pets_ui_bg3.png" Key="pets/ui/bg3.png" />
+            <PlistImageFile Name="pets_ui_bg5.png" Key="pets/ui/bg5.png" />
+            <PlistImageFile Name="pets_ui_bgCommon2.png" Key="pets/ui/bgCommon2.png" />
+            <PlistImageFile Name="pets_ui_black.png" Key="pets/ui/black.png" />
+            <PlistImageFile Name="pets_ui_bottomBg.png" Key="pets/ui/bottomBg.png" />
+            <PlistImageFile Name="pets_ui_common_shouzhi.png" Key="pets/ui/common_shouzhi.png" />
+            <PlistImageFile Name="pets_ui_common_shouzhi1.png" Key="pets/ui/common_shouzhi1.png" />
+            <PlistImageFile Name="pets_ui_da .png" Key="pets/ui/da .png" />
+            <PlistImageFile Name="pets_ui_dialogTitle8.png" Key="pets/ui/dialogTitle8.png" />
+            <PlistImageFile Name="pets_ui_dialogue.png" Key="pets/ui/dialogue.png" />
+            <PlistImageFile Name="pets_ui_dialogue3.png" Key="pets/ui/dialogue3.png" />
+            <PlistImageFile Name="pets_ui_dialogueDirect.png" Key="pets/ui/dialogueDirect.png" />
+            <PlistImageFile Name="pets_ui_dialogueDirect3.png" Key="pets/ui/dialogueDirect3.png" />
+            <PlistImageFile Name="pets_ui_dressLock.png" Key="pets/ui/dressLock.png" />
+            <PlistImageFile Name="pets_ui_dressOff.png" Key="pets/ui/dressOff.png" />
+            <PlistImageFile Name="pets_ui_dressOn.png" Key="pets/ui/dressOn.png" />
+            <PlistImageFile Name="pets_ui_drop.png" Key="pets/ui/drop.png" />
+            <PlistImageFile Name="pets_ui_eatLock.png" Key="pets/ui/eatLock.png" />
+            <PlistImageFile Name="pets_ui_eatOff.png" Key="pets/ui/eatOff.png" />
+            <PlistImageFile Name="pets_ui_eatOn.png" Key="pets/ui/eatOn.png" />
+            <PlistImageFile Name="pets_ui_finger.png" Key="pets/ui/finger.png" />
+            <PlistImageFile Name="pets_ui_giftBox.png" Key="pets/ui/giftBox.png" />
+            <PlistImageFile Name="pets_ui_happyProgress.png" Key="pets/ui/happyProgress.png" />
+            <PlistImageFile Name="pets_ui_happyProgressBg.png" Key="pets/ui/happyProgressBg.png" />
+            <PlistImageFile Name="pets_ui_hintlock.png" Key="pets/ui/hintlock.png" />
+            <PlistImageFile Name="pets_ui_left.png" Key="pets/ui/left.png" />
+            <PlistImageFile Name="pets_ui_lock.png" Key="pets/ui/lock.png" />
+            <PlistImageFile Name="pets_ui_mask_btn.png" Key="pets/ui/mask_btn.png" />
+            <PlistImageFile Name="pets_ui_monopoly_naozhong.png" Key="pets/ui/monopoly_naozhong.png" />
+            <PlistImageFile Name="pets_ui_new.png" Key="pets/ui/new.png" />
+            <PlistImageFile Name="pets_ui_ok.png" Key="pets/ui/ok.png" />
+            <PlistImageFile Name="pets_ui_pet1Lock.png" Key="pets/ui/pet1Lock.png" />
+            <PlistImageFile Name="pets_ui_pet1Off.png" Key="pets/ui/pet1Off.png" />
+            <PlistImageFile Name="pets_ui_pet1On.png" Key="pets/ui/pet1On.png" />
+            <PlistImageFile Name="pets_ui_pet2Lock.png" Key="pets/ui/pet2Lock.png" />
+            <PlistImageFile Name="pets_ui_pet2Off.png" Key="pets/ui/pet2Off.png" />
+            <PlistImageFile Name="pets_ui_pet2On.png" Key="pets/ui/pet2On.png" />
+            <PlistImageFile Name="pets_ui_pet3Lock.png" Key="pets/ui/pet3Lock.png" />
+            <PlistImageFile Name="pets_ui_pet3Off.png" Key="pets/ui/pet3Off.png" />
+            <PlistImageFile Name="pets_ui_pet3On.png" Key="pets/ui/pet3On.png" />
+            <PlistImageFile Name="pets_ui_pet4Lock.png" Key="pets/ui/pet4Lock.png" />
+            <PlistImageFile Name="pets_ui_pet4Off.png" Key="pets/ui/pet4Off.png" />
+            <PlistImageFile Name="pets_ui_pet4On.png" Key="pets/ui/pet4On.png" />
+            <PlistImageFile Name="pets_ui_pet5Lock.png" Key="pets/ui/pet5Lock.png" />
+            <PlistImageFile Name="pets_ui_pet5Off.png" Key="pets/ui/pet5Off.png" />
+            <PlistImageFile Name="pets_ui_pet5On.png" Key="pets/ui/pet5On.png" />
+            <PlistImageFile Name="pets_ui_petLevelBg.png" Key="pets/ui/petLevelBg.png" />
+            <PlistImageFile Name="pets_ui_pets.png" Key="pets/ui/pets.png" />
+            <PlistImageFile Name="pets_ui_petsLock.png" Key="pets/ui/petsLock.png" />
+            <PlistImageFile Name="pets_ui_remindBathe.png" Key="pets/ui/remindBathe.png" />
+            <PlistImageFile Name="pets_ui_remindDress.png" Key="pets/ui/remindDress.png" />
+            <PlistImageFile Name="pets_ui_reminder2.png" Key="pets/ui/reminder2.png" />
+            <PlistImageFile Name="pets_ui_remindFeed.png" Key="pets/ui/remindFeed.png" />
+            <PlistImageFile Name="pets_ui_return.png" Key="pets/ui/return.png" />
+            <PlistImageFile Name="pets_ui_rewardBg.png" Key="pets/ui/rewardBg.png" />
+            <PlistImageFile Name="pets_ui_shower.png" Key="pets/ui/shower.png" />
+            <PlistImageFile Name="pets_ui_smile.png" Key="pets/ui/smile.png" />
+            <PlistImageFile Name="pets_ui_t_mask.png" Key="pets/ui/t_mask.png" />
+            <PlistImageFile Name="pets_ui_t_mask1.png" Key="pets/ui/t_mask1.png" />
+            <PlistImageFile Name="pets_ui_t_mask2.png" Key="pets/ui/t_mask2.png" />
+            <PlistImageFile Name="pets_ui_t_mask3.png" Key="pets/ui/t_mask3.png" />
+            <PlistImageFile Name="pets_ui_t_mask4.png" Key="pets/ui/t_mask4.png" />
+            <PlistImageFile Name="pets_ui_tutor_panel.png" Key="pets/ui/tutor_panel.png" />
+            <PlistImageFile Name="pets_ui_typeClothesOff.png" Key="pets/ui/typeClothesOff.png" />
+            <PlistImageFile Name="pets_ui_typeClothesOn.png" Key="pets/ui/typeClothesOn.png" />
+            <PlistImageFile Name="pets_ui_typeGlassesOff.png" Key="pets/ui/typeGlassesOff.png" />
+            <PlistImageFile Name="pets_ui_typeGlassesOn.png" Key="pets/ui/typeGlassesOn.png" />
+            <PlistImageFile Name="pets_ui_typeHatOff.png" Key="pets/ui/typeHatOff.png" />
+            <PlistImageFile Name="pets_ui_typeHatOn.png" Key="pets/ui/typeHatOn.png" />
+            <PlistImageFile Name="pets_ui_xiao.png" Key="pets/ui/xiao.png" />
+          </PlistImageFolder>
+          <Folder Name="puzzle">
+            <Folder Name="1">
+              <Image Name="gray.png" />
+            </Folder>
+            <Project Name="puzzle_0.csd" Type="Node" />
+            <Project Name="puzzle_1.csd" Type="Node" />
+            <Image Name="puzzleback.jpg" />
+          </Folder>
+          <Folder Name="ui">
+            <Image Name="pet_icon.png" />
+          </Folder>
+          <Image Name="bg2.jpg" />
+          <Project Name="Cup.csd" Type="Node" />
+          <Project Name="CupItem.csd" Type="Node" />
+          <Project Name="DressItem.csd" Type="Node" />
+          <Project Name="EatItem.csd" Type="Node" />
+          <Project Name="finger.csd" Type="Node" />
+          <Project Name="finger_0.csd" Type="Node" />
+          <Project Name="gearNode.csd" Type="Node" />
+          <Project Name="mapballon.csd" Type="Node" />
+          <Project Name="mapballoon.csd" Type="Node" />
+          <Project Name="PetItemBuyDlg.csd" Type="Layer" />
+          <Project Name="PetItemGiftDlg.csd" Type="Layer" />
+          <Project Name="PetNewLevelDlg.csd" Type="Layer" />
+          <Project Name="PetPlayScene.csd" Type="Layer" />
+          <Project Name="phouseNode.csd" Type="Node" />
+          <Project Name="PuzzleDlg.csd" Type="Layer" />
+          <Project Name="PuzzlePreviewDlg.csd" Type="Layer" />
+          <Project Name="RobotGiftDlg.csd" Type="Layer" />
+          <Project Name="WashItem.csd" Type="Node" />
+        </Folder>
+        <Folder Name="temp">
+          <PlistImageFolder Image="img_temp.png" PListFile="img_temp.plist" Name=".img_temp_PList.Dir">
+            <PlistImageFile Name="temp_fan_fan_bg.png" Key="temp/fan/fan_bg.png" />
+            <PlistImageFile Name="temp_fan_fan_hand1.png" Key="temp/fan/fan_hand1.png" />
+            <PlistImageFile Name="temp_fan_fan_hand2.png" Key="temp/fan/fan_hand2.png" />
+            <PlistImageFile Name="temp_fish2_1.png" Key="temp/fish2/1.png" />
+            <PlistImageFile Name="temp_fish2_2.png" Key="temp/fish2/2.png" />
+            <PlistImageFile Name="temp_fish2_2_1.png" Key="temp/fish2/2_1.png" />
+            <PlistImageFile Name="temp_fish2_2_2.png" Key="temp/fish2/2_2.png" />
+            <PlistImageFile Name="temp_fish2_2_3.png" Key="temp/fish2/2_3.png" />
+            <PlistImageFile Name="temp_fish2_2_4.png" Key="temp/fish2/2_4.png" />
+            <PlistImageFile Name="temp_fish2_3.png" Key="temp/fish2/3.png" />
+            <PlistImageFile Name="temp_fish2_4.png" Key="temp/fish2/4.png" />
+            <PlistImageFile Name="temp_fish2_5.png" Key="temp/fish2/5.png" />
+            <PlistImageFile Name="temp_fish2_m1.png" Key="temp/fish2/m1.png" />
+            <PlistImageFile Name="temp_fish2_m2.png" Key="temp/fish2/m2.png" />
+            <PlistImageFile Name="temp_fish2_m3.png" Key="temp/fish2/m3.png" />
+            <PlistImageFile Name="temp_fish2_s1.png" Key="temp/fish2/s1.png" />
+            <PlistImageFile Name="temp_fish2_s2.png" Key="temp/fish2/s2.png" />
+            <PlistImageFile Name="temp_fish2_small3.png" Key="temp/fish2/small3.png" />
+            <PlistImageFile Name="temp_harp_Harp_dang.png" Key="temp/harp/Harp_dang.png" />
+            <PlistImageFile Name="temp_harp_Harp_xian.png" Key="temp/harp/Harp_xian.png" />
+            <PlistImageFile Name="temp_harp_Harp_zuo.png" Key="temp/harp/Harp_zuo.png" />
+            <PlistImageFile Name="temp_harp_Music.png" Key="temp/harp/Music.png" />
+            <PlistImageFile Name="temp_hero.png" Key="temp/hero.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_1.png" Key="temp/mouse/MiceBox_1.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_2.png" Key="temp/mouse/MiceBox_2.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_3.png" Key="temp/mouse/MiceBox_3.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_paopao.png" Key="temp/mouse/MiceBox_paopao.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yazi_chibang.png" Key="temp/mouse/MiceBox_yazi_chibang.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yazi_du.png" Key="temp/mouse/MiceBox_yazi_du.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yazi_tk.png" Key="temp/mouse/MiceBox_yazi_tk.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yazi_tou.png" Key="temp/mouse/MiceBox_yazi_tou.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yazi_yan.png" Key="temp/mouse/MiceBox_yazi_yan.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yazi_zui.png" Key="temp/mouse/MiceBox_yazi_zui.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yugang.png" Key="temp/mouse/MiceBox_yugang.png" />
+            <PlistImageFile Name="temp_mouse_MiceBox_yugang1.png" Key="temp/mouse/MiceBox_yugang1.png" />
+            <PlistImageFile Name="temp_mouse_yazi_chibang.png" Key="temp/mouse/yazi_chibang.png" />
+            <PlistImageFile Name="temp_mouse_yazi_du.png" Key="temp/mouse/yazi_du.png" />
+            <PlistImageFile Name="temp_mouse_yazi_tk.png" Key="temp/mouse/yazi_tk.png" />
+            <PlistImageFile Name="temp_note.png" Key="temp/note.png" />
+            <PlistImageFile Name="temp_pencil_pan1.png" Key="temp/pencil/pan1.png" />
+            <PlistImageFile Name="temp_pencil_pan2.png" Key="temp/pencil/pan2.png" />
+            <PlistImageFile Name="temp_pencil_pencil_0.png" Key="temp/pencil/pencil_0.png" />
+            <PlistImageFile Name="temp_pencil_pencil_1.png" Key="temp/pencil/pencil_1.png" />
+            <PlistImageFile Name="temp_pencil_pencil_2.png" Key="temp/pencil/pencil_2.png" />
+            <PlistImageFile Name="temp_pencil_pencil_3.png" Key="temp/pencil/pencil_3.png" />
+            <PlistImageFile Name="temp_pencil_pencil_4.png" Key="temp/pencil/pencil_4.png" />
+            <PlistImageFile Name="temp_pencil_pencil_5.png" Key="temp/pencil/pencil_5.png" />
+            <PlistImageFile Name="temp_pencil_pencilbox.png" Key="temp/pencil/pencilbox.png" />
+            <PlistImageFile Name="temp_seed_step1_0.png" Key="temp/seed/step1_0.png" />
+            <PlistImageFile Name="temp_seed_step1_1.png" Key="temp/seed/step1_1.png" />
+            <PlistImageFile Name="temp_seed_step1_2.png" Key="temp/seed/step1_2.png" />
+            <PlistImageFile Name="temp_seed_step1_3.png" Key="temp/seed/step1_3.png" />
+            <PlistImageFile Name="temp_seed_step1_4.png" Key="temp/seed/step1_4.png" />
+            <PlistImageFile Name="temp_seed_step1_5.png" Key="temp/seed/step1_5.png" />
+            <PlistImageFile Name="temp_seed_step2_0.png" Key="temp/seed/step2_0.png" />
+            <PlistImageFile Name="temp_seed_step2_1.png" Key="temp/seed/step2_1.png" />
+            <PlistImageFile Name="temp_seed_step2_2.png" Key="temp/seed/step2_2.png" />
+            <PlistImageFile Name="temp_seed_step2_3.png" Key="temp/seed/step2_3.png" />
+            <PlistImageFile Name="temp_seed_step2_4.png" Key="temp/seed/step2_4.png" />
+            <PlistImageFile Name="temp_seed_step2_5.png" Key="temp/seed/step2_5.png" />
+            <PlistImageFile Name="temp_seed_step2_p1_0.png" Key="temp/seed/step2_p1_0.png" />
+            <PlistImageFile Name="temp_seed_step2_p2_0.png" Key="temp/seed/step2_p2_0.png" />
+            <PlistImageFile Name="temp_seed_step2_p3_0.png" Key="temp/seed/step2_p3_0.png" />
+            <PlistImageFile Name="temp_seed_step2_shadow.png" Key="temp/seed/step2_shadow.png" />
+            <PlistImageFile Name="temp_seed_step3_p0_0.png" Key="temp/seed/step3_p0_0.png" />
+            <PlistImageFile Name="temp_seed_step3_p0_0_1.png" Key="temp/seed/step3_p0_0_1.png" />
+            <PlistImageFile Name="temp_seed_step3_p1_0.png" Key="temp/seed/step3_p1_0.png" />
+            <PlistImageFile Name="temp_seed_step3_p1_1.png" Key="temp/seed/step3_p1_1.png" />
+            <PlistImageFile Name="temp_seed_step3_p1_2.png" Key="temp/seed/step3_p1_2.png" />
+            <PlistImageFile Name="temp_seed_step3_p1_3.png" Key="temp/seed/step3_p1_3.png" />
+            <PlistImageFile Name="temp_seed_step3_p1_4.png" Key="temp/seed/step3_p1_4.png" />
+            <PlistImageFile Name="temp_seed_step3_p1_5.png" Key="temp/seed/step3_p1_5.png" />
+            <PlistImageFile Name="temp_seed_step3_p2_0.png" Key="temp/seed/step3_p2_0.png" />
+            <PlistImageFile Name="temp_seed_step3_p2_1.png" Key="temp/seed/step3_p2_1.png" />
+            <PlistImageFile Name="temp_seed_step3_p2_2.png" Key="temp/seed/step3_p2_2.png" />
+            <PlistImageFile Name="temp_seed_step3_p2_3.png" Key="temp/seed/step3_p2_3.png" />
+            <PlistImageFile Name="temp_seed_step3_p2_4.png" Key="temp/seed/step3_p2_4.png" />
+            <PlistImageFile Name="temp_seed_step3_p2_5.png" Key="temp/seed/step3_p2_5.png" />
+            <PlistImageFile Name="temp_seed_step3_p3_0.png" Key="temp/seed/step3_p3_0.png" />
+            <PlistImageFile Name="temp_seed_step3_p3_1.png" Key="temp/seed/step3_p3_1.png" />
+            <PlistImageFile Name="temp_seed_step3_p3_2.png" Key="temp/seed/step3_p3_2.png" />
+            <PlistImageFile Name="temp_seed_step3_p3_3.png" Key="temp/seed/step3_p3_3.png" />
+            <PlistImageFile Name="temp_seed_step3_p3_4.png" Key="temp/seed/step3_p3_4.png" />
+            <PlistImageFile Name="temp_seed_step3_p3_5.png" Key="temp/seed/step3_p3_5.png" />
+            <PlistImageFile Name="temp_seed_step3_p4_0.png" Key="temp/seed/step3_p4_0.png" />
+            <PlistImageFile Name="temp_seed_step3_p4_1.png" Key="temp/seed/step3_p4_1.png" />
+            <PlistImageFile Name="temp_seed_step3_p4_2.png" Key="temp/seed/step3_p4_2.png" />
+            <PlistImageFile Name="temp_seed_step3_p4_3.png" Key="temp/seed/step3_p4_3.png" />
+            <PlistImageFile Name="temp_seed_step3_p4_4.png" Key="temp/seed/step3_p4_4.png" />
+            <PlistImageFile Name="temp_seed_step3_p4_5.png" Key="temp/seed/step3_p4_5.png" />
+            <PlistImageFile Name="temp_seed_step3_p5_0.png" Key="temp/seed/step3_p5_0.png" />
+            <PlistImageFile Name="temp_seed_step3_p5_1.png" Key="temp/seed/step3_p5_1.png" />
+            <PlistImageFile Name="temp_seed_step3_p5_2.png" Key="temp/seed/step3_p5_2.png" />
+            <PlistImageFile Name="temp_seed_step3_p5_3.png" Key="temp/seed/step3_p5_3.png" />
+            <PlistImageFile Name="temp_seed_step3_p5_4.png" Key="temp/seed/step3_p5_4.png" />
+            <PlistImageFile Name="temp_seed_step3_p5_5.png" Key="temp/seed/step3_p5_5.png" />
+            <PlistImageFile Name="temp_seed_step3_shadow.png" Key="temp/seed/step3_shadow.png" />
+            <PlistImageFile Name="temp_telephone_telephone_dizuo.png" Key="temp/telephone/telephone_dizuo.png" />
+            <PlistImageFile Name="temp_telephone_telephone_dizuo0.png" Key="temp/telephone/telephone_dizuo0.png" />
+            <PlistImageFile Name="temp_telephone_telephone_fengshan.1.png" Key="temp/telephone/telephone_fengshan.1.png" />
+            <PlistImageFile Name="temp_telephone_telephone_fengshan1.png" Key="temp/telephone/telephone_fengshan1.png" />
+            <PlistImageFile Name="temp_watch_green.png" Key="temp/watch/green.png" />
+            <PlistImageFile Name="temp_watch_hand.png" Key="temp/watch/hand.png" />
+            <PlistImageFile Name="temp_watch_hand_shadow1.png" Key="temp/watch/hand_shadow1.png" />
+            <PlistImageFile Name="temp_watch_hand_shadow2.png" Key="temp/watch/hand_shadow2.png" />
+            <PlistImageFile Name="temp_watch_panel.png" Key="temp/watch/panel.png" />
+            <PlistImageFile Name="temp_watch_top0.png" Key="temp/watch/top0.png" />
+            <PlistImageFile Name="temp_watch_top1.png" Key="temp/watch/top1.png" />
+            <PlistImageFile Name="temp_watch_top2.png" Key="temp/watch/top2.png" />
+            <PlistImageFile Name="temp_watch_yellow.png" Key="temp/watch/yellow.png" />
+          </PlistImageFolder>
+        </Folder>
+      </RootFolder>
+    </Group>
+  </SolutionFolder>
+</Solution>
