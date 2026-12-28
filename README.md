@@ -54,7 +54,9 @@ The editor reads `cocosstudio/`, while the game loads `Resources/`. The importer
 
 ## Build for Android
 
-Open the repository root in **Android Studio 4.2.2**. Set `JAVA_HOME` to JDK 8 and `ANDROID_HOME` to the Android SDK. The wrapper uses Gradle 7.2 and Android Gradle Plugin 4.2.2.
+In Cocos 3.10, click the green **Open** button next to IAQ310. Cocos looks for [proj.android-studio](proj.android-studio/). Keep that folder beside `proj.android`. Both entry points use the same game files. Select **app** in Android Studio to run the game.
+
+You can also open the repository root directly in **Android Studio 4.2.2**. Set `JAVA_HOME` to JDK 8 and `ANDROID_HOME` to the Android SDK. The wrapper uses Gradle 7.2 and Android Gradle Plugin 4.2.2.
 
 | Component | Required version |
 | --- | --- |

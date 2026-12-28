@@ -1,0 +1,13 @@
+// Cocos Studio 3.10 always opens this directory. Keep the project root one
+// level up so the existing CMake, engine and resource paths stay unchanged.
+def gameDir = settingsDir.parentFile
+rootProject.projectDir = gameDir
+rootProject.name = 'IceAdventureQuest'
+
+include ':app', ':cocos-android'
+project(':app').projectDir = new File(gameDir, 'proj.android/app')
+project(':cocos-android').projectDir = new File(gameDir, 'cocos-android')
+
+// Gradle clients that explicitly select this directory need a matching project.
+include ':studio'
+project(':studio').projectDir = settingsDir

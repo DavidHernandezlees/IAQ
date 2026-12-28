@@ -2,6 +2,14 @@
 
 Open the **IAQ310 root** in Android Studio. The settings file there includes both the game and the Cocos Java library. Use a short path such as `C:\IAQ310` to avoid Windows path-length failures when CMake creates native objects. Keep the included engine and Gradle wrapper together with the project.
 
+## Opening from Cocos 3.10
+
+The green **Open** button for a C++ project always opens `proj.android-studio/`. Its [settings file](../proj.android-studio/settings.gradle) points back to the same root, app and engine library used by the command-line build. Choose **app** to run IAQ. The empty `:studio` project allows Gradle to accept the folder selected by the launcher.
+
+If Cocos reports that it cannot open the folder, restore the complete `proj.android-studio/` directory beside `proj.android/`. Keep the app sources in `proj.android/app/`. If you update Gradle, keep the wrapper files and `gradle.properties` in the two entry points in sync.
+
+If the SDK is only configured inside Android Studio, make sure the project root has a `local.properties` file with the same `sdk.dir` as `proj.android-studio/local.properties`. Both files are local to your computer and excluded from Git.
+
 ## Tools
 
 | Setting | Value |
