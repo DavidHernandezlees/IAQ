@@ -1,6 +1,6 @@
 apply plugin: 'com.android.library'
 
-def androidEngine = rootProject.file('engine/cocos/platform/android')
+def androidEngine = new File(projectDir.parentFile, 'engine/cocos/platform/android')
 
 android {
     compileSdkVersion 30

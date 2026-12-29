@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+// The CLI and Cocos open different roots but use the same app directory.
+def gameDir = projectDir.parentFile.parentFile
+def gameAssets = new File(gameDir, 'Resources')
+
 // Cocos2d-x 3.10 ships 32-bit Android libraries.
 def supportedAbis = ['armeabi-v7a', 'x86']
 def requestedAbi = findProperty('gameAbi')
@@ -51,13 +55,13 @@ android {
     }
     externalNativeBuild {
         cmake {
-            path rootProject.file('CMakeLists.txt')
+            path new File(gameDir, 'CMakeLists.txt')
             version '3.10.2'
         }
     }
     sourceSets.main.java.srcDir 'src/standard/java'
     if (embedded) {
-        sourceSets.main.assets.srcDir rootProject.file('Resources')
+        sourceSets.main.assets.srcDir gameAssets
     } else {
         buildTypes.all { type ->
             sourceSets.getByName(type.name).assets.srcDir file("$buildDir/generated/obb/${type.name}")
@@ -96,7 +100,7 @@ android.applicationVariants.all { variant ->
 
     def filename = "main.${variant.versionCode}.${variant.applicationId}.obb".toString()
     def obb = tasks.register("package${cap}Obb", Zip) {
-        from(rootProject.file('Resources'))
+        from(gameAssets)
         destinationDirectory.set(project.layout.buildDirectory.dir("outputs/obb/${variantName}"))
         archiveFileName.set(filename)
         entryCompression = ZipEntryCompression.STORED

@@ -4,7 +4,9 @@ Open the **IAQ310 root** in Android Studio. The settings file there includes bot
 
 ## Opening from Cocos 3.10
 
-The green **Open** button for a C++ project always opens `proj.android-studio/`. Its [settings file](../proj.android-studio/settings.gradle) points back to the same root, app and engine library used by the command-line build. Choose **app** to run IAQ. The empty `:studio` project allows Gradle to accept the folder selected by the launcher.
+The green **Open** button for a C++ project opens `proj.android-studio/`. Its [settings file](../proj.android-studio/settings.gradle) keeps that directory as Android Studio's Gradle root. Both entry points load the same [build script](../build.gradle), `:app` and `:cocos-android` modules. Choose **app** to run IAQ.
+
+If sync reports that the parent directory “is not included in this build,” check that the nested settings file keeps its own project directory and sets `rootProject.buildFileName = '../build.gradle'`. Then select **File → Sync Project with Gradle Files**. Keep the command-line build in the IAQ310 root.
 
 If Cocos reports that it cannot open the folder, restore the complete `proj.android-studio/` directory beside `proj.android/`. Keep the app sources in `proj.android/app/`. If you update Gradle, keep the wrapper files and `gradle.properties` in the two entry points in sync.
 
@@ -65,4 +67,6 @@ Cocos 3.10's supplied native libraries support 32-bit ARM and x86. A 64-bit devi
 
 ## Validation
 
-The Gradle ZIP and checksum tasks ran independently on a host with Gradle 8.9. The Java expansion reader compiled against the Java 8 API, unpacked all 4,487 source resources byte-for-byte, reused a verified expansion and rejected a changed checksum, an unsafe archive path and an unsupported compression method. This exercise did not use the Android plugin. Gradle 7.2, the full Android SDK, JDK 8, CMake and NDK were unavailable on the validation host. The Android application still needs a complete build and device test.
+On Windows, Android Studio 4.2.2 synced `proj.android-studio/` with Gradle 7.2 and imported both Android modules. CMake generated the x86 debug model. Running `gradlew.bat :app:assembleDebug --dry-run` from either entry point checks that Gradle schedules the native build, OBB packaging and APK assembly. A dry run leaves compilation and device testing for a separate build.
+
+The Gradle ZIP and checksum tasks also ran independently on a host with Gradle 8.9. The Java expansion reader compiled against the Java 8 API, unpacked all 4,487 source resources byte-for-byte, reused a verified expansion and rejected a changed checksum, an unsafe archive path and an unsupported compression method.
