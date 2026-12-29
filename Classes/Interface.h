@@ -3,6 +3,8 @@
 #include "cocos2d.h"
 namespace spine { class SkeletonAnimation; }
 namespace gameUI {
+constexpr float designWidth = 1280.f, designHeight = 720.f;
+void fitBackdrop(cocos2d::Sprite *sprite, float focusY = .29f);
 spine::SkeletonAnimation *makePenguin(int pet);
 cocos2d::Texture2D *setPenguinHat(spine::SkeletonAnimation *penguin, int hat,
                                   cocos2d::Texture2D *baseHat = nullptr);

@@ -161,17 +161,38 @@ Wave Puzzle::resolve(int depth) {
     Wave wave;
     std::vector<bool> marked(pieces.size()), painted(pieces.size());
     std::vector<int> points(pieces.size());
-    auto hit = [&](int i) {
-        if (playable(i) && !marked[i] &&
-            (locked(i) || (pieces[i].power != Power::Stone && pieces[i].power != Power::Drop))) {
-            marked[i] = true;
-            wave.hit.push_back(i);
+    wave.hitDelay.resize(pieces.size());
+    auto hit = [&](int i, int delay) {
+        if (!playable(i)) return;
+        if (marked[i]) {
+            wave.hitDelay[i] = std::min(wave.hitDelay[i], delay);
+            return;
         }
+        if (!locked(i) && (pieces[i].power == Power::Stone || pieces[i].power == Power::Drop)) return;
+        marked[i] = true;
+        wave.hitDelay[i] = delay;
+        wave.hit.push_back(i);
+    };
+    auto fire = [&](int cell, Power direction, int color, int delay) {
+        // A combo beam can originate on a second rocket pointing the same way.
+        for (const auto &shot : wave.rockets)
+            if (shot.cell == cell && shot.direction == direction) return;
+        bool row = direction == Power::Row;
+        int stride = row ? 1 : width;
+        int first = row ? cell / width * width : cell % width;
+        int end = row ? first + width : int(pieces.size());
+        bool visible = false;
+        for (int i = first; i < end; i += stride) {
+            if (!playable(i)) continue;
+            visible = true;
+            hit(i, delay + std::abs(i - cell) / stride);
+        }
+        if (visible) wave.rockets.push_back({cell, direction, color, delay});
     };
     if (boosterTarget>=0) {
-        hit(boosterTarget);
+        hit(boosterTarget, 0);
         if (crossBooster) {
-            for (int i = boosterTarget % width; i < int(pieces.size()); i += width) hit(i);
+            fire(boosterTarget, Power::Column, pieces[boosterTarget].color, 0);
             crossBooster = false;
         }
         boosterTarget=-1;
@@ -182,7 +203,7 @@ Wave Puzzle::resolve(int depth) {
             [&](int i) { return bottom[i] == 1; });
         int base = 600 + 10 * ++matchList;
         for (int i : group.cells) {
-            hit(i);
+            hit(i, 0);
             points[i] = base;
             painted[i] = spreads;
         }
@@ -203,7 +224,8 @@ Wave Puzzle::resolve(int depth) {
         created.emplace_back(anchor, Piece(pieces[anchor].color, p));
     }
     Power flyingPower = Power::Plain;
-    int carrier = -1;
+    int carrier = -1, flyingColor = 0;
+    Swap combined{-1, -1};
     int rainbowColor = 0;
     bool clearAll = false;
     if (last.first >= 0) {
@@ -213,8 +235,8 @@ Wave Puzzle::resolve(int depth) {
         if (a.power == Power::Rainbow || b.power == Power::Rainbow)
             rainbowColor = a.power == Power::Rainbow ? b.color : a.color;
         if (clearAll || rainbowColor || (a.special() && b.special())) {
-            hit(last.first);
-            hit(last.second);
+            hit(last.first, 0);
+            hit(last.second, 0);
         }
     }
     if (layout.original() && last.first >= 0 && pieces[last.first].special() && pieces[last.second].special()) {
@@ -226,43 +248,69 @@ Wave Puzzle::resolve(int depth) {
                 for (int i = 0; i < int(pieces.size()); ++i)
                     if (pieces[i].power == Power::Plain && pieces[i].color == rainbowColor) {
                         pieces[i].power = (convert == Power::Bomb || convert == Power::Plane) ? convert : (rng()%2 ? Power::Row : Power::Column);
-                        hit(i);
+                        hit(i, 0);
                     }
             }
         } else if (p == Power::Plane || q == Power::Plane) {
             carrier = p == Power::Plane ? last.first : last.second;
             flyingPower = p == Power::Plane ? q : p;
+            flyingColor = pieces[p == Power::Plane ? last.second : last.first].color;
+        } else if (p == Power::Bomb && q == Power::Bomb) {
+            for (int i = 0; i < int(pieces.size()); ++i)
+                if (std::abs(i / width-r) <= 2 && std::abs(i % width-c) <= 2) hit(i, 0);
         } else {
-            int bombs = int(p == Power::Bomb) + int(q == Power::Bomb);
-            for (int i = 0; i < int(pieces.size()); ++i) {
-                int dy = std::abs(i / width-r), dx = std::abs(i % width-c);
-                if ((bombs == 2 && std::max(dx,dy) <= 2) ||
-                    (bombs == 1 && std::min(dx,dy) <= 1) ||
-                    (!bombs && std::min(dx,dy) == 0)) hit(i);
+            // A pair is consumed at the swap destination. Re-firing the
+            // source rocket separately would also clear an adjacent line.
+            combined = last;
+            int radius = p == Power::Bomb || q == Power::Bomb ? 1 : 0;
+            int a = pieces[last.first].color, b = pieces[last.second].color;
+            for (int offset = -radius; offset <= radius; ++offset) {
+                if (r + offset >= 0 && r + offset < height)
+                    fire(origin + offset * width, Power::Row, q == Power::Row ? b : a, 0);
+                if (c + offset >= 0 && c + offset < width)
+                    fire(origin + offset, Power::Column, q == Power::Row ? a : b, 0);
             }
         }
     }
     last = {-1, -1};
-    for (size_t k = 0; k < wave.hit.size(); ++k) {
-        int i = wave.hit[k], r = i / width, c = i % width;
+    // Resolve the earliest arrival first. A crossing beam may reach a
+    // queued rocket sooner, but the cell can only be queued once.
+    std::vector<int> pending;
+    size_t inspected = 0;
+    for (;;) {
+        // Inspect after combo conversions, including gems already matched
+        // before a rainbow changed their power.
+        while (inspected < wave.hit.size()) {
+            int cell = wave.hit[inspected++];
+            if (!locked(cell) && pieces[cell].special()) pending.push_back(cell);
+        }
+        if (pending.empty()) break;
+        auto next = std::min_element(pending.begin(), pending.end(),
+            [&](int a, int b) { return wave.hitDelay[a] < wave.hitDelay[b]; });
+        int i = *next, r = i / width, c = i % width, delay = wave.hitDelay[i];
+        pending.erase(next);
         Power p = pieces[i].power;
-        if (locked(i) || !pieces[i].special())
-            continue;
         wave.fired = true;
+        if (i == combined.first || i == combined.second) continue;
+        if (p == Power::Row || p == Power::Column) {
+            fire(i, p, pieces[i].color, delay);
+            continue;
+        }
         if (p == Power::Plane) {
             for (int n : {i - width, i + width, i - 1, i + 1})
-                if (adjacent(i, n)) hit(n);
+                if (adjacent(i, n)) hit(n, delay);
             int dest = planeTarget(marked);
             if (dest >= 0) {
                 wave.flights.emplace_back(i, dest);
-                hit(dest);
+                hit(dest, delay);
                 bool carriesPaint = bottom[i] == 1 || painted[i];
                 painted[dest] = painted[dest] || carriesPaint;
-                if (i == carrier && flyingPower != Power::Plane) {
+                if (i == carrier && (flyingPower == Power::Row || flyingPower == Power::Column)) {
+                    fire(dest, flyingPower, flyingColor, delay);
+                } else if (i == carrier && flyingPower == Power::Bomb) {
                     for (int j = 0; j < int(pieces.size()); ++j) {
                         int dx = std::abs(j % width - dest % width), dy = std::abs(j / width - dest / width);
-                        if ((flyingPower == Power::Row && dy == 0) || (flyingPower == Power::Column && dx == 0) ||
-                            (flyingPower == Power::Bomb && std::max(dx, dy) <= 1)) hit(j);
+                        if (std::max(dx, dy) <= 1) hit(j, delay);
                     }
                 }
             }
@@ -278,11 +326,10 @@ Wave Puzzle::resolve(int depth) {
         }
         for (int j = 0; j < int(pieces.size()); ++j) {
             int y = j / width, x = j % width;
-            if ((p == Power::Row && r == y) || (p == Power::Column && c == x) ||
-                (p == Power::Bomb && std::abs(r - y) <= 1 && std::abs(c - x) <= 1) ||
+            if ((p == Power::Bomb && std::abs(r - y) <= 1 && std::abs(c - x) <= 1) ||
                 (p == Power::Rainbow &&
                  (clearAll || (burstColor && pieces[j].color == burstColor && !pieces[j].blocker()))))
-                hit(j);
+                hit(j, delay);
         }
     }
     if (wave.hit.empty()) {
@@ -299,11 +346,11 @@ Wave Puzzle::resolve(int depth) {
             if (pieces[i].blocker() || pieces[i].power == Power::Drop) continue;
             for (int n : {i-width, i+width, i-1, i+1}) {
                 if (!adjacent(i,n)) continue;
-                if (frost[n]) { hit(n); continue; }
+                if (frost[n]) { hit(n, wave.hitDelay[i]); continue; }
                 if (!pieces[n].blocker()) continue;
                 const Piece &neighbor = pieces[n];
                 if ((neighbor.power != Power::Jar && neighbor.power != Power::ColorBox) || !neighbor.color || neighbor.color == pieces[i].color)
-                    hit(n);
+                    hit(n, wave.hitDelay[i]);
             }
         }
         for (int i : wave.hit) {
@@ -312,8 +359,9 @@ Wave Puzzle::resolve(int depth) {
                 bottom[i] = 1;
                 collect(wave, i, {47,0,0});
             }
-            damageCell(i, wave);
-            score += points[i] ? points[i] : 600 + 10 * std::max(1,matchList);
+            int award = points[i] ? points[i] : 600 + 10 * std::max(1,matchList);
+            damageCell(i, wave, award);
+            score += award;
         }
         for (const auto &entry : created)
             if (!pieces[entry.first].occupied()) pieces[entry.first] = entry.second;
@@ -322,6 +370,7 @@ Wave Puzzle::resolve(int depth) {
         collectDrops(wave);
         return wave;
     }
+    int award = 100 * std::min(5, depth + 1);
     for (int i : wave.hit) {
         if (ice[i] > 0) {
             --ice[i];
@@ -331,12 +380,12 @@ Wave Puzzle::resolve(int depth) {
         int color = pieces[i].color;
         if (color > 0 && remaining[color - 1] > 0)
             --remaining[color - 1];
-        wave.crushed.push_back({i,pieces[i]});
+        wave.crushed.push_back({i,pieces[i],award});
         pieces[i] = Piece();
     }
     for (const auto &entry : created)
         pieces[entry.first] = entry.second;
-    score += int(wave.hit.size()) * 100 * std::min(5, depth + 1);
+    score += int(wave.hit.size()) * award;
     collapse(wave);
     return wave;
 }

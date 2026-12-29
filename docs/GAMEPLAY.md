@@ -18,6 +18,10 @@ Swipe between adjacent gems or tap two neighboring gems. Level 1 opens with the 
 
 A valid swap can set off several matches. Four in a line produces a rocket in the color of those gems. Match the rocket with its color to clear the row or column it points along. Tap it to see which direction it clears. A T or L produces a bomb, and five in a line produces a rainbow. Swapping adjacent special pieces combines their effects. Later boards introduce portals, boxes, jars, bears, ice and cages, covered items, floors to paint, and pieces to deliver to marked exits. Goal counters update as pieces are collected. The result is decided once the board settles, so a final-move cascade can win.
 
+When a line firework reaches another one, the second fires along its own row or column. Each rocket fires once per wave. Crossing lines credit a shared tile once. The gold trim follows the playable cells, including openings in the board.
+
+![A horizontal red firework triggering a vertical gold firework](IAQ-fireworks.png)
+
 After a move-limited win, the penguin rides in as existing power-ups fire. Each unused move sends a star from the counter to the board and charges one new power-up. Rockets clear their lines, bombs clear their neighbors, and the resulting cascades add to the score. Skip opens the same result with the same rewards.
 
 The Android debug build with `-PbonusPreview` installs as **Ice Adventure Quest - Rocket Preview** alongside the house preview. To copy the house preview's progress on Windows, install the new APK, connect the device with ADB, and run `transfer-interior-preview.cmd /bonus` before opening the new game.
@@ -67,7 +71,7 @@ The room opens in a fixed front view. Rugs, wall art, furniture surfaces and flo
 
 Tap a piece to highlight its outline and open a small popup next to it. Tap a finish to preview it. Choose **Arrange** to resize, flip, rotate, copy or put away the piece, or select **Recommended** for matching furniture. Drag a piece to move it. The popup hides during the drag and reappears at the new position. Valid moves and adjustments to an existing piece save immediately. Close the popup and tap **Undo** to reverse one.
 
-Tap a different piece to switch directly to it. Tap empty space, the close button or Android Back to dismiss the popup and discard an unconfirmed preview. Turning the phone keeps the selection and preview, repositions the popup and cancels any unfinished drag. Leaving Pet Home restores portrait mode.
+Tap a different piece to switch directly to it. Tap empty space, the close button or Android Back to dismiss the popup and discard an unconfirmed preview. The campaign and Pet Home both use landscape. A window resize keeps the selection and preview, repositions the popup and cancels any unfinished drag.
 
 Tap an empty wall or floor to see four suggestions and six wall finishes. **Wallpaper** lets you preview five free patterns or return to the original wall. **Room styles** lets you keep your layout or preview a furnished one. Opening a popup leaves the camera in place.
 

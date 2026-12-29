@@ -40,7 +40,10 @@ void prize(Node *root, ice::Prize p) {
 }
 MapFeatures *MapFeatures::open(MapPage page,int stage,std::function<void()> close) {
     auto f=new (std::nothrow) MapFeatures;
-    if (!f || !f->initWithColor(Color4B(13,36,68,184),720,1280)) { CC_SAFE_DELETE(f); return nullptr; }
+    if (!f || !f->initWithColor(Color4B(13,36,68,184),gameUI::designWidth,gameUI::designHeight)) {
+        CC_SAFE_DELETE(f);
+        return nullptr;
+    }
     f->autorelease(); f->stage=stage; f->close=std::move(close);
     f->show(page);
     if (page!=MapPage::Interior) f->schedule(CC_SCHEDULE_SELECTOR(MapFeatures::refresh),0.5f);
@@ -68,11 +71,16 @@ void MapFeatures::show(MapPage next) {
         addChild(layout);
         return;
     }
+    auto blocker=ui::Layout::create();
+    blocker->setContentSize(getContentSize());
+    blocker->setTouchEnabled(true);
+    blocker->setSwallowTouches(true);
+    addChild(blocker);
     int gate=page==MapPage::Daily ? 5 : page==MapPage::Pets ? 6 : 0;
     if (stage<gate) {
-        gameUI::panel(this,75,485,570,310,Color4F(.04f,.19f,.35f,.98f));
-        gameUI::label(this,unlock(gate),40,360,690);
-        gameUI::button(this,tr("back"),360,570,255,78,[this]{back();});
+        gameUI::panel(this,355,205,570,310,Color4F(.04f,.19f,.35f,.98f));
+        gameUI::label(this,unlock(gate),40,640,410);
+        gameUI::button(this,tr("back"),640,290,255,78,[this]{back();});
         return;
     }
     if (page==MapPage::Supplies) {supplies(); return;}
@@ -81,9 +89,18 @@ void MapFeatures::show(MapPage next) {
         page==MapPage::Coins ? "dialog/CoinShop.csb" : "pets/PetPlayScene.csb";
     layout=CSLoader::createNode(file);
     addChild(layout);
-    notice=gameUI::label(this,"",29,360,page==MapPage::Pets ? 325 : 80);
+    notice=gameUI::label(this,"",29,640,page==MapPage::Pets ? 72 : 32);
     notice->enableOutline(Color4B(20,45,72,255),3);
     if (page==MapPage::Pets) {pets(); return;}
+    // These authored dialogs keep their own animation and button coordinates.
+    const float scale = page==MapPage::Daily ? .63f : page==MapPage::Video ? .59f : .55f;
+    layout->setScale(scale);
+    layout->setPosition(640-360*scale, 360-640*scale);
+    if (page==MapPage::Video || page==MapPage::Coins) {
+        // These stopped animation emitters are parked just outside the
+        // original 720-wide panel and would appear in the landscape margins.
+        for(int i=0;i<10;++i) layout->getChildByName("coin"+number(i))->setVisible(false);
+    }
     if (page==MapPage::Daily || page==MapPage::Video) {
         std::string spineFile=page==MapPage::Daily ? "spine/DailyBonusDlg" : "spine/WatchVideoDlg";
         auto mascot=spine::SkeletonAnimation::createWithJsonFile(spineFile+".json",spineFile+".atlas");
@@ -132,8 +149,8 @@ void MapFeatures::show(MapPage next) {
             for(int j=0;j<3;++j) prize(pack->getChildByName("item"+number(j+2)),{4+j,ice::bundleBoosters[i]});
             bind(pack,"btn_buy",[this,i]{purchase(i+6);});
         }
-        gameUI::button(this,tr("supplies"),195,175,280,76,[this]{fromPet=false;show(MapPage::Supplies);});
-        gameUI::button(this,tr("coinPacks"),525,175,280,76,[this]{coinsFromShop=true;show(MapPage::Coins);});
+        gameUI::button(this,tr("supplies"),245,360,280,76,[this]{fromPet=false;show(MapPage::Supplies);});
+        gameUI::button(this,tr("coinPacks"),1035,360,280,76,[this]{coinsFromShop=true;show(MapPage::Coins);});
     } else {
         market::refreshStore();
         caption(layout,"Text_3",tr("coinPacks"));
@@ -144,7 +161,6 @@ void MapFeatures::show(MapPage next) {
             caption(pack,"lbl_count",number(ice::productGold[i]));
             bind(pack,"button",[this,i]{purchase(i);});
         }
-        for(int i=0;i<10;++i) layout->getChildByName("coin"+number(i))->setVisible(false);
     }
     refresh(0);
 }
@@ -203,17 +219,17 @@ void MapFeatures::refresh(float) {
     note(status);
 }
 void MapFeatures::supplies() {
-    gameUI::panel(this,42,205,636,885,Color4F(.03f,.18f,.32f,.98f));
+    gameUI::panel(this,60,85,1160,550,Color4F(.03f,.18f,.32f,.98f));
     const auto &r=market::wallet();
-    gameUI::label(this,tr("supplies")+"   •   "+number(r.gold)+" "+tr("coins"),40,360,1000);
+    gameUI::label(this,tr("supplies")+"   •   "+number(r.gold)+" "+tr("coins"),40,640,573);
     const char *names[]={"food","soap","hammer","stripe","bomb","rainbow"};
     for(int i=0;i<6;++i) {
         int count=i==0?r.food:i==1?r.soap:r.boosters[i-2];
         int price=i==0?ice::foodPrice:i==1?ice::washPrice:ice::boosterPrice;
-        int y=875-i*96;
-        auto label=gameUI::label(this,tr(names[i])+"  ×"+number(count),30,213,y);
+        int x=245+(i/3)*560, y=474-(i%3)*96;
+        auto label=gameUI::label(this,tr(names[i])+"  ×"+number(count),30,x,y);
         label->setScale(std::min(1.f,290/std::max(1.f,label->getContentSize().width)));
-        gameUI::button(this,number(price)+" "+tr("coins"),515,y,210,67,[this,i]{
+        gameUI::button(this,number(price)+" "+tr("coins"),x+255,y,200,67,[this,i]{
             int cost=i==0 ? ice::foodPrice : i==1 ? ice::washPrice : ice::boosterPrice;
             bool affordable=market::wallet().gold>=cost;
             bool ok=market::change([i](ice::Rewards &s){return s.buy(i);});
@@ -221,8 +237,8 @@ void MapFeatures::supplies() {
             note(tr(ok ? "received" : affordable ? "saveError" : "lowGold"));
         });
     }
-    notice=gameUI::label(this,"",27,360,335);
-    gameUI::button(this,tr("back"),360,260,225,68,[this]{back();});
+    notice=gameUI::label(this,"",27,640,213);
+    gameUI::button(this,tr("back"),640,146,225,68,[this]{back();});
 }
 void MapFeatures::pets() {
     for(auto child:layout->getChildren()) {
@@ -233,6 +249,7 @@ void MapFeatures::pets() {
     auto tabs=layout->getChildByName("pet_bar");
     for(int i=0;i<5;++i) {
         auto b=button(tabs,number(i+1));
+        b->setPosition({110.f, 610.f-125*i});
         b->getChildByName("reminder")->setVisible(false);
         auto frame="pets/ui/pet"+number(i+1)+(stage<ice::petUnlocks[i]?"Lock":market::wallet().pet==i?"On":"Off")+".png";
         b->loadTextureNormal(frame,ui::Widget::TextureResType::PLIST);
@@ -241,27 +258,34 @@ void MapFeatures::pets() {
             if(market::change([&](ice::Rewards &r){return r.selectPet(i,stage);})) show(MapPage::Pets);
         });
     }
-    layout->getChildByName("top_bar")->getChildByName("giftBox_7")->setVisible(false);
+    auto top=layout->getChildByName("top_bar");
+    top->setPosition(280,-444);
+    top->getChildByName("giftBox_7")->setVisible(false);
     auto bar=layout->getChildByName("bottom_bar");
+    bar->getChildByName("bottomBg_2")->setVisible(false);
+    bar->getChildByName("back")->setPosition(221,647);
     bar->getChildByName("dress")->getChildByName("new")->setVisible(false);
     bind(bar,"back",[this]{back();});
     const char *actions[]={"food","wash","dress"};
-    for(int i=0;i<3;++i) bind(bar,actions[i],[this,i]{petAction(i);});
+    for(int i=0;i<3;++i) {
+        bar->getChildByName(actions[i])->setPosition(1140,577-i*171);
+        bind(bar,actions[i],[this,i]{petAction(i);});
+    }
     penguin=gameUI::makePenguin(market::wallet().pet);
-    penguin->setPosition(360, 1280.f / 3);
-    penguin->setScale(.72f);
+    penguin->setPosition(640,146);
+    penguin->setScale(.56f);
     layout->addChild(penguin);
     playPet("enter");
     selectActivity(activity);
     auto stroke=ui::Layout::create();
-    stroke->setPosition({175,415});
+    stroke->setPosition({455,146});
     stroke->setContentSize({370,430});
     stroke->setTouchEnabled(true);
     layout->addChild(stroke);
     stroke->addClickEventListener([this](Ref *) {
         playPet("touch");
     });
-    gameUI::button(this,tr("supplies"),360,255,270,70,[this]{fromPet=true;show(MapPage::Supplies);});
+    gameUI::button(this,tr("supplies"),1140,76,228,70,[this]{fromPet=true;show(MapPage::Supplies);});
     updatePet();
 }
 void MapFeatures::updatePet() {
@@ -283,6 +307,7 @@ void MapFeatures::selectActivity(int next) {
     activity=next;
     auto background=static_cast<Sprite *>(layout->getChildByName("bg"));
     background->setTexture("pets/bg"+number(activity+1)+".jpg");
+    gameUI::fitBackdrop(background);
     const char *names[]={"food","wash","dress"};
     const char *art[]={"eat","bathe","dress"};
     auto bar=layout->getChildByName("bottom_bar");
@@ -299,9 +324,9 @@ void MapFeatures::petAction(int action) {
     }
     if (action<2) {
         auto item=Sprite::createWithSpriteFrameName(action==0 ? "pets/item/food/1.png" : "pets/item/wash/1.png");
-        item->setPosition(action==0 ? Vec2(210,150) : Vec2(360,150));
+        item->setPosition(1140,577-action*171);
         layout->addChild(item);
-        item->runAction(Sequence::create(MoveTo::create(.3f,{360,680}),FadeOut::create(.2f),RemoveSelf::create(),nullptr));
+        item->runAction(Sequence::create(MoveTo::create(.3f,{640,360}),FadeOut::create(.2f),RemoveSelf::create(),nullptr));
         if(gameUI::effectsEnabled()) cocos2d::experimental::AudioEngine::play2d(
             action==0 ? "pets/sound.pet.eat.mp3" : "pets/music.soap.use.mp3",false,.6f);
     }

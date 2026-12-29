@@ -6,7 +6,7 @@ Open the **IAQ310 root** in Android Studio. The settings file there includes bot
 
 The green **Open** button for a C++ project opens `proj.android-studio/`. Its [settings file](../proj.android-studio/settings.gradle) keeps that directory as Android Studio's Gradle root. Both entry points load the same [build script](../build.gradle), `:app` and `:cocos-android` modules. Choose **app** to run IAQ.
 
-If sync reports that the parent directory “is not included in this build,” check that the nested settings file keeps its own project directory and sets `rootProject.buildFileName = '../build.gradle'`. Then select **File → Sync Project with Gradle Files**. Keep the command-line build in the IAQ310 root.
+If sync reports that the parent directory “is not included in this build,” check that the nested settings file keeps its own project directory and sets `rootProject.buildFileName = '../build.gradle'`. Then select **File > Sync Project with Gradle Files**. Keep the command-line build in the IAQ310 root.
 
 If Cocos reports that it cannot open the folder, restore the complete `proj.android-studio/` directory beside `proj.android/`. Keep the app sources in `proj.android/app/`. If you update Gradle, keep the wrapper files and `gradle.properties` in the two entry points in sync.
 
@@ -51,6 +51,8 @@ The normal debug build produces two files under `proj.android\app\build\outputs`
 - `apk\debug\app-debug.apk`
 - `obb\debug\main.27.com.iceadventurequest.frosttrail.obb`
 
+For a manual installation, install the APK and copy the matching OBB to `Android/obb/com.iceadventurequest.frosttrail/main.27.com.iceadventurequest.frosttrail.obb` on shared storage. An OBB from another build can have the same filename and a different checksum. If **Game files unavailable** appears, check the path and available storage, replace the OBB with the one from the same build, then tap **Retry**.
+
 Android Studio's Run button normally installs the APK alone. Use the installation script for a split build, or add `embedGameAssets=true` to your local Gradle properties for an embedded build. Remove the property entirely to switch back. If switching modes leaves an old output, run `gradlew.bat :app:clean` and rebuild.
 
 The APK records the expansion's name, size, and SHA-256. At launch, the game verifies the OBB in the application's Android/obb folder. Cocos 3.10 reads ordinary files, so the first launch expands the verified archive under the application's private no-backup directory. Reserve about 125 MB of extra space plus filesystem overhead. A changed archive needs space for both the old and new copies until the new one is ready. The game preserves saves separately. Embedded builds use APK assets directly.
@@ -67,6 +69,6 @@ Cocos 3.10's supplied native libraries support 32-bit ARM and x86. A 64-bit devi
 
 ## Validation
 
-On Windows, Android Studio 4.2.2 synced `proj.android-studio/` with Gradle 7.2 and imported both Android modules. CMake generated the x86 debug model. Running `gradlew.bat :app:assembleDebug --dry-run` from either entry point checks that Gradle schedules the native build, OBB packaging and APK assembly. A dry run leaves compilation and device testing for a separate build.
+On Windows, Android Studio 4.2.2 synced `proj.android-studio/` with Gradle 7.2 and imported both Android modules. The landscape debug build completed with `:app:assembleDebug` for both `armeabi-v7a` and `x86`. Package checks confirmed version code 27, landscape orientation and 4,487 resource files in the expansion. On-device playtesting of this build is still pending.
 
 The Gradle ZIP and checksum tasks also ran independently on a host with Gradle 8.9. The Java expansion reader compiled against the Java 8 API, unpacked all 4,487 source resources byte-for-byte, reused a verified expansion and rejected a changed checksum, an unsafe archive path and an unsupported compression method.

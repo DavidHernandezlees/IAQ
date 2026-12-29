@@ -246,7 +246,7 @@ def project(output):
 def configure(out):
     cfg=ET.Element('SolutionConfig',Version=VERSION)
     for k,v in [('PublishDirectory','studio-publish/'),('PackageDirectory','package/'),
-                ('PublishType','Reference'),('SolutionSize','720 * 1280'),('ResolutionName','Custom'),
+                ('PublishType','Reference'),('SolutionSize','1280 * 720'),('ResolutionName','Custom'),
                 ('DefaultSerializer','Serializer_FlatBuffers'),('CustomSerializer','Serializer_FlatBuffers'),
                 ('IsNameStandardized','False')]:
         sub(cfg,k,Value=v)

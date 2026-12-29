@@ -1,10 +1,18 @@
 # Ice Adventure Quest
 
-Ice Adventure Quest is a C++ match-three game built on Cocos2d-x 3.10. Swap gems, clear level goals, and unlock seven rooms to furnish in Pet Home. The campaign uses a portrait layout. Pet Home also supports landscape.
+Ice Adventure Quest is a C++ match-three game built on Cocos2d-x 3.10. Swap gems, clear level goals, and unlock seven rooms to furnish in Pet Home. The campaign and Pet Home run in landscape on Android and Windows.
 
-![Title screen, Snowy Village trail map, and first puzzle in Ice Adventure Quest](docs/gameplay.jpg)
+![Level 2 in landscape, with moves and goals on the left and boosters on the right](docs/IAQ-landscape.png)
 
 This source port is based on [IceAdventureQuest 1.11.0](https://github.com/DavidHernandezlees/IceAdventureQuest/commit/411f20da522e88ac579816bfaf8071ea7df2ab79). It includes the engine source, native dependencies, runtime assets, 259 editable Cocos Studio documents, and the Gradle wrapper. The campaign index enables 951 of the 3,380 level definitions. See the [gameplay and level guide](docs/GAMEPLAY.md) for the supported mechanics, room unlocks, and remaining level work.
+
+## Landscape gameplay
+
+The board sits between the goals and move counter on the left and the boosters on the right. A gold border follows the playable tiles, including openings in irregular boards. [GameScene.cpp](Classes/GameScene.cpp) positions the controls at runtime, so the layout in Cocos Studio can look different.
+
+When a line firework hits another rocket, the second rocket fires along its own row or column. [Puzzle.cpp](Classes/Puzzle.cpp) triggers each rocket once per wave and counts a shared tile only once where the lines cross.
+
+![A red horizontal firework triggers a gold vertical firework](docs/IAQ-fireworks.png)
 
 ## Build on Windows
 
@@ -38,7 +46,7 @@ run-windows.cmd --build-only && test-windows.cmd
 
 ## Edit a scene in Cocos Studio 3.10
 
-1. In **Cocos → Import Project**, select the **IAQ310** folder containing [IAQ310.ccs](IAQ310.ccs) and [IAQ310.cfg](IAQ310.cfg). You can also double-click `IAQ310.ccs` directly.
+1. In Cocos 3.10, choose **Import Project** and select the **IAQ310** folder containing [IAQ310.ccs](IAQ310.ccs) and [IAQ310.cfg](IAQ310.cfg). You can also double-click `IAQ310.ccs` directly.
 2. In **Resources**, expand **dialog** and open **GameScene.csd**. Keep widget names and parent paths intact. C++ uses them to find the controls.
 3. Save and publish in **CSB binary** format to `studio-publish/`. Use Python 3.9 or later to preview the import, then apply it and rebuild.
 
@@ -71,7 +79,26 @@ setup-android.cmd --check
 build-android.cmd
 ```
 
-The default debug build produces an APK and its matching OBB. Use `build-android.cmd -PembedGameAssets` for a single APK. A 64-bit-only device cannot run these builds. See [Android setup and installation](docs/ANDROID-3.10.md) for offline preparation, output paths, and device checks. The full Android build and device launch still need verification.
+The default debug build produces two files. Connect one compatible device with USB debugging enabled and run `run-android.cmd` to build, install both files, and launch the game. For a manual install, use the APK and OBB from the same build.
+
+| File | Path from the project root |
+| --- | --- |
+| APK | `proj.android\app\build\outputs\apk\debug\app-debug.apk` |
+| OBB | `proj.android\app\build\outputs\obb\debug\main.27.com.iceadventurequest.frosttrail.obb` |
+
+Android Studio's **Run** button normally installs only the APK. If the game reports **Game files unavailable**, copy the matching OBB to the following path on the device's shared storage, then tap **Retry**.
+
+```text
+Android/obb/com.iceadventurequest.frosttrail/main.27.com.iceadventurequest.frosttrail.obb
+```
+
+For a single APK, run `build-android.cmd -PembedGameAssets`. For a 32-bit x86 emulator, use `build-android.cmd -PgameAbi=x86`. A 64-bit-only device cannot run these builds. See the [Android guide](docs/ANDROID-3.10.md) for offline setup and verification.
+
+## Disk space after building
+
+The first build compiles the bundled engine. Visual Studio object files and Android native build caches can add several gigabytes. Git excludes these files and the generated APK, OBB and Windows executable. Keep the matching APK and OBB together outside the build directory before cleaning.
+
+Use **Build > Clean Solution** in Visual Studio and `gradlew.bat :app:clean` at the project root for Android. Rebuild before using `play-windows.cmd` again if you cleaned Release. Keep `engine/`, `Resources/` and `cocosstudio/` in the checkout.
 
 ## Project guide
 
@@ -87,6 +114,8 @@ The default debug build produces an APK and its matching OBB. Use `build-android
 Run `edit-house.cmd` with Python and Tk to open the catalog editor. If you edit the catalog JSON manually, run `python tools\house\generate_header.py` before rebuilding.
 
 ## Tests
+
+The VS 2015 gameplay tests covered 53,506 simulated turns across 951 campaign levels, plus 18 custom levels. The tests include rocket chains, locked rockets and overlapping blasts. The Android debug build completed for ARMv7 and x86. On-device playtesting of the landscape update is still pending.
 
 Run these checks from the repository root with Python 3.9 or later.
 

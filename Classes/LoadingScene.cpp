@@ -23,6 +23,20 @@ bool LoadingScene::init() {
         return false;
     }
 
+    // Keep the original progress widget, but compose the splash on the
+    // same wide snowfield used by the title instead of cropping the mascots.
+    layout->getChildByName("loadingScene_1")->setVisible(false);
+    auto field = Sprite::create(gameUI::boardBackground(1));
+    if (!field) return false;
+    gameUI::fitBackdrop(field);
+    addChild(field);
+    const float middle = gameUI::designWidth / 2;
+    gameUI::picture(this, "title-logo.png", middle, 436, 660);
+    auto track = layout->getChildByName("Image_2");
+    track->setPosition(middle, 168);
+    track->setScale(.85f, .62f);
+    bar->setPosition(track->getPosition());
+    bar->setScale(track->getScaleX(), track->getScaleY());
     addChild(layout);
     bar->setPercent(0.0f);
 
@@ -76,7 +90,7 @@ void LoadingScene::showRetry() {
         });
     auto menu = Menu::create(button, nullptr);
     menu->setName("retryMenu");
-    menu->setPosition(360.0f, 100.0f);
+    menu->setPosition(gameUI::designWidth / 2, 88.f);
     addChild(menu, 1);
 }
 

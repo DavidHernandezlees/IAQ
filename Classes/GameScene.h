@@ -20,13 +20,18 @@ class GameScene : public cocos2d::Scene {
     cocos2d::DrawNode *scoreMask = nullptr;
     cocos2d::Label *boosterHint = nullptr;
     int visibleStars = -1, meterScore = -1;
+    void drawBorder();
     void drawPieces();
+    void playRocket(const ice::RocketFire &rocket);
+    void showGoals();
     cocos2d::Node *drawPiece(int index);
     void swapTiles(int a, int b);
     void cascade(int depth);
     void animateWave(const ice::Wave &wave, const std::function<void()> &next);
     void playBoardEffect(const std::string &file, int cellIndex, int z);
     void advanceVictory(const std::function<void()> &finish);
+    int bonusStarsInFlight = 0, bonusCoinsLeft = 0;
+    std::function<void()> afterStars;
     bool skipVictory = false;
     void playCrushEffect(const ice::Crush &crush);
     void animateCollections(const ice::Wave &wave);

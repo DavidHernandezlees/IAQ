@@ -35,6 +35,77 @@ static int progress(const Puzzle &g) {
     for (const auto &t:g.objectives) total+=t.remaining;
     return total;
 }
+static void rocketChains() {
+    auto level=readLevel("level/1.txt");
+    level.tutorials.clear();
+    level.objectives={{7,5,5}};
+
+    // Two rockets share the top row. The other three return the blast
+    // to its origin in a loop. Every rocket and every gem counts once.
+    Puzzle loop(level,42);
+    const int cells[]={0,2,4,40,36};
+    const Power directions[]={Power::Row,Power::Row,Power::Column,Power::Row,Power::Column};
+    const int arrivals[]={0,2,4,8,12};
+    for (int k=0;k<5;++k) loop.pieces[cells[k]].power=directions[k];
+    auto before=loop.pieces;
+    assert(loop.targetBooster(0,0));
+    auto chain=loop.resolve(0);
+    assert(chain.rockets.size()==5 && chain.hit.size()==24 && chain.crushed.size()==24);
+    assert(chain.collections.size()==5 && loop.won());
+    for (int k=0;k<5;++k) {
+        const auto &fire=chain.rockets[k];
+        assert(fire.cell==cells[k] && fire.direction==directions[k]);
+        assert(fire.color==before[fire.cell].color && fire.delay==arrivals[k]);
+        assert(chain.hitDelay[fire.cell]==fire.delay);
+    }
+    int awarded=0;
+    for (const auto &crush:chain.crushed) {
+        assert(std::count(chain.hit.begin(),chain.hit.end(),crush.cell)==1);
+        awarded+=crush.points;
+    }
+    assert(awarded==loop.score && awarded==24*610);
+
+    // A bomb reaches the column rocket before the original beam does.
+    // The locked rocket loses one layer and must not launch.
+    Puzzle earlier(level,42);
+    earlier.pieces[0].power=Power::Row;
+    earlier.pieces[1].power=Power::Bomb;
+    earlier.pieces[2].power=Power::Column;
+    earlier.pieces[5].power=Power::Column;
+    earlier.cage[5]=2;
+    assert(earlier.targetBooster(0,0));
+    auto wave=earlier.resolve(0);
+    assert(wave.rockets.size()==2 && wave.rockets[1].cell==2 && wave.rockets[1].delay==1);
+    assert(wave.hitDelay[2+4*earlier.width]==5);
+    assert(earlier.cage[5]==1 && earlier.pieces[5].power==Power::Column);
+
+    Puzzle cross(level,42);
+    assert(cross.targetBooster(1,30));
+    auto plus=cross.resolve(0);
+    assert(plus.hit.size()==13 && plus.rockets.size()==2);
+    assert(plus.rockets[0].direction!=plus.rockets[1].direction);
+    for (const auto &fire:plus.rockets) assert(fire.cell==30 && fire.delay==0);
+    assert(plus.hitDelay[3]==3 && plus.hitDelay[27]==3);
+
+    // A pre-existing rocket at the origin of a combo line must not double it.
+    Puzzle wide(level,42);
+    wide.pieces[29].power=Power::Row;
+    wide.pieces[30].power=Power::Bomb;
+    wide.pieces[21].power=Power::Row;
+    assert(wide.swap(29,30));
+    auto triple=wide.resolve(0);
+    assert(triple.rockets.size()==6 && triple.hit.size()==33);
+
+    // Cells 2 and 3 match before the rainbow converts them into rockets.
+    Puzzle convert(level,42);
+    convert.pieces[0]=Piece(1,Power::Row);
+    convert.pieces[1]=Piece(0,Power::Rainbow);
+    convert.pieces[2]=Piece(1);
+    assert(convert.swap(0,1));
+    auto rainbow=convert.resolve(0);
+    for (int i:{1,2,3}) assert(std::count_if(rainbow.rockets.begin(),rainbow.rockets.end(),
+        [&](const RocketFire &fire) { return fire.cell==i && fire.delay==0; })==1);
+}
 static void mechanics() {
     auto level=readLevel("level/1.txt");
     assert(level.moves==18 && level.objectives[0].id==2 && level.objectives[0].remaining==20);
@@ -65,6 +136,8 @@ static void mechanics() {
     assert(rockets.playerSwap(60,59));
     const auto line=rockets.resolve(0);
     assert(line.fired);
+    assert(line.rockets.size()==1 && line.rockets[0].cell==57 &&
+           line.rockets[0].direction==Power::Column && line.rockets[0].color==3);
     for(int i=57%rockets.width;i<int(rockets.pieces.size());i+=rockets.width)
         if(rockets.playable(i)) assert(std::count(line.hit.begin(),line.hit.end(),i)==1);
 
@@ -140,6 +213,8 @@ static void mechanics() {
     s.pieces[2]=Piece(0,Power::Box,2);
     assert(s.swap(0,1));
     auto blast=s.resolve(0);
+    assert(blast.rockets.size()==2 && blast.rockets[0].cell==1 && blast.rockets[1].cell==1);
+    assert(blast.rockets[0].direction!=blast.rockets[1].direction && blast.hit.size()==13);
     assert(std::any_of(blast.crushed.begin(),blast.crushed.end(),[](const Crush &c){
         return c.cell==1 && c.piece.power==Power::Row;
     }));
@@ -262,6 +337,7 @@ static void mechanics() {
     assert(icequest::collectCandy(repeated,{3,2,0})==1 && repeated[1].remaining==1);
 }
 int main() {
+    rocketChains();
     mechanics();
     std::ifstream list("Resources/original-index.txt");
     assert(list);

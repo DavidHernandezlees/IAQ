@@ -1,9 +1,6 @@
 #include "InteriorRoom.h"
 #include "InteriorView.h"
 #include "InteriorShop.h"
-#if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
-#include "platform/android/jni/JniHelper.h"
-#endif
 #include "HouseShell.h"
 #include "Interface.h"
 #include "RewardStore.h"
@@ -15,13 +12,6 @@ namespace {
 using gameUI::tr;
 const char *themes[]={"roomChalet","roomAurora","roomSakura","roomCoast","roomManor"};
 constexpr int shelfSize=8;
-void allowRotation(bool enabled) {
-#if CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID
-    JniHelper::callStaticVoidMethod("com/iceadventurequest/game/GameActivity","setPetHomeRotation",enabled);
-#else
-    (void)enabled;
-#endif
-}
 const char *styleKeys[] = {"roomPine","roomGlacier","roomEmber","roomLuxe"};
 const Color4F navy(.124f,.195f,.176f,1), teal(.197f,.355f,.30f,1);
 const Color4F paper(.965f,.949f,.910f,1), seafoam(.856f,.87f,.812f,1), white(1,.995f,.976f,1);
@@ -126,7 +116,6 @@ InteriorRoom *InteriorRoom::create(int level,const std::function<void()> &back) 
         room->resize();
     });
     room->getEventDispatcher()->addEventListenerWithSceneGraphPriority(resize,room);
-    allowRotation(true);
     return room;
 }
 void InteriorRoom::resize() {
@@ -155,7 +144,6 @@ void InteriorRoom::resize() {
     render();
 }
 void InteriorRoom::onExit() {
-    allowRotation(false);
     planImage=nullptr;
     releaseFrontRoom();
     interior::releaseFurniturePages(true);

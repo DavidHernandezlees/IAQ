@@ -128,6 +128,17 @@ std::string boardBackground(int stage) {
     if (path.compare(0, 7, "level3/") == 0) return "images/background/bg_01.jpg";
     return StringUtils::format("images/background/bg_%d.jpg", 1 + sourceNumber(stage) / 30 % 5);
 }
+void fitBackdrop(Sprite *sprite, float focusY) {
+    // The background paintings include a tall sky above the action. Frame
+    // the horizon without changing the proportions of the scenery.
+    const auto size = sprite->getContentSize();
+    const float scale = std::max(designWidth / size.width, designHeight / size.height);
+    const float crop = (size.height * scale - designHeight) / 2;
+    sprite->setAnchorPoint(Vec2(.5f, .5f));
+    sprite->setScale(scale);
+    sprite->setPosition(designWidth / 2, designHeight / 2 +
+                        clampf((.5f - focusY) * size.height * scale, -crop, crop));
+}
 std::string lang() {
     if (selected.empty())
         loadWords();

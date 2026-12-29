@@ -51,6 +51,13 @@ struct Level {
 struct Crush {
     int cell;
     Piece piece; // The removed piece, before gravity or special creation replaces it.
+    int points;
+};
+struct RocketFire {
+    int cell;
+    Power direction;
+    int color;
+    int delay; // Cell travel steps from the start of the wave.
 };
 struct Collection {
     int cell;
@@ -59,8 +66,10 @@ struct Collection {
 struct Wave {
     std::vector<Collection> collections;
     std::vector<Crush> crushed;
+    std::vector<RocketFire> rockets; // In launch order, including combo and booster lines.
     std::vector<Swap> flights; // Plane launch and landing cells before gravity.
     std::vector<int> hit;
+    std::vector<int> hitDelay; // Indexed by board cell, in the same steps as RocketFire::delay.
     std::vector<std::pair<int, int>> falls; // source, destination; negative source is a new gem
     bool fired = false;
     bool cracked = false;
@@ -111,7 +120,7 @@ class Puzzle {
     int stableColor(int i);
     void setOriginalOpening();
     int planeTarget(const std::vector<bool> &marked);
-    void damageCell(int i, Wave &wave);
+    void damageCell(int i, Wave &wave, int points);
     bool collect(Wave &wave, int cell, icequest::Candy candy);
     void revealGround(Wave &wave);
     void collectDrops(Wave &wave);

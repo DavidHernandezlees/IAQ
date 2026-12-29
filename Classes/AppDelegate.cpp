@@ -1,5 +1,6 @@
 #include "AppDelegate.h"
 #include "InteriorLayout.h"
+#include "Interface.h"
 #include "MainMenuScene.h"
 #include "RewardStore.h"
 #include "LoadingScene.h"
@@ -27,14 +28,14 @@ bool AppDelegate::applicationDidFinishLaunching() {
     auto view = d->getOpenGLView();
     if (!view) {
 #if CC_TARGET_PLATFORM == CC_PLATFORM_WIN32
-        view = GLViewImpl::createWithRect("Ice Adventure Quest", Rect(0, 0, 396, 704));
+        view = GLViewImpl::createWithRect("Ice Adventure Quest", Rect(0, 0, 960, 540));
 #else
         view = GLViewImpl::create("Ice Adventure Quest");
 #endif
         if (!view) return false;
         d->setOpenGLView(view);
     }
-    view->setDesignResolutionSize(720, 1280, ResolutionPolicy::SHOW_ALL);
+    view->setDesignResolutionSize(gameUI::designWidth, gameUI::designHeight, ResolutionPolicy::SHOW_ALL);
     d->setAnimationInterval(1.0 / 60.0);
     d->setDisplayStats(false);
     Scene* first = LoadingScene::create();
@@ -53,7 +54,8 @@ void AppDelegate::applicationScreenSizeChanged(int width,int height) {
     view->setFrameSize(width,height);
     EventCustom resize(interior::surfaceChanged);
     director->getEventDispatcher()->dispatchEvent(&resize);
-    if (!resize.isStopped()) view->setDesignResolutionSize(720,1280,ResolutionPolicy::SHOW_ALL);
+    if (!resize.isStopped())
+        view->setDesignResolutionSize(gameUI::designWidth, gameUI::designHeight, ResolutionPolicy::SHOW_ALL);
 }
 #endif
 void AppDelegate::applicationDidEnterBackground() {

@@ -145,7 +145,7 @@ bool Puzzle::collect(Wave &wave, int cell, icequest::Candy candy) {
     wave.collections.push_back({cell, slot});
     return true;
 }
-void Puzzle::damageCell(int i, Wave &wave) {
+void Puzzle::damageCell(int i, Wave &wave, int points) {
     auto &piece = pieces[i];
     if (locked(i)) {
         int kind=cage[i] ? 51 : 50;
@@ -160,7 +160,7 @@ void Puzzle::damageCell(int i, Wave &wave) {
         return;
     }
     collect(wave,i,{nativeKind(piece.power),piece.color,piece.strength});
-    wave.crushed.push_back({i,piece});
+    wave.crushed.push_back({i,piece,points});
     piece = Piece();
     // Bottom layer codes 2..4 are jelly and 5..7 cover a buried item.
     if (bottom[i] >= 2) {
