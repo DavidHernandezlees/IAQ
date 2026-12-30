@@ -45,13 +45,15 @@ constexpr int houseRoomCount=sizeof(roomSpecs)/sizeof(*roomSpecs);
 enum HomeRoom { Lounge, Bedroom, Kitchen, Study, RightLounge, Bathroom, Dining };
 enum HomePiece { Cloud=24, Reading, Wool, Travertine, Brass, Olive, Linen, Nightstand, Closet,
     Sideboard, Media, Island, RangeHood, Sink, Fridge, Bath, Vanity, Toilet, OakTable,
-    OakChair, Library, Work, Print, Hearth };
+    OakChair, Library, Work, Print, Hearth, Chandelier, TV };
+constexpr float ceilingHeight=3.16f; // Matches the front-room shell.
 bool roomUnlocked(int roomId,int mapLevel);
 int nextRoom(int current,int mapLevel);
 int luxeIndex(int kind);
 inline int finishCount(int kind) {return luxeIndex(kind)<0?luxeStyle:decorStyles;}
 extern const int decorUnlocks[decorStyles];
 int decorPrice(int kind,int style);
+int wallpaperPrice(int pattern);
 struct PlacedItem {
     int kind, style, x, y, scale;
     bool flipped;
@@ -88,6 +90,7 @@ RoomPoint roomPosition(const PlacedItem &item,int roomId=0);
 void setRoomPosition(PlacedItem &item, RoomPoint point, bool leftWall,int roomId=0);
 bool canPlace(const RoomDesign &room, int index,int roomId=0);
 RoomDesign chalet();
+RoomDesign starterRoom(int roomId);
 RoomDesign villageLounge();
 const RoomDesign &planBackdrop();
 RoomDesign furnished(int theme,int roomId=0);

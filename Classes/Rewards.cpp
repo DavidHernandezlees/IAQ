@@ -15,9 +15,39 @@ const std::array<int, 8> productGold{{100000,40000,20000,6000,2800,500,500,2800}
 
 const std::array<int, 2> bundleBoosters{{1,5}};
 
+Rewards::Rewards() : design(starterRoom(Lounge)) {
+    for (int i=1;i<houseRoomCount;++i) otherRooms[i-1]=starterRoom(i);
+    for (auto &finishes:paidDecor) finishes.fill(-1);
+    paidDecor[Chair][0]=0;
+}
+
 bool Rewards::ownsDecor(int slot, int style) const {
     return slot >= 0 && slot < decorSlots && style >= 0 && style < finishCount(slot) &&
-           (decorOwned[slot] & (1 << style)) != 0;
+           paidDecor[slot][style]>=0;
+}
+bool Rewards::ownsWallpaper(int pattern) const {
+    return pattern>=0 && pattern<wallpaperCount && (ownedPapers & (1<<pattern))!=0;
+}
+int Rewards::resalePrice(int kind,int style) const {
+    return ownsDecor(kind,style) ? paidDecor[kind][style]/2 : 0;
+}
+bool Rewards::sellDecor(int kind,int style,int approvedCoins) {
+    const int refund=resalePrice(kind,style);
+    if (refund<=0 || refund!=approvedCoins || gold>std::numeric_limits<int>::max()-refund)
+        return false;
+    // Copies share a single purchase. Remove just this finish everywhere,
+    // including any other rooms, before returning its value once.
+    auto removeCopies=[=](RoomDesign &layout) {
+        auto &items=layout.pieces;
+        items.erase(std::remove_if(items.begin(),items.end(),[=](const PlacedItem &p) {
+            return p.kind==kind && p.style==style;
+        }),items.end());
+    };
+    removeCopies(design);
+    for (auto &layout:otherRooms) removeCopies(layout);
+    paidDecor[kind][style]=-1;
+    gold+=refund;
+    return true;
 }
 
 // Charge once per distinct, unowned style even if a preset uses it twice.
@@ -25,12 +55,17 @@ int Rewards::roomPrice(const RoomDesign &next, int mapLevel) const {
     if (next.theme < 0 || next.theme >= themeCount || next.wallpaper<0 ||
         next.wallpaper>=wallpaperCount || next.pieces.size() > roomCapacity)
         return -1;
-    int price = 0;
-    auto included = decorOwned;
+    int price = ownsWallpaper(next.wallpaper) ? 0 : wallpaperPrice(next.wallpaper);
+    std::array<int,decorSlots> included{};
+    bool ceilingInUse=false;
     for (const auto &p : next.pieces) {
         if (!p.valid()) return -1;
+        if (p.kind==Chandelier) {
+            if (ceilingInUse) return -1;
+            ceilingInUse=true;
+        }
         const int bit = 1 << p.style;
-        if (included[p.kind] & bit) continue;
+        if (ownsDecor(p.kind,p.style) || (included[p.kind] & bit)) continue;
         if (mapLevel < decorUnlocks[p.style]) return -1;
         included[p.kind] |= bit;
         price += decorPrice(p.kind,p.style);
@@ -43,7 +78,9 @@ bool Rewards::applyRoom(const RoomDesign &next, int mapLevel, int approvedCoins,
     const int price = roomPrice(next,mapLevel);
     if (price < 0 || price != approvedCoins || price > gold) return false;
     (roomIndex == 0 ? design : otherRooms[roomIndex-1]) = next;
-    for (const auto &p : next.pieces) decorOwned[p.kind] |= 1 << p.style;
+    ownedPapers |= 1<<next.wallpaper;
+    for (const auto &p : next.pieces)
+        if (!ownsDecor(p.kind,p.style)) paidDecor[p.kind][p.style]=decorPrice(p.kind,p.style);
     gold -= price;
     return true;
 }
@@ -171,10 +208,8 @@ bool Rewards::purchase(int product, const std::string &receipt, int quantity) {
 std::string Rewards::encode(unsigned revision) const {
     rapidjson::StringBuffer buf;
     rapidjson::Writer<rapidjson::StringBuffer> w(buf);
-    // Keep writing the original format until a wall covering is actually used.
-    bool hasPaper=design.wallpaper!=0;
-    for (const auto &other:otherRooms) hasPaper=hasPaper || other.wallpaper!=0;
-    w.StartArray(); w.Int(hasPaper?9:8); w.Uint(revision);
+    // Version 10 records purchase amounts even for furniture in storage.
+    w.StartArray(); w.Int(10); w.Uint(revision);
     for (int n : {gold,day,streak}) w.Int(n);
     w.Int64(videoTime);
     for (int n : boosters) w.Int(n);
@@ -184,11 +219,15 @@ std::string Rewards::encode(unsigned revision) const {
     for (const auto &id : receipts) w.String(id.c_str());
     w.EndArray(); w.Int(starChests);
     w.StartArray();
-    for (int mask : decorOwned) w.Int(mask);
+    for (const auto &finishes:paidDecor) {
+        w.StartArray();
+        for (int cost:finishes) w.Int(cost);
+        w.EndArray();
+    }
     w.EndArray();
     auto writeRoom = [&](const RoomDesign &design) {
         w.StartArray(); w.Int(design.theme);
-        if (hasPaper) w.Int(design.wallpaper);
+        w.Int(design.wallpaper);
         for (const auto &p : design.pieces) {
             w.StartArray();
             for (int n : {p.kind, p.style, p.x, p.y, p.scale}) w.Int(n);
@@ -200,7 +239,7 @@ std::string Rewards::encode(unsigned revision) const {
     writeRoom(design);
     w.StartArray();
     for (const auto &other : otherRooms) writeRoom(other);
-    w.EndArray(); w.EndArray();
+    w.EndArray(); w.Int(ownedPapers); w.EndArray();
     return buf.GetString();
 }
 // Exact stock layouts shipped in 1.9.9. Only these untouched rooms get new
@@ -260,15 +299,32 @@ static bool originalApartment(int index,const RoomDesign &layout) {
 bool Rewards::decode(const std::string &json, unsigned &revision) {
     rapidjson::Document d;
     d.Parse(json.c_str());
-    if (!d.IsArray() || d.Size()<22 || d.Size()>26 || !d[0u].IsInt() ||
-        (d[0u].GetInt()!=static_cast<int>(d.Size()-21) && !((d[0u].GetInt()>=6 && d[0u].GetInt()<=9) && d.Size()==26)) ||
-        !d[1].IsUint() || !d[5].IsInt64() || d[5].GetInt64()<0 || !d[21].IsArray()) return false;
+    if (!d.IsArray() || d.Size()<22 || !d[0u].IsInt()) return false;
+    const int version=d[0u].GetInt();
+    if (version<1 || version>10) return false;
+    const bool hasPrices=version==10;
+    const unsigned fieldCount=hasPrices?27u:version>=5?26u:21u+version;
+    if (d.Size()!=fieldCount || !d[1].IsUint() || !d[5].IsInt64() ||
+        d[5].GetInt64()<0 || !d[21].IsArray()) return false;
     for (unsigned i = 2; i <= 20; ++i)
         if (i != 5 && (!d[i].IsInt() || d[i].GetInt() < (i == 3 ? -1 : 0))) return false;
     if (d[4].GetInt()>7 || d[12].GetInt()>4 || d[13].GetInt()<1 || d[13].GetInt()>115 ||
         d[14].GetInt()>=smileGoal(d[13].GetInt()) || d[15].GetInt()>3) return false;
     Rewards r;
-    if (d.Size()<25) r.design=chalet();
+    if (hasPrices) {
+        if (!d[26].IsUint() || !(d[26].GetUint()&1u) || d[26].GetUint()>=(1u<<wallpaperCount))
+            return false;
+        r.ownedPapers=int(d[26].GetUint());
+    }
+    // Old catalog masks gave every player every base finish for free. Retain
+    // the base pieces used in their own layouts without enabling free resale.
+    // Upgrades used the original catalog columns, including Luxe at Ember cost.
+    auto readMask=[&](int kind,unsigned mask) {
+        if (!(mask&1u) || mask>=(1u<<finishCount(kind))) return false;
+        for (int style=1;style<finishCount(kind);++style) if (mask&(1u<<style))
+            r.paidDecor[kind][style]=style==1?furnishings[kind].glacier:furnishings[kind].ember;
+        return true;
+    };
     if (d.Size()>=23) {
         if (!d[22].IsInt() || d[22].GetInt()<0 || d[22].GetInt()>std::numeric_limits<int>::max()/20) return false;
         r.starChests=d[22].GetInt();
@@ -276,27 +332,41 @@ bool Rewards::decode(const std::string &json, unsigned &revision) {
     if (d.Size()==24) {
         const auto &room = d[23];
         if (!room.IsArray() || room.Size()!=4) return false;
+        r.design=chalet();
         for (unsigned slot=0; slot<4; ++slot) {
             const auto &item = room[slot];
             if (!item.IsArray() || item.Size()!=2 || !item[0u].IsUint() || !item[1].IsUint()) return false;
             const auto mask = item[0u].GetUint(), style = item[1].GetUint();
-            if (!(mask & 1u) || mask >= (1u << finishCount(slot)) || style >= unsigned(finishCount(slot)) ||
+            if (!readMask(slot,mask) || style >= unsigned(finishCount(slot)) ||
                 !(mask & (1u << style))) return false;
-            r.decorOwned[slot] = static_cast<int>(mask);
             r.design.pieces[slot].style = static_cast<int>(style);
         }
+        if (r.design==chalet()) r.design=starterRoom(Lounge);
+        else for (const auto &p:r.design.pieces) if (!p.style) r.paidDecor[p.kind][0]=0;
     }
     if (d.Size()>=25) {
-        const auto &masks = d[23];
-        if (!masks.IsArray()) return false;
-        const unsigned slots=d[0u].GetInt()>=7?masks.Size():d[0u].GetInt()==6?24:16;
-        if (d[0u].GetInt()>=7 && (slots<24 || slots>decorSlots)) return false;
-        if (masks.Size()!=slots) return false;
+        const auto &inventory=d[23];
+        if (!inventory.IsArray()) return false;
+        const unsigned slots=version>=7?inventory.Size():version==6?24:16;
+        if (version>=7 && (slots<24 || slots>decorSlots)) return false;
+        if (inventory.Size()!=slots) return false;
         for (unsigned slot=0; slot<slots; ++slot) {
-            const auto &m = masks[slot];
-            if (!m.IsUint() || !(m.GetUint() & 1u) || m.GetUint() >= (1u << finishCount(slot))) return false;
-            r.decorOwned[slot]=static_cast<int>(m.GetUint());
+            const auto &entry=inventory[slot];
+            if (!hasPrices) {
+                if (!entry.IsUint() || !readMask(slot,entry.GetUint())) return false;
+                continue;
+            }
+            if (!entry.IsArray() || entry.Size()!=decorStyles) return false;
+            for (unsigned style=0;style<decorStyles;++style) {
+                const auto &cost=entry[style];
+                // Authoring tools cap a finish at 100,000. Luxe doubles this,
+                // then adds at most 150. A later markdown doesn't change a receipt.
+                if (!cost.IsInt() || cost.GetInt() < -1 || cost.GetInt()>200150 ||
+                    (style>=unsigned(finishCount(slot)) && cost.GetInt()!=-1)) return false;
+                r.paidDecor[slot][style]=cost.GetInt();
+            }
         }
+        if (r.paidDecor[Chair][0]!=0) return false;
         auto readRoom = [&](const rapidjson::Value &layout, int index) {
             const bool paper=d[0u].GetInt()>=9;
             const unsigned first=paper?2u:1u;
@@ -305,6 +375,7 @@ bool Rewards::decode(const std::string &json, unsigned &revision) {
             RoomDesign room;
             room.theme=layout[0u].GetInt();
             if (paper) room.wallpaper=layout[1].GetInt();
+            if (room.wallpaper<0 || room.wallpaper>=wallpaperCount) return false;
             for (unsigned i=first; i<layout.Size(); ++i) {
                 const auto &p=layout[i];
                 const bool hasRotation=d[0u].GetInt()>=8;
@@ -318,16 +389,22 @@ bool Rewards::decode(const std::string &json, unsigned &revision) {
                 if (hasRotation) piece.turns=p[6].GetInt();
                 else if (piece.onWall()) piece.flipped=false; // Legacy wall facing was encoded by x.
             }
-            // Restoring an existing layout must neither unlock it nor charge for it.
-            // The campaign frontier belongs to the map, not to this wallet.
+            if (!hasPrices) {
+                // Replace only the exact old presets. A change to a single
+                // coordinate, wallpaper or finish marks a player's own design.
+                if (slots==24 && decorSlots>=48 && previousStarter(index,room)) return true;
+                if (!paper && slots==48 && originalApartment(index,room)) return true;
+                if (slots==48 && room==furnished(roomSpecs[index].theme,index)) return true;
+                r.ownedPapers|=1<<room.wallpaper;
+                for (const auto &p:room.pieces) if (!p.style) r.paidDecor[p.kind][0]=0;
+            }
+            // Reject unowned placements without charging for a restored layout.
             if (r.roomPrice(room,1)!=0) return false;
-            if (slots==24 && decorSlots>=48 && previousStarter(index,room)) return true;
-            if (!paper && slots==48 && originalApartment(index,room)) return true;
             (index==0 ? r.design : r.otherRooms[index-1])=std::move(room);
             return true;
         };
         if (!readRoom(d[24],0)) return false;
-        if (d.Size()==26) {
+        if (version>=5) {
             const auto &rooms=d[25];
             if (!rooms.IsArray() || rooms.Size()<3 || rooms.Size()>r.otherRooms.size() || (d[0u].GetInt()<7 && rooms.Size()!=3)) return false;
             for (unsigned i=0; i<rooms.Size(); ++i)

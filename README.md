@@ -1,6 +1,8 @@
 # Ice Adventure Quest
 
-Ice Adventure Quest is a C++ match-three game built on Cocos2d-x 3.10. Swap gems, clear level goals, and unlock seven rooms to furnish in Pet Home. The campaign and Pet Home run in landscape on Android and Windows.
+Ice Adventure Quest is a C++ match-three game built on Cocos2d-x 3.10. Clear levels to earn coins and unlock seven rooms to decorate. The campaign and Interior Design run in landscape on Android and Windows.
+
+[Windows setup](#build-on-windows) · [Android setup](#build-for-android) · [Interior Design](#interior-design) · [Tests](#tests)
 
 ![Level 2 in landscape, with moves and goals on the left and boosters on the right](docs/IAQ-landscape.png)
 
@@ -12,7 +14,24 @@ The board sits between the goals and move counter on the left and the boosters o
 
 When a line firework hits another rocket, the second rocket fires along its own row or column. [Puzzle.cpp](Classes/Puzzle.cpp) triggers each rocket once per wave and counts a shared tile only once where the lines cross.
 
+The hammer clears a tile when the hammer head makes contact. During the end-of-level bonus, tiles convert without the bright flash or sparkling trail. The final star rating keeps its celebration.
+
 ![A red horizontal firework triggers a gold vertical firework](docs/IAQ-fireworks.png)
+
+## Interior Design
+
+Open **Interior Design** on the map and enter the Lounge. You start with one wooden chair. Six more rooms unlock as you clear levels 10 through 60. **Next up** suggests what to buy for each room, but you can furnish it in any order.
+
+The **Furniture shop** has 50 pieces. Find **Chandelier** and **Wall TV** on the first page of **Recommended** or **All furniture**. Tap a design to preview it in your room before spending coins.
+
+| Item | Classic | Mint | Atelier (level 5) | Placement |
+| --- | ---: | ---: | ---: | --- |
+| Chandelier | 120 coins | 240 coins | 340 coins | Slide one light along the ceiling. Storing or selling it restores the original lights. |
+| Wall TV | 150 coins | 300 coins | 440 coins | Mount it on a free section of the back or side wall. A TV console is optional. |
+
+**My items** lets you sell a purchased design for half the price you paid. The confirmation shows the refund and how many copies will be removed across all rooms. **Photo** saves a PNG of the room without the controls. See the [room guide](docs/GAMEPLAY.md#interior-design) for save locations, room unlocks and placement controls.
+
+![In-game photo of the Lounge with sage wallpaper, the Classic chandelier and a wall-mounted TV](docs/IAQ-interior.png)
 
 ## Build on Windows
 
@@ -79,14 +98,16 @@ setup-android.cmd --check
 build-android.cmd
 ```
 
-The default debug build produces two files. Connect one compatible device with USB debugging enabled and run `run-android.cmd` to build, install both files, and launch the game. For a manual install, use the APK and OBB from the same build.
+**Android Studio** includes the game resources in the debug APK by default. Sync Gradle, select **app** and your device, then click **Run**. No OBB copy is needed.
+
+**Command Prompt** produces a split build by default. Connect one compatible device with USB debugging enabled and run `run-android.cmd` to build, install both files, and launch the game. For a manual install, use the APK and OBB from the same build.
 
 | File | Path from the project root |
 | --- | --- |
 | APK | `proj.android\app\build\outputs\apk\debug\app-debug.apk` |
 | OBB | `proj.android\app\build\outputs\obb\debug\main.27.com.iceadventurequest.frosttrail.obb` |
 
-Android Studio's **Run** button normally installs only the APK. If the game reports **Game files unavailable**, copy the matching OBB to the following path on the device's shared storage, then tap **Retry**.
+If a split build reports **Game files unavailable**, copy the matching OBB to the following path on the device's shared storage, then tap **Retry**.
 
 ```text
 Android/obb/com.iceadventurequest.frosttrail/main.27.com.iceadventurequest.frosttrail.obb
@@ -104,7 +125,7 @@ Use **Build > Clean Solution** in Visual Studio and `gradlew.bat :app:clean` at 
 
 | Directory | What to edit |
 | --- | --- |
-| [Classes](Classes/) | C++ gameplay, scenes, rewards, and Pet Home |
+| [Classes](Classes/) | C++ gameplay, scenes, rewards, and Interior Design |
 | [Resources](Resources/) | Runtime scenes, artwork, music, and [campaign order](Resources/original-index.txt) |
 | [cocosstudio](cocosstudio/) | Editable scenes and preview textures |
 | [engine](engine/) | Cocos2d-x 3.10, native libraries, and the matching Spine 3.7 runtime |
@@ -115,13 +136,19 @@ Run `edit-house.cmd` with Python and Tk to open the catalog editor. If you edit 
 
 ## Tests
 
-The VS 2015 gameplay tests covered 53,506 simulated turns across 951 campaign levels, plus 18 custom levels. The tests include rocket chains, locked rockets and overlapping blasts. The Android debug build completed for ARMv7 and x86. On-device playtesting of the landscape update is still pending.
+The VS 2015 gameplay tests covered 53,506 simulated turns across 951 campaign levels, plus 18 custom levels. Windows room tests covered placement in all seven rooms, buying and selling furniture, and restoring saved designs. The Android Studio debug build launched on an x86 emulator, where both new shop items were previewed with an existing save.
 
 Run these checks from the repository root with Python 3.9 or later.
 
 ```bat
 python tools\studio\audit.py
 python tests\house_layout_test.py
+```
+
+After building for Android, verify the packaged resources against the checkout. For a split build, keep the matching OBB in the Gradle output folder.
+
+```bat
+python tests\check_resource_apk.py proj.android\app\build\outputs\apk\debug\app-debug.apk
 ```
 
 For campaign, puzzle, and reward tests, use a VS 2015 Developer Command Prompt with CMake 3.10.2 on the path.

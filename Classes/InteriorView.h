@@ -4,7 +4,8 @@
 namespace interior {
 int backdropId(int room);
 void releaseFurniturePages(bool all);
-void frontRoom(cocos2d::Node *parent,int room,int theme,int wallpaper,const cocos2d::Rect &visible);
+void frontRoom(cocos2d::Node *parent,int room,int theme,int wallpaper,const cocos2d::Rect &visible,
+               bool chandelier);
 // Render the detached Lounge once. The carousel and controls stay in full colour.
 cocos2d::Node *planBackground(cocos2d::Node *lounge,cocos2d::Size size);
 void wallpaperSample(cocos2d::Node *parent,int pattern,cocos2d::Rect box);

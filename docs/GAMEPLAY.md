@@ -1,4 +1,4 @@
-# Campaign and Pet Home
+# Campaign and Interior Design
 
 The penguin loading screen opens the animated title. Press **Play** to begin level 1. After your first win, Play opens the scrolling level map. Progress, stars and best scores are stored under the existing original-campaign keys.
 
@@ -45,51 +45,37 @@ Open the map from the pause menu or from the title after clearing level 1. The m
 
 | Button | What you can do |
 | --- | --- |
-| Pet home | Swipe through the circular room previews and tap the center to enter. Locked rooms show the level to clear. |
+| Interior Design | Swipe through the circular room previews and tap the center to enter. Locked rooms show the level to clear. |
 | Daily bonus | Starting at level 5, claim once per local calendar day. The seven days give 100 coins, a hammer, a stripe, 300 coins, a bomb, a rainbow and 500 coins. Today’s prize is visible while future gifts stay wrapped. After collection a check appears and the button counts down to local midnight. Missing a day restarts the sequence. |
 | Watch Video | Disabled in the SDK 30 Android build. |
 | Shop | Buy food, soap and board boosters with earned coins under **Supplies**. The two one-time Play bundles include gold plus hammers, stripes and bombs. The coin counter’s **+** opens the six coin packs. |
 | Pets | Open the pet room at level 6. The other four penguins open at map levels 31, 61, 91 and 121. Feed and wash them to earn smiles. Leveling up unlocks additional headwear. Tap the dress button to cycle accessories. |
 
-### Pet Home 1.11.0
+### Interior Design
 
-Select **Pet home** above Pets on the campaign map. The House Plan centers the selected room on the screen. The color previews show each room’s saved furniture against a blurred grayscale front view of the starter Lounge in Natural oak. The backdrop stays separate from your saved rooms. A gold rim marks the selected room. Swipe horizontally or tap the arrows to center a room. Tap the center or **Enter room** to open it. The lounge opens first. Each padlock shows the level to clear.
+Select **Interior Design** above Pets on the campaign map. Swipe the circular previews or tap the arrows, then tap the center to enter. The house plan and shop show a blurred gray background. Your room stays sharp while you arrange furniture.
 
-| Room | Opens after | Starter furniture |
-| --- | --- | --- |
-| Lounge | Available immediately | Cloud sofa, stone coffee table, fireplace |
-| My Bedroom | Level 10 | Linen bed, nightstands, oak wardrobe |
-| Right Lounge | Level 20 | TV console, sofa and reading chair |
-| Kitchen | Level 30 | Island, oven, sink and refrigerator |
-| Bathroom | Level 40 | Soaking tub, vanity and toilet |
-| Dining Room | Level 50 | Six chairs and an oak table |
-| Study Room | Level 60 | Bookshelf, workstation and reading chair |
+The lounge starts with one wooden chair. Each new room opens empty. Clear levels 10, 20, 30, 40, 50 and 60 to unlock My Bedroom, Right Lounge, Kitchen, Bathroom, Dining Room and Study Room in that order. Existing campaign wins count. The separate Pets button keeps its own level requirement.
 
-Complete the listed level to open its room. Existing campaign wins count. No purchase is required. The house uses the next playable campaign level already stored by the game. Replays and losses cannot advance it. The separate Pets button still has its own level requirement.
+**Next up** suggests a purchase based on what you already have. In My Bedroom it suggests wallpaper, then a wardrobe, then a bed. Choose a different order any time. Tap a wall or open **Furniture shop** to browse. Wallpapers cost 24 to 120 coins and the original wall is free. The shop has 50 pieces with different shapes, materials and prices. Classic and Mint are available from the start. Atelier opens at map level 5 and select pieces offer Luxe at map level 10.
 
-The room opens in a fixed front view. Rugs, wall art, furniture surfaces and floor shadows follow the room camera as you move, turn or resize them. The floor, ceiling and side walls extend to fill the display around your furniture. The penguin stays in Pets.
+Find **Chandelier** (from 120 coins) and **Wall TV** (from 150 coins) on the first page of **Recommended** or **All furniture**. Tap either item to preview three designs. Drag the chandelier left or right along the ceiling. Each room holds one chandelier, and storing or selling it restores the original lighting. The TV mounts on a free wall and works without a TV console.
 
-Tap a piece to highlight its outline and open a small popup next to it. Tap a finish to preview it. Choose **Arrange** to resize, flip, rotate, copy or put away the piece, or select **Recommended** for matching furniture. Drag a piece to move it. The popup hides during the drag and reappears at the new position. Valid moves and adjustments to an existing piece save immediately. Close the popup and tap **Undo** to reverse one.
+Tap a card to preview the piece or drag it into the room. Move it up the floor to place it farther away. Nearby edges snap into alignment when space allows. Rugs fit under furniture. Drag artwork onto the back or side walls. A red outline means the position is blocked. Each room holds up to 24 pieces.
 
-Tap a different piece to switch directly to it. Tap empty space, the close button or Android Back to dismiss the popup and discard an unconfirmed preview. The campaign and Pet Home both use landscape. A window resize keeps the selection and preview, repositions the popup and cancels any unfinished drag.
+Tap a piece and choose **Arrange** to resize, flip, rotate, copy or put it away. Dragging an existing piece saves its new position when you release it in a valid spot. Close the popup and tap **Undo** to reverse a move. Choose **In room** and **Next** to reach pieces outside the camera view. Tap empty space, the close button or Android Back to discard an unconfirmed preview.
 
-Tap an empty wall or floor to see four suggestions and six wall finishes. **Wallpaper** lets you preview five free patterns or return to the original wall. **Room styles** lets you keep your layout or preview a furnished one. Opening a popup leaves the camera in place.
+**Buy & use** charges once per piece and finish. You can place more copies in any room at no extra cost. Undoing a placement keeps the purchase. To sell, open **Furniture shop** and **My items**, or select a purchased piece in the room. **Sell** shows how many copies will be removed across all rooms and the refund before you confirm. A sale refunds half the original purchase price once, rounded down for older odd prices. Selling clears the room undo histories. Free pieces and wallpaper cannot be sold.
 
-The **Furniture shop** has 48 pieces. Browse **All furniture** or choose **Recommended** for suggestions based on the room or the last spot you tapped. Pick a finish to see prices, ownership and level requirements. Peach is free. Berry becomes available at map level 5. Previewing a piece costs nothing. **Buy & use** spends coins once for that piece and finish, then unlocks it across the house. Undoing placement keeps the purchase.
+In **Room styles**, choose **Keep my layout** to change only the theme. **Furnished layout** previews a complete design and quotes the cost of any missing items. Both keep your wallpaper. When loading older saves, the game replaces untouched starter layouts with the sparse rooms and keeps custom layouts and purchases.
 
-To upgrade the starter Lounge with all eight Luxe finishes, keep the original layout. Choose **Gold silk** in **Wallpaper** and use **Luxe** on the sofa, both reading chairs, wool rug, stone table, lamp, both olive trees, print and fireplace. The eight finishes cost 160 coins each, or 1,280 coins in total. You can earn these coins through play. Applying a finish to a second copy is free.
-
-Tap a card to preview a piece or drag it into the room. Move it up the floor to place it farther away, or down to bring it closer. Rugs fit under furniture. Drag artwork onto the back or side walls. A red highlight indicates a blocked position. Drop outside the picture to cancel. Each room holds up to 24 pieces.
-
-The front camera cuts away the near wall and objects within 0.91 m of it. Choose **In room** in the shop and use **Next** to reach hidden pieces. Items outside the frame appear as translucent previews while selected. Drag one into the room to move it.
-
-In **Room styles**, choose **Keep my layout** to change only the finish. **Furnished layout** stages the selected room again. Both keep your wallpaper. Review the preview before replacing your layout. The first four save IDs still represent the lounge, bedroom, kitchen and study. Unedited 1.9.9 and 1.10.0 layouts receive the new furniture. Customized layouts retain their pieces, finishes and saved coordinates, although changing the dimensions can move their physical positions.
+Tap **Photo** to save a PNG of the front view without menus or controls. Windows and Android 10 or newer use **Pictures/IAQ**. On Android 6 through 9, the folder is `Android/data/com.iceadventurequest.frosttrail/files/Pictures/IAQ`. Copy those photos elsewhere before uninstalling the app.
 
 Maintainers can add rooms, import furniture and set finish prices in the offline desktop editor. Open `edit-house.cmd` in the project folder. [Playhouse Studio guide](../tools/house/README.md).
 
 The distributed Winter Village preview installs alongside the 1.7.0 preview. On Windows, install both APKs on the same Android device or emulator, then run `transfer-interior-preview.cmd` before playing the new preview. It copies the level preferences and wallet (including all four layouts) over ADB and checks the copied bytes. It stops if the destination already has a save.
 
-A new wallet starts with 1,000 coins, three hammers, one cross blast, three bombs and one rainbow. The four buttons beside the penguin show your saved counts. After the tutorial, tap a button and then a tile. The hammer hits a tile or breakable obstacle, the cross clears the row and column, the bomb hits a 3 × 3 area and the rainbow clears a color. Using one costs no move. Tap an empty slot to buy one use for 100 game coins. The purchase screen shows the price before you spend. Pet supplies, the smile meter and equipped headwear are saved between sessions. Supply prices and pet-care gains are reconstruction choices.
+A new wallet starts with 1,000 coins, three hammers, one cross blast, three bombs and one rainbow. The four buttons beside the penguin show your saved counts. After the tutorial, tap a button and then a tile. The hammer clears its target on the frame of impact. The cross clears the row and column, the bomb hits a 3 × 3 area and the rainbow clears a color. Using one costs no move. Tap an empty slot to buy one use for 100 game coins. The purchase screen shows the price before you spend. Pet supplies, the smile meter and equipped headwear are saved between sessions. Supply prices and pet-care gains are reconstruction choices.
 
 ### Play Billing
 

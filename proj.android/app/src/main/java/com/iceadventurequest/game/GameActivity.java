@@ -1,6 +1,12 @@
 package com.iceadventurequest.game;
 
 import android.content.SharedPreferences;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.app.AlertDialog;
 import android.view.Gravity;
 import android.widget.TextView;
@@ -10,8 +16,11 @@ import android.view.MotionEvent;
 import com.android.billingclient.api.*;
 import org.cocos2dx.lib.Cocos2dxActivity;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.security.KeyFactory;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
@@ -27,6 +36,73 @@ public class GameActivity extends Cocos2dxActivity {
 
     // Called from native startup before the first scene loads.
     public static String getGameAssetsPath() { return gameAssetsPath; }
+
+    // Cocos encodes one photo at a time on the GL thread. Only finished PNGs
+    // leave the cache. No read or write access to other apps' files is needed.
+    public static String roomPhotoPath() {
+        GameActivity a = active;
+        if (a == null || !a.alive()) return "";
+        return new File(a.getCacheDir(), "iaq-room.png").getAbsolutePath();
+    }
+
+    public static String publishRoomPhoto() {
+        GameActivity a = active;
+        if (a == null || !a.alive()) return "";
+        File source = new File(a.getCacheDir(), "iaq-room.png");
+        String title = "Room-" + System.currentTimeMillis();
+        try {
+            if (Build.VERSION.SDK_INT >= 29) return a.publishToPictures(source, title);
+            // Android 6–9 allow an app to write its own external Pictures
+            // directory without requesting device-wide storage access.
+            File pictures = a.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+            if (pictures == null) return "";
+            File album = new File(pictures, "IAQ");
+            if (!album.isDirectory() && !album.mkdirs()) return "";
+            File photo = File.createTempFile(title + "-", ".png", album);
+            try {
+                copyPhoto(source, new FileOutputStream(photo));
+            } catch (IOException | RuntimeException failure) {
+                photo.delete();
+                throw failure;
+            }
+            return "Android/data/" + a.getPackageName() + "/files/Pictures/IAQ";
+        } catch (IOException | RuntimeException failure) {
+            android.util.Log.e("IceQuest", "Cannot save room photo", failure);
+            return "";
+        }
+    }
+
+    @android.annotation.TargetApi(29)
+    private String publishToPictures(File source, String title) throws IOException {
+        ContentResolver resolver = getContentResolver();
+        ContentValues row = new ContentValues();
+        String album = Environment.DIRECTORY_PICTURES + "/IAQ";
+        row.put(MediaStore.Images.Media.DISPLAY_NAME, title + ".png");
+        row.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+        row.put(MediaStore.Images.Media.RELATIVE_PATH, album);
+        row.put(MediaStore.Images.Media.IS_PENDING, 1);
+        Uri photo = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, row);
+        if (photo == null) throw new IOException("Cannot create picture");
+        try {
+            copyPhoto(source, resolver.openOutputStream(photo));
+            row.clear();
+            row.put(MediaStore.Images.Media.IS_PENDING, 0);
+            if (resolver.update(photo, row, null, null) != 1) throw new IOException("Cannot publish picture");
+            return album;
+        } catch (IOException | RuntimeException failure) {
+            resolver.delete(photo, null, null);
+            throw failure;
+        }
+    }
+
+    private static void copyPhoto(File source, OutputStream stream) throws IOException {
+        if (stream == null) throw new IOException("Cannot open picture");
+        try (OutputStream out = stream; InputStream in = new FileInputStream(source)) {
+            byte[] block = new byte[65536];
+            for (int n; (n = in.read(block)) != -1;) out.write(block, 0, n);
+        }
+    }
+
     private final Map<Integer, ProductDetails> catalog = new ConcurrentHashMap<>();
     private BillingClient billing;
     private boolean storeOpened, connecting;

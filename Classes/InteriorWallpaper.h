@@ -81,7 +81,7 @@ inline void pattern(DrawNode *d,int style,float w,float h) {
     }
 }
 
-inline void install(Node *parent,int id,int style,const cocos2d::Rect &visible) {
+inline void install(Node *parent,int id,int style,const cocos2d::Rect &visible,bool chandelier) {
     if (style<=0 || style>=ice::wallpaperCount) return;
     const auto &r=ice::roomSpecs[id];
     const float left=360-r.width*42.9f,right=720-left;
@@ -125,7 +125,7 @@ inline void install(Node *parent,int id,int style,const cocos2d::Rect &visible) 
     if(id==ice::Kitchen) exclude(66,290,335,204);
     if(id==ice::Study || id==ice::Bathroom) exclude(222,247,279,270);
     if(trim>0) for(float x:{left+77,right-77}) exclude(x-6,377,12,61);
-    if(id==ice::Lounge || id==ice::RightLounge) {
+    if(!chandelier && (id==ice::Lounge || id==ice::RightLounge)) {
         const float shift=id==ice::Lounge?0:28;
         for (auto light:{Vec2(302,457),Vec2(351,474),Vec2(387,488)}) {
             light.x+=shift;
@@ -133,7 +133,7 @@ inline void install(Node *parent,int id,int style,const cocos2d::Rect &visible) 
             fixtures->drawSolidCircle(light,radius,0,32,Color4F::WHITE);
             exclude(light.x-1.6f,light.y,3.2f,70);
         }
-    } else if(id==ice::Bedroom || id==ice::Kitchen || id==ice::Dining) {
+    } else if(!chandelier && (id==ice::Bedroom || id==ice::Kitchen || id==ice::Dining)) {
         const float x=id==ice::Bedroom?455:id==ice::Dining?355:448;
         exclude(x-2,480,4,42);
         Vec2 shade[]={{x-38,452},{x-31,467},{x-13,480},{x+13,480},{x+31,467},{x+38,452}};

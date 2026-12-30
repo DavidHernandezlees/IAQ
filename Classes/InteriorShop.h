@@ -3,6 +3,36 @@
 #include <vector>
 
 namespace interior {
+constexpr int paperStep=-1, decorated=-2;
+
+// Each group is a need, with alternatives from simple to premium. These
+// guide the shop without making a particular look or order compulsory.
+inline std::vector<std::vector<int>> essentials(int room) {
+    using namespace ice;
+    switch (room) {
+    case Bedroom: return {{Wardrobe,Closet},{Bed,Linen},{Dresser,Nightstand},{Lamp,Brass}};
+    case RightLounge: return {{Media,TV},{Reading,Sofa,Cloud},{Table,Travertine},{Lamp,Brass,Chandelier}};
+    case Kitchen: return {{Sink},{Fridge},{RangeHood},{Table,Island,OakTable},{Stool,OakChair}};
+    case Bathroom: return {{Vanity},{Bath},{Toilet},{Mirror},{Rug,Wool}};
+    case Dining: return {{Table,OakTable},{Chair,OakChair,Stool},{Dresser,Sideboard},{Lamp,Brass}};
+    case Study: return {{Desk,Work},{Chair,Reading,OakChair},{Books,Library},{Lamp,Brass}};
+    default: return {{Sofa,Cloud},{Table,Travertine},{Lamp,Brass,Chandelier},{Rug,Wool},{Reading,OakChair}};
+    }
+}
+inline bool furnishedWith(const ice::RoomDesign &room,const std::vector<int> &choices) {
+    for (const auto &p:room.pieces)
+        if (std::find(choices.begin(),choices.end(),p.kind)!=choices.end()) return true;
+    return false;
+}
+inline int nextUpgrade(int room,const ice::RoomDesign &design) {
+    if (!design.wallpaper) return paperStep;
+    for (const auto &choices:essentials(room)) {
+        if (furnishedWith(design,choices)) continue;
+        for (int kind:choices) if (kind<ice::decorSlots) return kind;
+    }
+    return decorated;
+}
+
 // Save IDs stay in catalog order. The order here only affects suggestions.
 inline std::vector<int> suggestions(int room,int kind,bool wall) {
     using namespace ice;
@@ -13,8 +43,10 @@ inline std::vector<int> suggestions(int room,int kind,bool wall) {
             if (std::find(result.begin(),result.end(),item)==result.end()) result.push_back(item);
         }
     };
-    if (kind<0 && wall) include({Print,Mirror,Clock,Art});
+    if (kind<0 && wall) include({Print,Chandelier,TV,Mirror,Clock,Art});
     switch(kind) {
+    case Chandelier: include({TV,Cloud,OakTable,Travertine});break;
+    case TV: include({Chandelier,Sideboard,Cloud,Reading});break;
     case Cloud: case Reading: case Chair: case Sofa: case SledBench:
         include({Travertine,Brass,Wool,Reading,Cloud,Olive}); break;
     case Bed: case Linen: case Nightstand: case Wardrobe: case Closet: case Dresser:
@@ -48,6 +80,26 @@ inline std::vector<int> suggestions(int room,int kind,bool wall) {
     }
     include({Chair,Table,Rug,Art,Lamp,Plant,Books,Sofa});
     return result;
+}
+
+inline std::vector<int> roomPicks(int room,const ice::RoomDesign &design) {
+    std::vector<int> picks;
+    for (const auto &choices:essentials(room)) {
+        if (furnishedWith(design,choices)) continue;
+        for (int kind:choices) if (kind<ice::decorSlots) picks.push_back(kind);
+    }
+    // Keep the next suggested purchase first and both fixtures on page one.
+    for(int kind:{int(ice::Chandelier),int(ice::TV)}) {
+        if(kind>=ice::decorSlots) continue;
+        auto it=std::find(picks.begin(),picks.end(),kind);
+        if(it!=picks.end() && it-picks.begin()<6) continue;
+        if(it!=picks.end()) picks.erase(it);
+        picks.insert(picks.begin()+std::min<size_t>(picks.size(),6),kind);
+    }
+    // Once a room has the essentials, keep offering decor and upgrades.
+    for (int kind:suggestions(room,-1,false))
+        if (std::find(picks.begin(),picks.end(),kind)==picks.end()) picks.push_back(kind);
+    return picks;
 }
 
 inline bool wallTap(float x,float y,int room) {

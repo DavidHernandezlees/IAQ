@@ -122,6 +122,11 @@ inline void placeFront(ice::PlacedItem &p,float x,float y,int id) {
     const auto &room=ice::roomSpecs[id];
     const float dx=x-frontWidth/2, focal=lens(room.depth);
     const float back=room.depth*.5f;
+    if(p.kind==ice::Chandelier) {
+        const float along=dx*(back+setback)/focal;
+        ice::mount(p,{std::abs(along)<.065f?0.f:along,0,0},ice::North,id);
+        return;
+    }
     if (!p.onWall()) {
         const float unit=std::max(focal/(room.depth+setback),(horizon-y)/eyeHeight);
         ice::setRoomPosition(p,{dx/unit,focal/unit-back-setback,0},false,id);

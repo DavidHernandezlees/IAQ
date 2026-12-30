@@ -17,7 +17,7 @@ for %%A in (%DEVICE_ABIS:,= %) do if not defined GAME_ABI (
 )
 if not defined GAME_ABI (echo Unsupported device CPU list: %DEVICE_ABIS%. Use 32-bit ARMv7 or x86. A 64-bit-only device cannot run this build. & exit /b 1)
 echo Building for %GAME_ABI%...
-call build-android.cmd "-PgameAbi=%GAME_ABI%"
+call build-android.cmd "-PgameAbi=%GAME_ABI%" -PembedGameAssets=false
 if errorlevel 1 exit /b 1
 set "OUTPUT=proj.android\app\build\outputs"
 set "APP_ID=com.iceadventurequest.frosttrail"

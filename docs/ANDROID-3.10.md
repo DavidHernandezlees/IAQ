@@ -46,14 +46,16 @@ The installer requires sdkmanager to be present. If that tool requires a newer J
 
 ## Installation and verification
 
-The normal debug build produces two files under `proj.android\app\build\outputs`.
+For **Android Studio 4.2.2**, sync Gradle, select **app** and a device, then click **Run**. Studio debug builds include the game resources inside the APK. An existing split installation with the same signing key can be updated in place. Leave the app installed to keep saved progress.
+
+The default **command-line** build produces two files under `proj.android\app\build\outputs`.
 
 - `apk\debug\app-debug.apk`
 - `obb\debug\main.27.com.iceadventurequest.frosttrail.obb`
 
 For a manual installation, install the APK and copy the matching OBB to `Android/obb/com.iceadventurequest.frosttrail/main.27.com.iceadventurequest.frosttrail.obb` on shared storage. An OBB from another build can have the same filename and a different checksum. If **Game files unavailable** appears, check the path and available storage, replace the OBB with the one from the same build, then tap **Retry**.
 
-Android Studio's Run button normally installs the APK alone. Use the installation script for a split build, or add `embedGameAssets=true` to your local Gradle properties for an embedded build. Remove the property entirely to switch back. If switching modes leaves an old output, run `gradlew.bat :app:clean` and rebuild.
+Release builds default to split delivery. To override packaging, use `-PembedGameAssets` or `-PembedGameAssets=true` for a standalone APK and `-PembedGameAssets=false` for an APK plus OBB. The same property in Gradle properties overrides the Studio default. The `run-android.cmd` installer always requests a split build and checks the pair before installation. Both modes write to the same APK path, so an OBB remaining from a previous build may be stale.
 
 The APK records the expansion's name, size, and SHA-256. At launch, the game verifies the OBB in the application's Android/obb folder. Cocos 3.10 reads ordinary files, so the first launch expands the verified archive under the application's private no-backup directory. Reserve about 125 MB of extra space plus filesystem overhead. A changed archive needs space for both the old and new copies until the new one is ready. The game preserves saves separately. Embedded builds use APK assets directly.
 
@@ -69,6 +71,8 @@ Cocos 3.10's supplied native libraries support 32-bit ARM and x86. A 64-bit devi
 
 ## Validation
 
-On Windows, Android Studio 4.2.2 synced `proj.android-studio/` with Gradle 7.2 and imported both Android modules. The landscape debug build completed with `:app:assembleDebug` for both `armeabi-v7a` and `x86`. Package checks confirmed version code 27, landscape orientation and 4,487 resource files in the expansion. On-device playtesting of this build is still pending.
+On Windows, Android Studio 4.2.2 synced `proj.android-studio/` with Gradle 7.2. The **Run** action updated an existing installation on an Android 9 x86 emulator without an OBB prompt. Both the chandelier and wall TV appeared in the shop and could be previewed in the saved Lounge. The standalone APK passed the resource check for 4,491 files and 951 indexed stages.
+
+Before the four new furniture textures were added, the separate APK and OBB build completed for both `armeabi-v7a` and `x86`. Package checks confirmed version code 27, landscape orientation and 4,487 resource files in that expansion.
 
 The Gradle ZIP and checksum tasks also ran independently on a host with Gradle 8.9. The Java expansion reader compiled against the Java 8 API, unpacked all 4,487 source resources byte-for-byte, reused a verified expansion and rejected a changed checksum, an unsafe archive path and an unsupported compression method.

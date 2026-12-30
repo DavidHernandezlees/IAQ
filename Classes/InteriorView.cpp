@@ -80,23 +80,79 @@ Color3B frontColor(int kind,int style) {
         return style==1?Color3B(164,255,227):Color3B(231,186,255);
     return finishColor(kind,style);
 }
+// Each view is photographed separately. Tight atlas bounds keep the feet
+// on the same physical contact plane when a piece turns or changes scale.
+struct Cutout { int x,y,w,h; };
+struct CollectionItem {
+    int kind,style;
+    ice::Footprint metres;
+    Cutout front,side,back;
+};
+const char *const fixturePage="interior/front/fixtures.png";
+const char *const collectionPages[]={"interior/front/collection.png",
+    "interior/front/profile.png","interior/front/reverse.png",fixturePage};
+const CollectionItem *collectionItem(int kind,int style) {
+    using namespace ice;
+    static const CollectionItem items[]={
+        {Chair,0,{.57f,.58f,1.02f},{78,8,163,301},{83,4,148,309},{72,3,170,307}},
+        {Sofa,0,{2.05f,.88f,1.f},{312,76,317,207},{364,58,214,248},{306,78,327,212}},
+        {Wardrobe,0,{1.36f,.64f,1.99f},{682,1,205,309},{726,1,119,312},{675,3,219,310}},
+        {Bed,0,{1.46f,2.13f,1.03f},{956,27,286,272},{950,37,271,264},{951,44,295,254}},
+        {Dresser,0,{1.32f,.62f,1.03f},{14,357,284,245},{81,347,181,272},{12,352,292,255}},
+        {Table,0,{1.29f,.68f,.65f},{321,390,299,193},{363,374,221,221},{320,380,300,204}},
+        {Desk,0,{1.49f,.73f,.92f},{632,367,303,230},{689,360,197,251},{634,367,301,237}},
+        {Lamp,0,{.63f,.62f,1.8f},{1034,317,125,313},{1035,314,126,314},{1029,313,137,317}},
+        {Reading,2,{1.07f,1.f,.99f},{12,651,288,276},{52,657,221,271},{12,662,291,265}},
+        {Cloud,2,{2.55f,1.04f,.98f},{311,715,318,143},{370,685,214,220},{309,701,321,170}},
+        {Closet,2,{1.63f,.65f,2.1f},{682,631,206,303},{718,627,137,313},{672,627,226,308}},
+        {Linen,2,{2.06f,2.18f,1.24f},{937,665,316,243},{938,654,291,258},{933,675,320,230}},
+        {Nightstand,2,{.65f,.49f,1.09f},{62,949,189,304},{96,942,138,311},{58,944,197,309}},
+        {Olive,2,{1.16f,.94f,1.78f},{351,941,236,312},{356,941,215,312},{351,940,243,313}},
+        {Media,2,{2.32f,.53f,1.7f},{627,989,311,252},{709,975,151,276},{625,986,315,261}},
+        {OakTable,2,{2.17f,1.07f,1.44f},{940,958,313,269},{944,948,283,292},{946,947,303,292}}
+    };
+    if(frontModel(kind)!=kind) return nullptr;
+    for(const auto &item:items)
+        if(kind==item.kind && (style==item.style || (item.style==0 && style<ice::luxeStyle)))
+            return &item;
+    return nullptr;
+}
+// A soft alpha cutoff suppresses the faint matte around fine fabric and wood.
+const char *cutoutFragment=
+    "#ifdef GL_ES\nprecision mediump float;\nvarying lowp vec4 v_fragmentColor;\n"
+    "#else\nvarying vec4 v_fragmentColor;\n#endif\n"
+    "varying vec2 v_texCoord;\n"
+    "void main(){vec4 tex=texture2D(CC_Texture0,v_texCoord);"
+    // Keep grain, stitching and highlights when a classic item is refinished.
+    // White and red (blocked) vertices retain the original texture colours.
+    "if(v_fragmentColor.g>v_fragmentColor.r){"
+    "float light=dot(tex.rgb,vec3(0.299,0.587,0.114));"
+    "tex.rgb=mix(tex.rgb,vec3(min(tex.a,1.13*light)),0.84);}"
+    "gl_FragColor=tex*v_fragmentColor*smoothstep(0.16,0.43,tex.a);}";
+const char *outlineFragment=
+    "#ifdef GL_ES\nprecision mediump float;\nvarying lowp vec4 v_fragmentColor;\n"
+    "#else\nvarying vec4 v_fragmentColor;\n#endif\n"
+    "varying vec2 v_texCoord;\n"
+    "void main(){float a=texture2D(CC_Texture0,v_texCoord).a;"
+    "gl_FragColor=vec4(v_fragmentColor.rgb,v_fragmentColor.a*a*smoothstep(0.16,0.43,a));}";
 // Cocos batches sprite vertices in world space. Pair its projection-only
 // vertex shader with the alpha-mask fragment shader to avoid a second transform.
-GLProgramState *outlineShader() {
-    const char *key="ice.petHome.outline";
+GLProgramState *furnitureShader(bool cutout) {
+    const char *key=cutout?"ice.interior.cutout":"ice.interior.outline";
+    const char *fragment=cutout?cutoutFragment:outlineFragment;
     auto cache=GLProgramCache::getInstance();
     auto program=cache->getGLProgram(key);
     if (!program) {
-        program=GLProgram::createWithByteArrays(ccPositionTextureColor_noMVP_vert,ccPositionTextureA8Color_frag);
+        program=GLProgram::createWithByteArrays(ccPositionTextureColor_noMVP_vert,fragment);
         if (!program) return nullptr;
         cache->addGLProgram(program,key);
 #if CC_ENABLE_CACHE_TEXTURE_DATA
         Director::getInstance()->getEventDispatcher()->addCustomEventListener(EVENT_RENDERER_RECREATED,
-            [key](EventCustom *) {
+            [key,fragment](EventCustom *) {
                 auto p=GLProgramCache::getInstance()->getGLProgram(key);
                 if (!p) return;
                 p->reset();
-                p->initWithByteArrays(ccPositionTextureColor_noMVP_vert,ccPositionTextureA8Color_frag);
+                p->initWithByteArrays(ccPositionTextureColor_noMVP_vert,fragment);
                 p->link();
                 p->updateUniforms();
             });
@@ -104,10 +160,29 @@ GLProgramState *outlineShader() {
     }
     return GLProgramState::getOrCreateWithGLProgram(program);
 }
+Sprite *collectionSprite(const CollectionItem &item,int turn,int style) {
+    const int page=turn==0?0:turn==2?2:1;
+    const auto &r=page==0?item.front:page==1?item.side:item.back;
+    auto sprite=Sprite::create(collectionPages[page],Rect(r.x,r.y,r.w,r.h));
+    if (!sprite) return nullptr;
+    if(auto shader=furnitureShader(true)) sprite->setGLProgramState(shader);
+    if(style!=item.style)
+        sprite->setColor(style==1?Color3B(144,243,211):Color3B(147,171,236));
+    return sprite;
+}
+Sprite *fixture(int kind,int style) {
+    static const Cutout lights[]={{64,71,380,422},{36,546,421,378},{28,981,462,392}};
+    static const Cutout screens[]={{574,128,512,286},{565,585,529,295},{554,1016,551,315}};
+    if (style<0 || style>=3) return nullptr;
+    const auto &r=kind==ice::Chandelier?lights[style]:screens[style];
+    auto sprite=Sprite::create(fixturePage,Rect(r.x,r.y,r.w,r.h));
+    if (sprite) if(auto shader=furnitureShader(true)) sprite->setGLProgramState(shader);
+    return sprite;
+}
 void selection(Node *node,Sprite *sprite,bool valid) {
     // Trace the actual alpha silhouette, including cutouts and mirrored
     // edges. Reuse the existing atlas and keep the stroke in screen units.
-    auto shader=outlineShader();
+    auto shader=furnitureShader(false);
     if (!shader) return;
     const float radius=4.5f/node->getParent()->getScale();
     for (int i=0;i<8;++i) {
@@ -132,6 +207,10 @@ void releaseFurniturePages(bool all) {
     // A page can be shared by many pieces. Keep live orientations cached
     // and trim unused pages once the previous frame's sprites are released.
     auto cache=Director::getInstance()->getTextureCache();
+    for(const auto &path:collectionPages) {
+        auto texture=cache->getTextureForKey(path);
+        if(texture && (all || texture->getReferenceCount()==1)) cache->removeTextureForKey(path);
+    }
     auto trim=[&](const std::string &prefix,int pages) {
         for(int i=0;i<pages;++i) {
             const auto path="interior/"+prefix+std::to_string(i)+".webp";
@@ -157,7 +236,75 @@ int backdropId(int id) {
     // Playhouse Studio also supports rooms without a dedicated backdrop.
     return id>ice::Dining?int(ice::Lounge):id;
 }
-void frontRoom(Node *parent,int id,int theme,int wallpaper,const cocos2d::Rect &visible) {
+namespace {
+// Original pendants are baked into the panorama. Reuse matching strips of
+// plaster, ceiling, cornice and joinery from the same shell while a new light
+// is installed. Rectangles use the 960 x 540 reference camera, before zoom.
+void clearBuiltInLights(Sprite *shell,int id) {
+    const Size size=shell->getContentSize();
+    const float sx=size.width*frontHeight/(540*shellWidth);
+    const float sy=size.height*frontHeight/(540*shellHeight);
+    const float left=size.width*.5f-480*sx;
+    const float top=size.height*(.5f+(shellCenterY-frontHeight)/shellHeight);
+    auto fill=[&](float x,float y,float w,float h,float srcX,float srcY,float sw,float sh) {
+        auto strip=Sprite::createWithTexture(shell->getTexture(),
+            {left+srcX*sx,top+srcY*sy,sw*sx,sh*sy});
+        if(!strip) return strip;
+        strip->setAnchorPoint({0,1});
+        strip->setPosition(left+x*sx,size.height-top-y*sy);
+        strip->setScaleX(w/sw);strip->setScaleY(h/sh);
+        strip->setColor(shell->getColor());
+        shell->addChild(strip);
+        return strip;
+    };
+    auto across=[&](float x,float y,float w,float h,float src,float sw) {
+        fill(x,y,w,h,src,y,sw,h);
+    };
+    // The door frame is symmetrical at the top. Mirror the exposed corner,
+    // then continue the vertical grain from below the original pendant.
+    auto door=[&](float x,float w,float src,float bottom) {
+        auto corner=fill(x,129,w,8,src,129,w,8);
+        if(corner) corner->setFlippedX(true);
+        fill(x,137,w,bottom-137,x,bottom+2,w,bottom-137);
+    };
+    auto cord=[&](float x,float y,float h) {across(x-3,y,6,h,x-11,6);};
+    switch(id) {
+        case ice::Lounge:
+            for(float x:{428.f,472.f,504.f}) cord(x,40,64);
+            across(497,66,24,35,520,24);
+            across(463,81,34,21,432,26);
+            across(398,101,122,56,360,38);
+            break;
+        case ice::RightLounge:
+            for(float x:{453.f,497.f,529.f}) cord(x,40,64);
+            across(522,66,24,35,546,24);
+            across(488,81,34,21,455,32);
+            across(423,101,123,28,355,66);
+            door(423,64,528,157);
+            across(423,101,35,56,385,35);
+            across(487,129,33,8,514,33);
+            break;
+        case ice::Bedroom:
+            cord(566,45,60);
+            across(529,100,73,34,454,73);
+            break;
+        case ice::Dining:
+            cord(475,22,75);
+            across(431,90,89,42,524,89);
+            break;
+        case ice::Kitchen:
+            // Three hanging shades cross the cupboard, range and door.
+            for(float x:{398.f,480.f,561.f}) cord(x,36,75);
+            fill(371,108,137,41,371,151,137,20);
+            across(534,108,54,21,590,54);
+            door(534,54,631,149);
+            break;
+        default: break;
+    }
+}
+}
+void frontRoom(Node *parent,int id,int theme,int wallpaper,const cocos2d::Rect &visible,
+               bool chandelier) {
     const auto path="interior/front/room"+std::to_string(backdropId(id))+".webp";
     auto shell=Sprite::create(path);
     if (!shell) return;
@@ -168,13 +315,14 @@ void frontRoom(Node *parent,int id,int theme,int wallpaper,const cocos2d::Rect &
         const Color3B finishes[]={{255,241,219},{255,253,244},{182,151,132},{240,241,237},{220,237,216}};
         shell->setColor(finishes[theme]);
     }
+    if(chandelier) clearBuiltInLights(shell,backdropId(id));
     parent->addChild(shell,-1);
-    paper::install(parent,backdropId(id),wallpaper,visible);
+    paper::install(parent,backdropId(id),wallpaper,visible,chandelier);
 }
 Node *planBackground(Node *lounge,Size size) {
-    // Work at one fifth resolution. Extra pixels around the viewport keep
+    // Use a low-resolution Gaussian blur. Extra pixels around the viewport keep
     // the two blur passes from sampling a dark border at the screen edges.
-    constexpr int pad=4, step=5;
+    constexpr int pad=4, step=8;
     const int w=int(std::ceil(size.width/step))+2*pad;
     const int h=int(std::ceil(size.height/step))+2*pad;
     auto room=RenderTexture::create(w,h,Texture2D::PixelFormat::RGBA8888,GL_DEPTH24_STENCIL8);
@@ -204,17 +352,18 @@ Node *planBackground(Node *lounge,Size size) {
             sample->setBlendFunc({GL_ONE,GL_ONE});
             sample->setOpacityModifyRGB(true);
             sample->setOpacity(weights[i+pad]);
-            if (vertical) {
-                sample->setGLProgramState(GLProgramState::getOrCreateWithGLProgramName(
-                    GLProgram::SHADER_NAME_POSITION_GRAYSCALE));
-                sample->setColor(Color3B(172,172,172));
-            }
+            if (vertical) sample->setColor(Color3B(156,161,159));
             sample->visit();
         }
         output->end();
     };
     blur(room,horizontal,false);
     blur(horizontal,result,true);
+    // The Cocos 3.10 grayscale shader ignores vertex opacity, so only
+    // apply it after the weighted samples have been accumulated.
+    result->getSprite()->setGLProgramState(GLProgramState::getOrCreateWithGLProgramName(
+        GLProgram::SHADER_NAME_POSITION_GRAYSCALE));
+    result->getSprite()->getTexture()->setAntiAliasTexParameters();
     result->getSprite()->setScale(step);
     result->setPosition(size.width*.5f,size.height*.5f);
     return result;
@@ -351,18 +500,25 @@ void projectFurniture(Sprite *sprite,const FrontTile &tile,const ice::PlacedItem
 }
 void floorShadow(Node *node,const ice::PlacedItem &p,int id,ice::RoomPoint origin,FrontPoint anchor) {
     const bool rug=ice::furnishings[p.kind].placement=='r';
-    const bool round=p.kind==ice::Brass || p.kind==ice::Lamp || p.kind==ice::Olive ||
+    const bool round=p.kind==ice::Chair || p.kind==ice::Brass || p.kind==ice::Lamp || p.kind==ice::Olive ||
         p.kind==ice::Travertine || p.kind==ice::OakTable || p.kind==ice::OakChair ||
         p.kind==ice::Toilet || p.kind==ice::Bath;
     auto shadow=Sprite::create(round?"interior/portrait/round.png":"interior/portrait/contact.png");
     if (!shadow) return;
-    const auto f=ice::footprint(p);
-    const float spread=rug?1.36f:round?1.66f:1.60f;
+    auto f=ice::footprint(p);
+    const auto product=collectionItem(p.kind,p.style);
+    if (product) {
+        f=product->metres;
+        if(pose(p).rotation()%2) std::swap(f.width,f.depth);
+        f.width*=p.scale*.01f;
+        f.depth*=p.scale*.01f;
+    }
+    const float spread=rug?1.36f:round?1.66f:product?1.40f:1.60f;
     projectSprite(shadow,anchor,id,6,6,[=](float u,float v){
         return ice::RoomPoint{origin.x+(u-.5f)*f.width*spread,
                               origin.y+(v-.5f)*f.depth*spread,0.f};
     });
-    shadow->setOpacity(rug?118:p.kind==ice::OakChair?130:167);
+    shadow->setOpacity(rug?118:round?109:product?125:167);
     node->addChild(shadow);
 }
 }
@@ -406,7 +562,7 @@ Node *frontPiece(Node *parent,const ice::PlacedItem &p,int id,bool selected,bool
     const auto world=ice::roomPosition(p,id);
     const auto point=frontProject(world,id);
     auto node=Node::create();
-    const int depth=rug?1:1000-int(std::round(100*world.y));
+    const int depth=p.kind==ice::Chandelier?2000:rug?1:1000-int(std::round(100*world.y));
     // Keep rugs on the floor even during a shop preview or drag.
     parent->addChild(node,selected && !rug?10000:depth);
     node->setPosition(point.x,point.y);
@@ -417,7 +573,54 @@ Node *frontPiece(Node *parent,const ice::PlacedItem &p,int id,bool selected,bool
     const int modelId=frontModel(p.kind);
     Sprite *sprite=nullptr;
     const float unit=point.unit*p.scale/100.f;
-    if (rug) {
+    const auto product=collectionItem(p.kind,p.style);
+    if(p.kind==ice::Chandelier || p.kind==ice::TV) {
+        sprite=fixture(p.kind,p.style);
+        if(!sprite) return node;
+        const auto f=ice::footprint(p);
+        if(p.kind==ice::Chandelier) {
+            // The upper rim stays on the ceiling at every size.
+            const float height=f.height*point.unit;
+            sprite->setScale(height/sprite->getContentSize().height);
+            sprite->setPosition(0,height*.5f);
+            sprite->setFlippedX(p.flipped);
+        } else {
+            const auto side=ice::wallSide(p);
+            auto surfacePoint=[=](float u,float v) {
+                return wallPoint(world,side,(u-.5f)*f.width*(p.flipped?-1:1),v*f.height);
+            };
+            projectSprite(sprite,point,id,16,1,surfacePoint);
+            // Tight contact shadow between the frame and its mounting wall.
+            if(auto shade=fixture(p.kind,p.style)) {
+                projectSprite(shade,point,id,16,1,surfacePoint);
+                shade->setPosition(shade->getPosition()+Vec2(.012f,-.027f)*point.unit);
+                shade->setColor(Color3B::BLACK);
+                shade->setOpacity(67);
+                node->addChild(shade);
+            }
+        }
+    } else if(product) {
+        const int turn=facing.rotation();
+        sprite=collectionSprite(*product,turn,p.style);
+        if(!sprite) return node;
+        const bool side=(turn%2)!=0;
+        const float scale=p.scale*.01f;
+        const auto &m=product->metres;
+        const float width=(side?m.depth:m.width)*scale;
+        const float length=(side?m.width:m.depth)*scale;
+        const float hi=m.height*scale;
+        // Use the same camera as the room. The lower edge rests on the near
+        // legs, while the headboard and the top of tall cases sit farther back.
+        const bool bed=p.kind==ice::Bed || p.kind==ice::Linen;
+        const float top=bed && !side?(turn==0?.45f:-.39f):.04f;
+        const auto foot=frontProject({world.x,world.y-.42f*length,0},id);
+        const auto crown=frontProject({world.x,world.y+top*length,hi},id);
+        const float w=width*point.unit+(side?length*point.unit*.115f:0.f);
+        const auto size=sprite->getContentSize();
+        sprite->setScale(w/size.width,(crown.y-foot.y)/size.height);
+        sprite->setFlippedX((turn==3)!=facing.mirrored);
+        sprite->setPosition(0,(crown.y+foot.y)*.5f-point.y);
+    } else if (rug) {
         sprite=floorCover(p,id,world,point);
         if (!sprite) return node;
     } else if (modelId>=0 && modelId<=ice::Hearth) {
@@ -453,7 +656,9 @@ Node *frontPiece(Node *parent,const ice::PlacedItem &p,int id,bool selected,bool
         sprite->setFlippedX(facing.mirrored);
     }
     sprite->setName("model");
-    sprite->setColor(valid?(rug?finishColor(p.kind,p.style):frontColor(p.kind,p.style)):Color3B(255,150,137));
+    if(!valid) sprite->setColor(Color3B(255,150,137));
+    else if(!product && p.kind!=ice::TV && p.kind!=ice::Chandelier)
+        sprite->setColor(rug?finishColor(p.kind,p.style):frontColor(p.kind,p.style));
     if (selected && !inFront(p,id)) {
         const auto box=sprite->getBoundingBox();
         const float mx=std::min(frontWidth/2,box.size.width/2+10);
@@ -485,6 +690,16 @@ int roomAt(Vec2 point,int foreground) {
 }
 void thumbnail(Node *parent,int kind,int style,Rect box) {
     if(kind<0 || kind>=ice::decorSlots) return;
+    const auto item=collectionItem(kind,style);
+    if(item || kind==ice::Chandelier || kind==ice::TV) {
+        if(auto sprite=item?collectionSprite(*item,0,style):fixture(kind,style)) {
+            auto size=sprite->getContentSize();
+            sprite->setScale(std::min(box.size.width/size.width,box.size.height/size.height));
+            sprite->setPosition(box.getMidX(),box.getMidY());
+            parent->addChild(sprite);
+            return;
+        }
+    }
     float pixels;Vec2 offset;
     const int id=frontModel(kind);
     const bool catalog=style!=ice::luxeStyle && id>=0 && id<=ice::Hearth;
@@ -507,12 +722,28 @@ void planPiece(Node *parent,const ice::PlacedItem &p,int id) {
     auto node=Node::create();
     parent->addChild(node,depth(p));
     node->setPosition(position(p,id));
+    if(p.kind==ice::Chandelier || p.kind==ice::TV) {
+        const auto f=ice::footprint(p);
+        if(p.kind==ice::Chandelier) {
+            // A small symbol leaves the furniture directly below it visible.
+            thumbnail(node,p.kind,p.style,{-32,-32,64,64});
+        } else {
+            node->setRotation(90.f*ice::wallSide(p));
+            thumbnail(node,p.kind,p.style,{-f.width*metre/2,-38,f.width*metre,48});
+        }
+        return;
+    }
     auto facing=pose(p);
     Vec2 center;
     float pixels;
-    auto sprite=model(p.kind,p.style,center,pixels);
+    // The old overhead icon is an upholstered armchair. Use the wooden
+    // dining chair outline for the spindle chair on built-in plans.
+    const bool wood=p.kind==ice::Chair && collectionItem(p.kind,p.style) &&
+                    ice::OakChair<ice::decorSlots && builtInModel(ice::OakChair);
+    auto sprite=model(wood?int(ice::OakChair):p.kind,p.style,center,pixels);
     if (!sprite) return;
-    sprite->setColor(finishColor(p.kind,p.style));
+    sprite->setColor(wood && p.style==0?Color3B(183,125,76):
+                     finishColor(wood?int(ice::OakChair):p.kind,p.style));
     const float scale=metre*tileMetres/pixels*p.scale/100.f;
     if (facing.mirrored) center.x=-center.x;
     for (int i=0;i<facing.rotation();++i) center={center.y,-center.x};
@@ -520,14 +751,15 @@ void planPiece(Node *parent,const ice::PlacedItem &p,int id) {
     sprite->setRotation(90.f*facing.rotation());
     sprite->setName("model");sprite->setPosition(center*scale);sprite->setScale(scale);
     node->addChild(sprite,2);
-    const auto f=ice::footprint(p);
+    auto f=ice::footprint(p);
     if (!p.onWall()) {
+        if(wood) f.width=f.depth=.58f*p.scale*.01f;
         const float size=ice::furnishings[p.kind].placement=='r'?1.39f:1.59f;
         float w=f.width*metre*size,h=f.depth*metre*size;
-        bool round=p.kind==ice::Bath || p.kind==ice::OakTable || p.kind==ice::OakChair ||
+        bool round=wood || p.kind==ice::Bath || p.kind==ice::OakTable || p.kind==ice::OakChair ||
                    p.kind==ice::Travertine || p.kind==ice::Brass || p.kind==ice::Olive || p.kind==ice::Toilet;
         auto shadow=surface(node,round?"round.png":"contact.png",{-w/2+4,-h/2-6,w,h});
-        if(shadow) shadow->setOpacity(size<1.4f?88:180);
+        if(shadow) shadow->setOpacity(wood?110:size<1.4f?88:180);
         if(p.kind==ice::Brass || p.kind==ice::Nightstand || p.kind==ice::Lamp)
             surface(node,"glow.png",{-110,-110,220,220},1);
     }

@@ -12,7 +12,14 @@ if (requestedAbi && !supportedAbis.contains(requestedAbi)) {
 }
 
 def storeKey = findProperty('playBillingPublicKey') ?: ''
-def embedded = project.hasProperty('embedGameAssets')
+// Studio Run deploys just the APK. Keep CLI and release packaging split by
+// default, and support both the original bare -PembedGameAssets and =false.
+def studioBuild = findProperty('android.injected.invoked.from.ide')?.toString()?.toBoolean()
+def embedOption = findProperty('embedGameAssets')?.toString()?.trim()
+def embedFor = { String buildType ->
+    if (embedOption != null) return embedOption.isEmpty() || embedOption.toBoolean()
+    return buildType == 'debug' && studioBuild
+}
 if ((findProperty('withAdMob') ?: 'false').toString().toBoolean()) {
     throw new GradleException('The optional AdMob 24 integration needs a newer compile SDK. Omit withAdMob for SDK 30.')
 }
@@ -31,7 +38,6 @@ android {
         targetSdkVersion 27
         versionCode 27
         versionName '1.11.0'
-        buildConfigField 'boolean', 'USE_OBB', (!embedded).toString()
         manifestPlaceholders = [gameLabel: 'Ice Adventure Quest']
         buildConfigField 'String', 'BILLING_KEY', groovy.json.JsonOutput.toJson(storeKey)
         buildConfigField 'String', 'VIDEO_UNIT', '""'
@@ -60,12 +66,11 @@ android {
         }
     }
     sourceSets.main.java.srcDir 'src/standard/java'
-    if (embedded) {
-        sourceSets.main.assets.srcDir gameAssets
-    } else {
-        buildTypes.all { type ->
-            sourceSets.getByName(type.name).assets.srcDir file("$buildDir/generated/obb/${type.name}")
-        }
+    buildTypes.all { type ->
+        def embedded = embedFor(type.name)
+        type.buildConfigField 'boolean', 'USE_OBB', (!embedded).toString()
+        sourceSets.getByName(type.name).assets.srcDir(
+                embedded ? gameAssets : file("$buildDir/generated/obb/${type.name}"))
     }
 }
 
@@ -93,6 +98,7 @@ abstract class WriteObbInfo extends DefaultTask {
 android.applicationVariants.all { variant ->
     def cap = variant.name.capitalize()
     def variantName = variant.name
+    def embedded = embedFor(variant.buildType.name)
     tasks.matching { it.name == "package${cap}" }.configureEach {
         inputs.property('gameAssetDelivery', embedded ? 'embedded' : 'obb')
     }

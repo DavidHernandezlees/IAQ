@@ -26,11 +26,14 @@ ParticleSystemQuad *starParticles(Node *parent, const char *file, Vec2 position)
     return particles;
 }
 
-void launchStar(Node *parent, Vec2 start, Vec2 end, float width, const std::function<void()> &land) {
+enum class StarFlight { Board, Rating };
+void launchStar(Node *parent, Vec2 start, Vec2 end, float width, StarFlight flight,
+                const std::function<void()> &land) {
     auto carrier = Node::create();
     carrier->setPosition(start);
     parent->addChild(carrier, 20);
-    auto trail = starParticles(carrier, "effect/particle/bonus_flying.plist", Vec2::ZERO);
+    const bool sparkle = flight == StarFlight::Rating;
+    auto trail = sparkle ? starParticles(carrier, "effect/particle/bonus_flying.plist", Vec2::ZERO) : nullptr;
     auto star = gameUI::picture(carrier, "Icon_star_gold2.png", 0, 0, width);
     if (star) {
         star->setLocalZOrder(1);
@@ -46,12 +49,12 @@ void launchStar(Node *parent, Vec2 start, Vec2 end, float width, const std::func
     path.endPosition = end;
     carrier->runAction(Sequence::create(DelayTime::create(.17f),
         EaseSineInOut::create(BezierTo::create(.45f, path)),
-        CallFunc::create([carrier, trail, star, land] {
+        CallFunc::create([carrier, trail, star, sparkle, land] {
             if (star) star->setVisible(false);
             if (trail) trail->stopSystem();
-            starParticles(carrier, "effect/particle/bonus_convert.plist", Vec2::ZERO);
+            if (sparkle) starParticles(carrier, "effect/particle/bonus_convert.plist", Vec2::ZERO);
             land();
-        }), DelayTime::create(.8f), RemoveSelf::create(), nullptr));
+        }), DelayTime::create(sparkle ? .8f : 0.f), RemoveSelf::create(), nullptr));
 }
 
 // The original CSB is laid out on a 720 by 1280 canvas. Keep the authored
@@ -235,10 +238,14 @@ bool GameScene::start(int n) {
             if (market::change([item](ice::Rewards &r){return r.spendBooster(item);}) &&
                 game->targetBooster(item,index)) {
                 gameUI::effect("Change-Item");
-                if (item == 0) playBoardEffect("effect/use_booster.csb", index, 2);
                 booster=-1;
                 busy=true;
-                cascade(0);
+                if (item == 0) {
+                    // Both impact sprites in use_booster.csd first appear at frame 72.
+                    playBoardEffect("effect/use_booster.csb", index, 2, 72, [this] { cascade(0); });
+                } else {
+                    cascade(0);
+                }
             }
             refresh();
             return;
@@ -509,7 +516,7 @@ void celebrate(Node *layout, Node *hud, int stars) {
         layout->runAction(Sequence::create(DelayTime::create(.35f + .24f * (i - 1)),
             CallFunc::create([layout, hud, marker, star, scale, i] {
                 Vec2 start = layout->convertToNodeSpace(hud->convertToWorldSpace(marker->getPosition()));
-                launchStar(layout, start, star->getPosition(), 108.f, [star, scale, i] {
+                launchStar(layout, start, star->getPosition(), 108.f, StarFlight::Rating, [star, scale, i] {
                     star->setVisible(true);
                     star->setScale(scale * .74f);
                     star->runAction(EaseBackOut::create(ScaleTo::create(.32f, scale)));
@@ -979,15 +986,19 @@ void GameScene::playRocket(const ice::RocketFire &rocket) {
     }
 }
 
-void GameScene::playBoardEffect(const std::string &file, int cellIndex, int z) {
+void GameScene::playBoardEffect(const std::string &file, int cellIndex, int z,
+                                int impactFrame, const std::function<void()> &impact) {
     auto it = effectFiles.find(file);
     if (it == effectFiles.end())
         it = effectFiles.emplace(file, FileUtils::getInstance()->getDataFromFile(file)).first;
     const auto &data = it->second;
-    if (data.isNull()) return;
-    auto clip = CSLoader::createNode(data);
-    auto timeline = CSLoader::createTimeline(data, file);
-    if (!clip || !timeline) return;
+    auto clip = data.isNull() ? nullptr : CSLoader::createNode(data);
+    auto timeline = clip ? CSLoader::createTimeline(data, file) : nullptr;
+    if (!timeline || timeline->getTimelines().empty() || timeline->getDuration() <= impactFrame) {
+        // A missing animation must not strand an already spent booster.
+        if (impact) impact();
+        return;
+    }
 
     // The CSB animates its own child coordinates. Keep board placement independent.
     auto anchor = Node::create();
@@ -996,9 +1007,18 @@ void GameScene::playBoardEffect(const std::string &file, int cellIndex, int z) {
     effects->addChild(anchor, z);
     anchor->addChild(clip);
     clip->runAction(timeline);
-    timeline->gotoFrameAndPlay(0, false);
-    // Defer removal until the timeline has returned from its last-frame callback.
-    timeline->setLastFrameCallFunc([anchor] { anchor->runAction(RemoveSelf::create()); });
+    // Cocos 3.10 can skip intermediate frame callbacks on slow devices.
+    // A non-looping clip always reaches its end, so split at contact and
+    // let the follow-through play while the board resolves.
+    timeline->gotoFrameAndPlay(0, impact ? impactFrame : timeline->getDuration(), false);
+    timeline->setLastFrameCallFunc([anchor, timeline, impact] {
+        if (timeline->getEndFrame() < timeline->getDuration()) {
+            timeline->gotoFrameAndPlay(timeline->getEndFrame(), false);
+            impact();
+            return;
+        }
+        anchor->runAction(RemoveSelf::create());
+    });
 }
 
 void GameScene::animateCollections(const ice::Wave &wave) {
@@ -1361,11 +1381,10 @@ void GameScene::advanceVictory(const std::function<void()> &finish) {
     auto charged = drawPiece(target);
     charged->setVisible(false);
     ++bonusStarsInFlight;
-    launchStar(effects, src, center(target), cell * 1.12f, [this, target, charged] {
+    launchStar(effects, src, center(target), cell * 1.12f, StarFlight::Board, [this, target, charged] {
         sprites[target]->removeFromParent();
         sprites[target] = charged;
         charged->setVisible(true);
-        playBoardEffect("effect/convert_special.csb", target, 1);
         if (--bonusStarsInFlight == 0 && afterStars) {
             auto resume = afterStars;
             afterStars = nullptr;

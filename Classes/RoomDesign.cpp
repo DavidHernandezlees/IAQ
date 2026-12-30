@@ -15,10 +15,32 @@ int luxeIndex(int kind) {
     if (f.art>=0 || std::strcmp(f.image,modelSources[kind-Cloud])!=0) return -1;
     return kind<=Olive?kind-Cloud:6+kind-Print;
 }
-const int decorUnlocks[decorStyles]={1,1,5,1};
+const int decorUnlocks[decorStyles]={1,1,5,10};
 int decorPrice(int kind,int style) {
-    if (style==0) return 0;
-    return style==1 ? furnishings[kind].glacier : furnishings[kind].ember;
+    if (kind<0 || kind>=decorSlots || style<0 || style>=finishCount(kind)) return -1;
+    if (kind==Chair && style==0) return 0;
+    // A basic wardrobe and a fitted closet serve the same purpose but
+    // have different prices, independently of their selected finish.
+    int premium=0;
+    switch (kind) {
+        case Cloud: case Linen: case Media: case Bath: case Hearth:
+        case Island: case RangeHood: premium=150; break;
+        case Closet: case Fridge: case Sink: case Work: case OakTable:
+        case Vanity: case Library: premium=110; break;
+        case Reading: case Nightstand: case Sideboard: case OakChair:
+        case Travertine: case Toilet: premium=68; break;
+        case Wool: case Brass: case Olive: case Print: premium=36; break;
+    }
+    const auto &item=furnishings[kind];
+    const int finish=style==0 ? item.glacier/2 : style==1 ? item.glacier :
+                     style==2 ? item.ember : item.ember*2;
+    // Whole coins only. Round the purchase price to an even number so
+    // selling any newly purchased finish returns exactly half.
+    return premium+finish+(finish%2);
+}
+int wallpaperPrice(int pattern) {
+    static const int cost[wallpaperCount]={0,24,36,48,64,120};
+    return pattern>=0 && pattern<wallpaperCount ? cost[pattern] : -1;
 }
 
 PlacedItem::PlacedItem(int k,int x,int y,int scale,int style,bool flip)
@@ -103,6 +125,16 @@ int nextRoom(int current,int mapLevel) {
         if(before(current,id) && (next<0 || before(id,next))) next=id;
     }
     return next<0?first:next;
+}
+RoomDesign starterRoom(int id) {
+    RoomDesign room;
+    room.theme=roomSpecs[id].theme;
+    if (id==Lounge) {
+        room.pieces.emplace_back(Chair,360,112);
+        setRoomPosition(room.pieces.back(),{-1.38f,1.40f,0},false,id);
+        fitPreset(room,id);
+    }
+    return room;
 }
 RoomDesign villageLounge() {return furnished(roomSpecs[Lounge].theme,Lounge);}
 const RoomDesign &planBackdrop() {
@@ -203,7 +235,7 @@ Range savedRange(const PlacedItem &p) {
 }
 Footprint footprint(const PlacedItem &p) {
     auto f=furnishings[p.kind].shape;
-    if (!p.onWall() && (p.flipped!=bool(p.turns%2))) std::swap(f.width,f.depth);
+    if (!p.onWall() && (p.flipped!=((p.turns%2)!=0))) std::swap(f.width,f.depth);
     float scale=p.scale/100.f;
     return {f.width*scale,f.depth*scale,f.height*scale};
 }
@@ -276,6 +308,7 @@ float frontLimit(const RoomSpec &r,const Footprint &f) {
 }
 }
 Wall wallSide(const PlacedItem &p) {
+    if (p.kind==Chandelier) return North;
     const int base=p.x<roomSize/2?West:North;
     return static_cast<Wall>((base+p.turns)%4);
 }
@@ -289,11 +322,17 @@ WallRange wallRange(Wall side,const RoomSpec &room,const Footprint &f) {
     if (span.high-span.low < 2*margin) return {(span.low+span.high)/2,(span.low+span.high)/2};
     return {span.low+margin,span.high-margin};
 }
+float ceilingReach(const RoomSpec &room,const Footprint &f) {
+    // A single ceiling rail. Keep the whole fitting between the side soffits.
+    return std::max(0.f,std::min(1.42f,(room.width-f.width)*.5f-.32f));
+}
 }
 RoomPoint roomPosition(const PlacedItem &p,int id) {
     const auto &room=roomSpecs[id];
     const auto r=savedRange(p); const auto f=footprint(p);
     float u=ratio(p.x,r.xmin,r.xmax), v=ratio(p.y,r.ymin,r.ymax);
+    if(p.kind==Chandelier)
+        return {(2*u-1)*ceilingReach(room,f),0,ceilingHeight-f.height};
     if (p.onWall()) {
         const auto side=wallSide(p);
         const auto span=wallRange(side,room,f);
@@ -311,6 +350,13 @@ RoomPoint roomPosition(const PlacedItem &p,int id) {
 }
 void mount(PlacedItem &p,RoomPoint q,Wall side,int id) {
     const auto r=savedRange(p);const auto f=footprint(p);
+    if(p.kind==Chandelier) {
+        const float limit=ceilingReach(roomSpecs[id],f);
+        p.x=int(std::lround(r.xmin+ratio(q.x,-limit,limit)*(r.xmax-r.xmin)));
+        p.y=r.ymin;
+        p.turns=0;
+        return;
+    }
     const auto span=wallRange(side,roomSpecs[id],f);
     float along=ratio(sideWall(side)?q.y:q.x,span.from,span.to);
     if (oppositeWall(side)) along=1-along;
@@ -338,6 +384,7 @@ void setRoomPosition(PlacedItem &p,RoomPoint q,bool leftWall,int id) {
     p.constrain();
 }
 void rotateItem(PlacedItem &p,int id) {
+    if (p.kind==Chandelier) return;
     const auto anchor=roomPosition(p,id);
     p.turns=(p.turns+1)%4;
     if (!p.onWall()) setRoomPosition(p,anchor,false,id);
@@ -346,11 +393,19 @@ bool canPlace(const RoomDesign &room,int index,int id) {
     const auto &p=room.pieces[index];
     const auto &spec=roomSpecs[id];
     auto a=roomPosition(p,id); auto f=footprint(p);
+    if (p.kind==Chandelier) {
+        for(const auto &other:room.pieces)
+            if(&p!=&other && other.kind==Chandelier) return false;
+        return true;
+    }
     if (p.onWall()) {
         const auto side=wallSide(p);
         const bool left=sideWall(side);
         const float along=left?a.y:a.x;
         const float low=along-f.width/2, high=along+f.width/2;
+        // The kitchen's upper cabinets and hood are part of the front shell.
+        if (p.kind==TV && id==Kitchen && side==North && low<.49f && high>-3.17f)
+            return false;
         // Keep artwork on plaster, clear of the window and door casing.
         float fixture=0;
         if(pegRail(spec,side,fixture) && high>fixture-1.16f && low<fixture+1.16f &&
@@ -368,7 +423,7 @@ bool canPlace(const RoomDesign &room,int index,int id) {
         }
         for (int i=0;i<int(room.pieces.size());++i) {
             const auto &other=room.pieces[i];
-            if (i==index || !other.onWall() || wallSide(other)!=side) continue;
+            if (i==index || other.kind==Chandelier || !other.onWall() || wallSide(other)!=side) continue;
             auto b=roomPosition(other,id); auto g=footprint(other);
             float center=left?b.y:b.x;
             if (high>center-g.width/2 && low<center+g.width/2 &&

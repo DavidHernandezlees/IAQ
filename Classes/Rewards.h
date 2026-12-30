@@ -33,27 +33,16 @@ struct Rewards {
     std::array<int, 5> hats{};
     int bundles = 0, starChests = 0;
     std::set<std::string> receipts;
-    Rewards() {
-        decorOwned.fill(1);
-        // Catalog geometry is fixed for this build. Fit the starter sets just once.
-        static const auto starter=[] {
-            std::array<RoomDesign,houseRoomCount> rooms{};
-            for(int id=0;id<houseRoomCount;++id) {
-                if(id<=Dining) rooms[id]=furnished(roomSpecs[id].theme,id);
-                rooms[id].theme=roomSpecs[id].theme;
-            }
-            return rooms;
-        }();
-        design=starter[0];
-        for(int id=1;id<houseRoomCount;++id) otherRooms[id-1]=starter[id];
-    }
-    std::array<int, decorSlots> decorOwned;
+    Rewards();
     // Room zero keeps the original wallet layout. All other rooms
     // share its collection of purchased furniture styles.
     RoomDesign design;
     std::array<RoomDesign,houseRoomCount-1> otherRooms;
     const RoomDesign &room(int index) const { return index == 0 ? design : otherRooms.at(index-1); }
     bool ownsDecor(int slot, int style) const;
+    bool ownsWallpaper(int pattern) const;
+    int resalePrice(int kind, int style) const;
+    bool sellDecor(int kind, int style, int approvedCoins);
     int roomPrice(const RoomDesign &next, int mapLevel) const;
     bool applyRoom(const RoomDesign &next, int mapLevel, int approvedCoins=0, int roomIndex=0);
     int nextDay(int today) const;
@@ -68,5 +57,10 @@ struct Rewards {
     bool spendBooster(int index);
     std::string encode(unsigned revision) const;
     bool decode(const std::string &json, unsigned &revision);
+private:
+    // One purchase per furniture finish across the house. -1 is unowned,
+    // 0 is a gift and positive amounts are the prices actually paid.
+    std::array<std::array<int,decorStyles>,decorSlots> paidDecor;
+    int ownedPapers=1; // Plain walls are always available.
 };
 }

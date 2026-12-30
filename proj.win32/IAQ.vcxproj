@@ -158,6 +158,7 @@
     <ClInclude Include="..\Classes\InteriorCamera.h" />
     <ClInclude Include="..\Classes\InteriorLayout.h" />
     <ClInclude Include="..\Classes\InteriorRoom.h" />
+    <ClInclude Include="..\Classes\RoomCapture.h" />
     <ClInclude Include="..\Classes\InteriorShop.h" />
     <ClInclude Include="..\Classes\InteriorSprites.inc" />
     <ClInclude Include="..\Classes\InteriorView.h" />

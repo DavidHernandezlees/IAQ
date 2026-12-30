@@ -13,7 +13,7 @@ public:
     bool goBack();
     void onExit() override;
 private:
-    enum Page { Room, Catalog, Editor, Rooms, Ideas, Paper };
+    enum Page { Room, Catalog, Editor, Rooms, Ideas, Paper, Inventory, Sale };
     struct Target {
         cocos2d::Rect box;
         std::function<void()> tap;
@@ -29,12 +29,17 @@ private:
     void openPaper(int pattern);
     void shopCard(int kind,int style,cocos2d::Rect box);
     void choose(int kind,int style);
-    bool previewing() const {return page==Paper || page==Rooms;}
+    bool previewing() const {return page==Paper || page==Rooms || page==Inventory || page==Sale;}
     bool overControls(cocos2d::Vec2 point) const;
     cocos2d::Vec2 controlPoint(cocos2d::Vec2 point) const;
     const ice::RoomDesign &saved() const;
     void togglePlan();
     void showCatalog();
+    void showInventory();
+    void offerSale(int kind,int style);
+    void showSale();
+    void nextStep();
+    int saleKind=-1, saleStyle=0, inventoryPage=0;
     void drawPlan();
     void movePlan(float offset);
     void stepPlan(int step);

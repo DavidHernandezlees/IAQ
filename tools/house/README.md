@@ -37,7 +37,9 @@ The scene packs its floor textures and uses linked collections for repeated furn
 
 The front camera uses one empty room render per room. Each 2048 x 2048 texture covers a 3072 x 4096 area of the camera projection. The original 1536 x 1280 frame stays centered horizontally. The extra floor, ceiling and side walls fill the remaining display as the phone rotates or the player hides the landscape panel. Keep the camera in `bake_walls.py`, the projection in `Classes/RoomProjection.h` and the wallpaper masks in `Classes/InteriorWallpaper.h` aligned.
 
-Blender renders all 48 pieces from four directions. The original pieces use 180 pixels per metre and the modern collection uses 240. The packer groups the renders by direction, limits each texture to 2048 pixels per side and prepares a smaller catalog for the shop. The app releases unused furniture pages after a room change. Custom items without front renders use the imported top artwork. Additional rooms use the lounge background.
+Blender renders the original 48 pieces from four directions. The original pieces use 180 pixels per metre and the modern collection uses 240. The packer groups the renders by direction, limits each texture to 2048 pixels per side and prepares a smaller catalog for the shop. The app releases unused furniture pages after a room change. Custom items without front renders use the imported top artwork. Additional rooms use the lounge background.
+
+The chandelier and wall TV each have three designs in `Resources/interior/front/fixtures.png`. Their frames and mounting projections are defined in `Classes/InteriorView.cpp`. Keep this separate texture when rebuilding the Blender assets.
 
 To regenerate the shipped views directly from the model sources, run these commands with Blender 4.3 and Node.js with `@napi-rs/canvas` installed. Keep intermediate files outside the game resources.
 
@@ -93,4 +95,4 @@ Save the entry, review the changes to `content/house.json` and any new images in
 
 On Windows, build the playhouse preview with `gradlew.bat -PhousePreview :app:assembleDebug`. Copy the matching OBB from `proj.android/app/build/outputs/obb/debug` to `Android/obb/com.iceadventurequest.frosttrail.chalet/` on the device before opening the preview. For an in-place update, Android requires the same signing key as the installed APK.
 
-To try a new entry on Android, open **Pet home**, swipe to the new room and tap its center. Select **Furniture shop** and **All furniture** to find a new piece, place it, turn it using **Rotate**, check its placement on the plan, and reopen the room to verify its save.
+To try a new entry on Android, open **Interior Design**, swipe to the new room and tap its center. Select **Furniture shop** and **All furniture** to find a new piece, place it, turn it using **Rotate**, check its placement on the plan, and reopen the room to verify its save.

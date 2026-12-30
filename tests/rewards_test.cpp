@@ -10,6 +10,7 @@
 #include <ctime>
 #include <cmath>
 #include <sstream>
+#include <limits>
 
 static std::time_t midnight(int month,int day) {
     std::tm t{};
@@ -97,7 +98,179 @@ static void roomPerspective() {
     }
 }
 
+static void roomPurchases() {
+    using namespace ice;
+    Rewards buyer;
+    assert(buyer.ownsWallpaper(0) && !buyer.ownsWallpaper(1));
+    assert(buyer.ownsDecor(Chair,0) && !buyer.ownsDecor(Closet,0));
+    assert(!buyer.sellDecor(Chair,0,0) && !buyer.sellDecor(-1,0,0));
+    assert(!buyer.sellDecor(Chair,-1,50) && !buyer.sellDecor(decorSlots,0,1));
+    for (int k=0;k<decorSlots;++k) for (int f=0;f<finishCount(k);++f) {
+        int price=decorPrice(k,f);
+        assert(price>=0 && price%2==0);
+        assert((price==0)==(k==Chair && f==0));
+        assert(!f || price>decorPrice(k,f-1));
+    }
+    assert(decorPrice(Wardrobe,0)<decorPrice(Closet,0));
+    assert(decorPrice(Bed,0)<decorPrice(Linen,0));
+    for (int i=0;i<houseRoomCount;++i) {
+        auto design=buyer.room(i);
+        assert(interior::nextUpgrade(i,design)==interior::paperStep);
+        design.wallpaper=1;
+        for (const auto &group:interior::essentials(i)) {
+            const auto picks=interior::roomPicks(i,design);
+            assert(interior::nextUpgrade(i,design)==group.front());
+            assert(picks.size()>=4 && picks[0]==group.front());
+            std::set<int> unique;
+            for (int k:picks) assert(k>=0 && k<decorSlots && unique.insert(k).second);
+            design.pieces.emplace_back(group.back(),360,112);
+        }
+        assert(interior::nextUpgrade(i,design)==interior::decorated);
+    }
+
+    auto bedroom=buyer.room(Bedroom);
+    const int initial=buyer.gold;
+    bedroom.wallpaper=1;
+    assert(buyer.applyRoom(bedroom,11,wallpaperPrice(1),Bedroom));
+    assert(interior::nextUpgrade(Bedroom,bedroom)==Wardrobe);
+    bedroom.pieces.emplace_back(Closet,360,112);
+    setRoomPosition(bedroom.pieces[0],{1.45f,2.2f,0},false,Bedroom);
+    const int price=decorPrice(Closet,0);
+    assert(buyer.applyRoom(bedroom,11,price,Bedroom));
+    assert(interior::nextUpgrade(Bedroom,bedroom)==Bed);
+    bedroom.pieces.emplace_back(Bed,360,112);
+    setRoomPosition(bedroom.pieces[1],{-1.1f,1.55f,0},false,Bedroom);
+    assert(canPlace(bedroom,0,Bedroom) && canPlace(bedroom,1,Bedroom));
+    assert(buyer.applyRoom(bedroom,11,decorPrice(Bed,0),Bedroom));
+    auto lounge=buyer.room(Lounge);
+    lounge.wallpaper=1; // Wallpaper and duplicate furniture are shared.
+    lounge.pieces.emplace_back(Closet,360,112);
+    lounge.pieces.emplace_back(Closet,520,140);
+    assert(buyer.applyRoom(lounge,11,0,Lounge));
+    lounge.pieces.emplace_back(Closet,280,185,100,1);
+    assert(buyer.applyRoom(lounge,11,decorPrice(Closet,1),Lounge));
+    assert(buyer.gold==initial-wallpaperPrice(1)-price-decorPrice(Bed,0)-decorPrice(Closet,1));
+    const auto paid=buyer.encode(3);
+    unsigned revision=0;
+    Rewards reload;
+    assert(reload.decode(paid,revision) && revision==3 && reload.ownsWallpaper(1));
+    assert(reload.resalePrice(Closet,0)==price/2);
+    assert(!reload.sellDecor(Closet,0,price) && reload.encode(3)==paid);
+    reload.gold=std::numeric_limits<int>::max();
+    assert(!reload.sellDecor(Closet,0,price/2) && reload.ownsDecor(Closet,0));
+    reload.gold=buyer.gold;
+    assert(reload.sellDecor(Closet,0,price/2));
+    assert(reload.gold==buyer.gold+price/2 && !reload.ownsDecor(Closet,0));
+    assert(reload.ownsDecor(Closet,1) && reload.room(Lounge).pieces.size()==2);
+    assert(reload.room(Bedroom).pieces.size()==1 && reload.room(Bedroom).pieces[0].kind==Bed);
+    assert(!reload.applyRoom(bedroom,11,0,Bedroom)); // No undo after a sale.
+    assert(!reload.sellDecor(Closet,0,price/2));
+    assert(reload.decode(reload.encode(4),revision) && !reload.ownsDecor(Closet,0));
+    assert(reload.applyRoom(bedroom,11,price,Bedroom));
+    bedroom.pieces.erase(bedroom.pieces.begin());
+    assert(reload.applyRoom(bedroom,11,0,Bedroom));
+    assert(reload.sellDecor(Closet,0,price/2)); // In storage only.
+    assert(reload.gold==buyer.gold);
+    assert(!reload.sellDecor(Closet,0,price/2));
+    auto bad=paid;
+    auto slot=bad.find("[-1,-1,-1,-1]");
+    assert(slot!=std::string::npos);
+    bad[slot+2]='2';
+    const auto before=reload.encode(5);
+    assert(!reload.decode(bad,revision) && reload.encode(5)==before && revision==4);
+    bad=paid;
+    bad.replace(bad.size()-3,3,",1]"); // Cannot claim a wallpaper without owning it.
+    assert(!reload.decode(bad,revision) && reload.encode(5)==before);
+}
+
+static void ceilingAndTelevision() {
+    using namespace ice;
+    static_assert(Chandelier==48 && TV==49,"Keep furniture IDs stable for saved games");
+    assert(decorSlots>=50);
+    // Version 10 shipped with 48 receipts. Keep the earlier TV console
+    // and its cost independent from the new wall-mounted television.
+    std::string earlier="[10,18,1000,-1,0,0,3,1,3,1,3,3,0,1,0,0,0,0,0,0,0,[],0,[[0,-1,-1,-1]";
+    for (int i=1;i<48;++i) earlier+=i==Media?",[-1,240,-1,-1]":",[-1,-1,-1,-1]";
+    earlier+="],[0,1,[34,1,360,138,100,false,0]],[[1,0],[4,0],[2,0],[0,0],[1,0],[2,0]],3]";
+    Rewards owner;
+    unsigned revision=0;
+    assert(owner.decode(earlier,revision) && revision==18 && owner.gold==1000);
+    assert(owner.resalePrice(Media,1)==120 && owner.ownsWallpaper(1));
+    assert(!owner.ownsDecor(TV,0) && !owner.ownsDecor(Chandelier,0));
+    for (int id=0;id<houseRoomCount;++id) {
+        const auto picks=interior::roomPicks(id,owner.room(id));
+        for (int kind:{Chandelier,TV}) {
+            const auto end=picks.begin()+std::min<size_t>(8,picks.size());
+            assert(std::find(picks.begin(),end,kind)!=end);
+            assert(std::find(shelfOrder,shelfOrder+8,kind)!=shelfOrder+8);
+        }
+        PlacedItem lamp(Chandelier,360,420);
+        mount(lamp,{.62f,0,1.5f},North,id);
+        auto position=roomPosition(lamp,id);
+        assert(std::abs(position.x-.62f)<.035f && std::abs(position.y)<.01f);
+        assert(std::abs(position.z+footprint(lamp).height-ceilingHeight)<.01f);
+        auto screen=interior::frontProject(position,id);
+        auto copy=lamp;
+        interior::placeFront(copy,screen.x,screen.y,id);
+        assert(std::abs(roomPosition(copy,id).x-position.x)<.035f);
+        assert(interior::inFront(copy,id) && copy.valid());
+        rotateItem(copy,id);
+        assert(copy.turns==0 && copy==lamp);
+    }
+    auto lounge=owner.room(Lounge);
+    lounge.pieces.emplace_back(Chandelier,360,420);
+    mount(lounge.pieces.back(),{.64f,0,1.5f},North,Lounge);
+    lounge.pieces.emplace_back(TV,360,420);
+    mount(lounge.pieces.back(),{-.65f,0,1.2f},North,Lounge);
+    assert(canPlace(lounge,1) && canPlace(lounge,2));
+    assert(decorPrice(Chandelier,0)==120 && decorPrice(TV,0)==150);
+    assert(owner.roomPrice(lounge,1)==270 && !owner.applyRoom(lounge,1,269));
+    assert(owner.applyRoom(lounge,1,270) && owner.gold==730);
+    auto duplicate=lounge;
+    duplicate.pieces.push_back(lounge.pieces[1]);
+    assert(!canPlace(duplicate,3));
+    assert(owner.roomPrice(duplicate,1)<0 && !owner.applyRoom(duplicate,1,0));
+    assert(owner.decode(owner.encode(19),revision) && owner.room(Lounge)==lounge);
+    assert(owner.sellDecor(Chandelier,0,60) && owner.sellDecor(TV,0,75));
+    assert(!owner.sellDecor(Chandelier,0,60) && !owner.sellDecor(TV,0,75));
+    assert(owner.gold==865 && owner.design.pieces.size()==1 && owner.design.pieces[0].kind==Media);
+    assert(owner.resalePrice(Media,1)==120);
+}
+
+static void migrateInteriors() {
+    using namespace ice;
+    std::ifstream source("tests/fixtures/stock-1.11.0.json");
+    std::string stock;
+    std::getline(source,stock);
+    Rewards user;
+    unsigned revision=0;
+    assert(user.decode(stock,revision) && revision==14);
+    for (int i=0;i<houseRoomCount;++i) assert(user.room(i)==starterRoom(i));
+    assert(!user.ownsDecor(Cloud,0));
+    const auto anchor=stock.find("[26,0,303,");
+    assert(anchor!=std::string::npos);
+    stock[anchor+8]='4'; // Touch only the rug position in the lounge.
+    assert(user.decode(stock,revision) && user.room(Lounge).pieces[0].x==304);
+    assert(user.room(Bedroom).pieces.empty() && user.ownsDecor(Cloud,0));
+    assert(!user.sellDecor(Cloud,0,1) && user.resalePrice(Cloud,0)==0);
+    assert(user.decode(user.encode(15),revision) && user.room(Lounge).pieces[0].x==304);
+
+    // Old paid costs stay at their original value after a catalog price change.
+    std::string v9="[9,16,650,-1,0,0,3,1,3,1,3,3,0,1,0,0,0,0,0,0,0,[],0,[1";
+    for (int i=1;i<decorSlots;++i) v9+=i==Cloud?",9":",1";
+    v9+="],[0,2,[24,3,360,112,100,false,0]],[[1,0],[4,0],[2,0]]]";
+    assert(user.decode(v9,revision) && user.room(Lounge).pieces[0].style==luxeStyle);
+    assert(user.ownsWallpaper(2) && user.ownsDecor(Cloud,luxeStyle));
+    assert(user.resalePrice(Cloud,luxeStyle)==80 && decorPrice(Cloud,luxeStyle)>160);
+    assert(user.decode(user.encode(17),revision) && user.sellDecor(Cloud,luxeStyle,80));
+    assert(user.gold==730 && user.design.pieces.empty() && user.design.wallpaper==2);
+    assert(!user.sellDecor(Cloud,luxeStyle,80));
+}
+
 int main() {
+    roomPurchases();
+    ceilingAndTelevision();
+    migrateInteriors();
     roomPerspective();
     dailyCountdown();
     // Check successive local calendar dates, including the US daylight-saving transition.
@@ -164,7 +337,11 @@ int main() {
     assert(room.decode("[3,7,300,-1,0,0,0,0,0,0,3,3,0,1,0,0,0,0,0,0,0,[],2,[[3,1],[1,0],[1,0],[1,0]]]",revision));
     assert(room.design.pieces[0].style==1 && room.ownsDecor(ice::Chair,1));
     const auto oldRoom=room.design;
-    for (int i=0;i<ice::themeCount;++i) assert(room.applyRoom(ice::furnished(i),1));
+    for (int i=0;i<ice::themeCount;++i) {
+        auto set=ice::furnished(i);
+        const auto quote=room.roomPrice(set,1);
+        assert(quote>room.gold && !room.applyRoom(set,1,quote));
+    }
     assert(room.applyRoom(oldRoom,1) && room.gold==300);
     // Saved IDs are independent of the unlock order. The map points at the
     // next playable stage, so a player on the milestone has not yet cleared it.
@@ -198,10 +375,10 @@ int main() {
     }
     for(int id=0;id<7;++id) {
         const auto &layout=home.room(id);
-        assert(layout.pieces.size()>=5);
+        assert(layout.pieces.size()==(id==ice::Lounge?1:0));
         for(int j=0;j<int(layout.pieces.size());++j) {
             assert(layout.pieces[j].valid() && ice::canPlace(layout,j,id));
-            assert(layout.pieces[j].kind>=ice::Cloud);
+            assert(layout.pieces[j].kind==ice::Chair && interior::inFront(layout.pieces[j],id));
         }
     }
     ice::Rewards villa;
@@ -210,7 +387,7 @@ int main() {
                 {ice::Table,354,105,82},{ice::Plant,370,280,92},{ice::Art,459,456,100}};
     for (auto &item:set.pieces) item.style=1;
     // Two chairs, one purchase. Stale quotes and partial payment make no changes.
-    const int total=60+100+70+45+50;
+    const int total=60+100+70+46+50;
     assert(villa.roomPrice(set,1)==total && !villa.applyRoom(set,1,total-1));
     assert(villa.applyRoom(set,1,total) && villa.gold==1000-total);
     assert(villa.roomPrice(set,1)==0 && !villa.applyRoom(set,1,total));
@@ -230,7 +407,7 @@ int main() {
     assert(!room.applyRoom(layout,5,140) && room.gold==60);
     ice::Rewards restored;
     assert(restored.decode(room.encode(8),revision) && revision==8);
-    assert(restored.decorOwned==room.decorOwned && restored.design==room.design);
+    assert(restored.encode(8)==room.encode(8) && restored.design==room.design);
     auto malformed=room.encode(9);
     malformed.replace(malformed.find("270,205"),7,"900,205");
     assert(!restored.decode(malformed,revision) && restored.design==room.design && revision==8);
@@ -360,19 +537,20 @@ int main() {
             assert(!ice::insideFloor(room, signX * room.width * .51f, signY * room.depth * .499f));
         }
     }
-    // The old 16-slot v5 house gains the eight free Pine finishes on load.
+    // New catalog entries are purchasable when loading a 16-slot v5 house.
     auto v5=v4;
     v5[1]='5';v5.pop_back();v5+=",[[1],[2],[3]]]";
     ice::Rewards village;
     assert(village.decode(v5,revision) && village.room(0)==lounge);
+    village.gold=100000;
     for (int k=ice::SledBench;k<ice::decorSlots;++k) {
-        assert(village.ownsDecor(k,0) && !village.ownsDecor(k,1));
+        assert(!village.ownsDecor(k,0) && !village.ownsDecor(k,1));
         ice::RoomDesign testRoom;
         testRoom.pieces.emplace_back(k,360,112);
         testRoom.pieces.back().constrain();
         if(testRoom.pieces.back().onWall())
             ice::mount(testRoom.pieces.back(),{-.65f,0,1.21f},ice::North,0);
-        assert(ice::canPlace(testRoom,0) && village.applyRoom(testRoom,61,0,2));
+        assert(ice::canPlace(testRoom,0) && village.applyRoom(testRoom,61,ice::decorPrice(k,0),2));
         ice::Rewards loaded;
         assert(loaded.decode(village.encode(29),revision) && loaded.room(2)==testRoom);
     }
@@ -502,24 +680,28 @@ int main() {
         }
     }
     {
-        // The preview stays on the starter Lounge even after the player upgrades it.
+        // The furnished plan preview must never grant players its contents.
         ice::Rewards player;
         const auto initial=player.encode(1);
-        auto layout=player.room(ice::Lounge);
-        assert(player.encode(1)==initial && layout==ice::villageLounge());
+        auto layout=ice::villageLounge();
+        assert(player.encode(1)==initial && !(layout==player.room(ice::Lounge)));
         assert(ice::planBackdrop()==layout && layout.wallpaper==0);
         for (const auto &piece:layout.pieces) assert(piece.style==0);
         auto lounge=layout;
         lounge.wallpaper=ice::gildedSilk;
         for (auto &piece:lounge.pieces)
             if (ice::luxeIndex(piece.kind)>=0) piece.style=ice::luxeStyle;
-        const int total=player.roomPrice(lounge,1);
-        assert(total==1280 && !player.applyRoom(lounge,1,total,ice::Lounge));
+        assert(player.roomPrice(lounge,9)==-1);
+        const int total=player.roomPrice(lounge,10);
+        assert(total>player.gold && !player.applyRoom(lounge,10,total,ice::Lounge));
         assert(player.encode(1)==initial);
-        for (int day=1;day<=4;++day) assert(player.claim(day));
+        for (int day=1;day<=28;++day) assert(player.claim(day));
+        const int base=player.roomPrice(layout,1);
+        assert(base>0 && player.applyRoom(layout,1,base));
         const int coins=player.gold;
         layout.wallpaper=lounge.wallpaper;
-        assert(player.applyRoom(layout,1,0,ice::Lounge));
+        const int upgrade=player.roomPrice(lounge,10);
+        assert(player.applyRoom(layout,1,ice::wallpaperPrice(lounge.wallpaper),ice::Lounge));
         std::set<int> paid;
         for (int i=0;i<int(layout.pieces.size());++i) {
             auto &piece=layout.pieces[i];
@@ -527,10 +709,10 @@ int main() {
             if (ice::luxeIndex(piece.kind)<0) continue;
             piece.style=ice::luxeStyle;
             const bool first=paid.insert(piece.kind).second;
-            assert(player.applyRoom(layout,1,first?160:0,ice::Lounge));
+            assert(player.applyRoom(layout,10,first?ice::decorPrice(piece.kind,piece.style):0,ice::Lounge));
             assert(player.ownsDecor(piece.kind,ice::luxeStyle));
         }
-        assert(paid.size()==8 && player.gold==coins-total);
+        assert(paid.size()==8 && player.gold==coins-upgrade);
         assert(layout==lounge && player.roomPrice(lounge,1)==0);
         ice::Rewards reload;
         assert(reload.decode(player.encode(2),revision) && reload.room(ice::Lounge)==lounge);
@@ -543,22 +725,24 @@ int main() {
     {
         ice::Rewards shop;
         auto initial=shop.encode(1);
-        assert(initial.find("[8,")==0);
+        assert(initial.find("[10,")==0);
         auto design=shop.room(ice::Bedroom);
         design.wallpaper=3;
         int coins=shop.gold;
-        assert(!shop.applyRoom(design,10,0,ice::Bedroom));
-        assert(shop.applyRoom(design,11,0,ice::Bedroom));
-        assert(shop.gold==coins && shop.room(ice::Lounge).wallpaper==0);
+        const int paperPrice=ice::wallpaperPrice(3);
+        assert(!shop.applyRoom(design,10,paperPrice,ice::Bedroom));
+        assert(!shop.applyRoom(design,11,0,ice::Bedroom));
+        assert(shop.applyRoom(design,11,paperPrice,ice::Bedroom));
+        assert(shop.gold==coins-paperPrice && shop.room(ice::Lounge).wallpaper==0);
         auto updated=shop.encode(2);
-        assert(updated.find("[9,")==0);
+        assert(updated.find("[10,")==0);
         ice::Rewards reload;
         assert(reload.decode(updated,revision) && reload.room(ice::Bedroom)==design);
         assert(reload.decode(initial,revision) && reload.room(ice::Bedroom).wallpaper==0);
         design.wallpaper=ice::wallpaperCount;
         assert(!shop.applyRoom(design,11,0,ice::Bedroom));
         auto bad=updated;
-        auto start=bad.find("[1,3,[");
+        auto start=bad.find("[1,3]");
         assert(start!=std::string::npos);
         bad[start+3]='9';
         assert(!reload.decode(bad,revision) && reload.encode(1)==initial);
@@ -594,16 +778,18 @@ int main() {
         "[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3],[0,[23,1,360,112,100,false]],[[1],[3],[2]]]";
     assert(village.decode(v6,revision) && village.gold==500 && village.room(0).pieces[0].kind==ice::CanvasTent);
     assert(village.ownsDecor(ice::CanvasTent,1));
-    for (int i=24;i<ice::decorSlots;++i) assert(village.ownsDecor(i,0) && !village.ownsDecor(i,1));
+    for (int i=24;i<ice::decorSlots;++i) assert(!village.ownsDecor(i,0) && !village.ownsDecor(i,1));
     if (ice::houseRoomCount>4 && ice::decorSlots>24) {
         auto newRoom=village.room(4);
         newRoom.pieces.emplace_back(24,360,112);
         newRoom.pieces.back().constrain();
-        assert(village.applyRoom(newRoom,61,0,4));
+        assert(village.applyRoom(newRoom,61,ice::decorPrice(24,0),4));
         assert(restored.decode(village.encode(26),revision) && restored.room(4)==newRoom);
     }
     // Four physical facings, independently mirrored, share one save across all views.
+    village.gold=100000;
     for (int kind=0;kind<ice::decorSlots;++kind) for (bool flip:{false,true}) {
+        if (kind==ice::Chandelier) continue; // Fixed to the ceiling, tested above.
         ice::RoomDesign room;
         room.pieces.emplace_back(kind,420,420,80,0,flip);
         auto &item=room.pieces.front();item.constrain();
@@ -626,7 +812,7 @@ int main() {
                 assert(std::abs(q.x-anchor.x)<.035f && std::abs(q.y-anchor.y)<.035f);
                 assert(size.width==(r%2?originalSize.depth:originalSize.width));
             }
-            assert(village.applyRoom(room,61,0,1));
+            assert(village.applyRoom(room,61,village.roomPrice(room,61),1));
             assert(restored.decode(village.encode(34),revision) && restored.room(1)==room);
             ice::rotateItem(item,0);
         }

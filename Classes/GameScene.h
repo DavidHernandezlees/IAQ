@@ -28,7 +28,8 @@ class GameScene : public cocos2d::Scene {
     void swapTiles(int a, int b);
     void cascade(int depth);
     void animateWave(const ice::Wave &wave, const std::function<void()> &next);
-    void playBoardEffect(const std::string &file, int cellIndex, int z);
+    void playBoardEffect(const std::string &file, int cellIndex, int z,
+                         int impactFrame = 0, const std::function<void()> &impact = nullptr);
     void advanceVictory(const std::function<void()> &finish);
     int bonusStarsInFlight = 0, bonusCoinsLeft = 0;
     std::function<void()> afterStars;
